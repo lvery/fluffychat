@@ -1,42 +1,53 @@
+// SPDX-FileCopyrightText: 2019-Present Christian Kußowski
+// SPDX-FileCopyrightText: 2019-Present Contributors to FluffyChat
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 import 'dart:async';
 import 'dart:io';
 
-import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-
 import 'package:collection/collection.dart';
 import 'package:desktop_drop/desktop_drop.dart';
-import 'package:device_info_plus/device_info_plus.dart';
 import 'package:emoji_picker_flutter/emoji_picker_flutter.dart';
 import 'package:file_picker/file_picker.dart';
-import 'package:go_router/go_router.dart';
-import 'package:image_picker/image_picker.dart';
-import 'package:matrix/matrix.dart';
-import 'package:scroll_to_index/scroll_to_index.dart';
-
 import 'package:fluffychat/config/setting_keys.dart';
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pages/chat/chat_view.dart';
 import 'package:fluffychat/pages/chat/event_info_dialog.dart';
 import 'package:fluffychat/pages/chat/start_poll_bottom_sheet.dart';
+import 'package:fluffychat/pages/chat/trust_user_key_dialog.dart';
+import 'package:fluffychat/pages/chat/utils/web_file_to_x_file.dart';
 import 'package:fluffychat/pages/chat_details/chat_details.dart';
 import 'package:fluffychat/utils/adaptive_bottom_sheet.dart';
 import 'package:fluffychat/utils/error_reporter.dart';
 import 'package:fluffychat/utils/file_selector.dart';
+import 'package:fluffychat/utils/matrix_live_kit_calls/matrix_live_kit_call.dart';
 import 'package:fluffychat/utils/matrix_sdk_extensions/event_extension.dart';
 import 'package:fluffychat/utils/matrix_sdk_extensions/filtered_timeline_extension.dart';
 import 'package:fluffychat/utils/matrix_sdk_extensions/matrix_locals.dart';
+import 'package:fluffychat/utils/ogg_opus_remuxer.dart';
 import 'package:fluffychat/utils/other_party_can_receive.dart';
 import 'package:fluffychat/utils/platform_infos.dart';
 import 'package:fluffychat/utils/show_scaffold_dialog.dart';
-import 'package:fluffychat/widgets/adaptive_dialogs/show_modal_action_popup.dart';
 import 'package:fluffychat/widgets/adaptive_dialogs/show_ok_cancel_alert_dialog.dart';
 import 'package:fluffychat/widgets/adaptive_dialogs/show_text_input_dialog.dart';
 import 'package:fluffychat/widgets/future_loading_dialog.dart';
 import 'package:fluffychat/widgets/matrix.dart';
+import 'package:fluffychat/widgets/mxc_image.dart';
 import 'package:fluffychat/widgets/share_scaffold_dialog.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
+import 'package:go_router/go_router.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:matrix/matrix.dart';
+import 'package:mime/mime.dart';
+import 'package:pasteboard/pasteboard.dart';
+import 'package:scroll_to_index/scroll_to_index.dart';
+import 'package:universal_html/universal_html.dart' as web;
+
 import '../../utils/account_bundles.dart';
 import '../../utils/localized_exception_extension.dart';
 import 'send_file_dialog.dart';
@@ -46,17 +57,22 @@ class ChatPage extends StatelessWidget {
   final String roomId;
   final List<ShareItem>? shareItems;
   final String? eventId;
+  final Timeline? timeline;
+  final String? action;
 
   const ChatPage({
     super.key,
     required this.roomId,
     this.eventId,
     this.shareItems,
+    this.timeline,
+    this.action,
   });
 
   @override
   Widget build(BuildContext context) {
-    final room = Matrix.of(context).client.getRoomById(roomId);
+    final room =
+        timeline?.room ?? Matrix.of(context).client.getRoomById(RoomId(roomId));
     if (room == null) {
       return Scaffold(
         appBar: AppBar(title: Text(L10n.of(context).oopsSomethingWentWrong)),
@@ -70,10 +86,12 @@ class ChatPage extends StatelessWidget {
     }
 
     return ChatPageWithRoom(
-      key: Key('chat_page_${roomId}_$eventId'),
+      key: Key('chat_page_${roomId}_${eventId}_$action'),
       room: room,
       shareItems: shareItems,
       eventId: eventId,
+      timeline: timeline,
+      action: action,
     );
   }
 }
@@ -82,12 +100,16 @@ class ChatPageWithRoom extends StatefulWidget {
   final Room room;
   final List<ShareItem>? shareItems;
   final String? eventId;
+  final Timeline? timeline;
+  final String? action;
 
   const ChatPageWithRoom({
     super.key,
     required this.room,
     this.shareItems,
     this.eventId,
+    this.timeline,
+    this.action,
   });
 
   @override
@@ -102,15 +124,23 @@ class ChatController extends State<ChatPageWithRoom>
 
   Timeline? timeline;
 
-  String? activeThreadId;
+  EventId? activeThreadId;
 
   late final Set<String> bigEmojis;
 
   late final String readMarkerEventId;
 
-  String get roomId => widget.room.id;
+  RoomId get roomId => widget.room.id;
 
   final AutoScrollController scrollController = AutoScrollController();
+
+  /// Key of the footer sliver below the event list.
+  final GlobalKey footerSliverKey = GlobalKey();
+
+  /// Once events get loaded via [requestFuture], the event list is split at
+  /// this event: newer events are laid out below the center of the scroll view
+  /// so that adding them does not move the visible messages.
+  String? futureSplitEventId;
 
   late final FocusNode inputFocus;
 
@@ -118,6 +148,8 @@ class ChatController extends State<ChatPageWithRoom>
   Timer? typingTimeout;
   bool currentlyTyping = false;
   bool dragging = false;
+
+  final GlobalKey inputBarKey = GlobalKey();
 
   void onDragEntered(_) => setState(() => dragging = true);
 
@@ -173,7 +205,7 @@ class ChatController extends State<ChatPageWithRoom>
 
   bool showEmojiPicker = false;
 
-  String? get threadLastEventId {
+  EventId? get threadLastEventId {
     final threadId = activeThreadId;
     if (threadId == null) return null;
     return timeline?.events
@@ -182,7 +214,7 @@ class ChatController extends State<ChatPageWithRoom>
         ?.eventId;
   }
 
-  void enterThread(String eventId) => setState(() {
+  void enterThread(EventId eventId) => setState(() {
     activeThreadId = eventId;
     selectedEvents.clear();
   });
@@ -206,42 +238,86 @@ class ChatController extends State<ChatPageWithRoom>
     );
   }
 
+  Future<void> joinChat() async {
+    final success = await showFutureLoadingDialog(
+      context: context,
+      future: () async {
+        await room.join(waitForSync: true);
+      },
+    );
+    if (!mounted) return;
+    if (success.error != null) return;
+    if (room.isSpace) {
+      context.go('/rooms?spaceId=${room.id}');
+      return;
+    }
+    await _tryLoadTimeline();
+  }
+
   Future<void> leaveChat() async {
+    if (room.membership == .invite) {
+      final blockConsent = await showOkCancelAlertDialog(
+        context: context,
+        title: L10n.of(context).declineInvitation,
+        message: L10n.of(context).doYouAlsoWantToBlock,
+        cancelLabel: L10n.of(context).decline,
+        okLabel: L10n.of(context).declineAndBlock,
+        isDestructive: true,
+      );
+      if (blockConsent == null) return;
+      if (!mounted) return;
+      if (blockConsent == .ok) {
+        final inviteEvent = room.getState(
+          EventTypes.RoomMember,
+          room.client.userID!,
+        );
+        context.go(
+          '/rooms/settings/security/ignorelist',
+          extra: inviteEvent?.senderId,
+        );
+        return;
+      }
+    }
     final success = await showFutureLoadingDialog(
       context: context,
       future: room.leave,
     );
+    if (!mounted) return;
     if (success.error != null) return;
     context.go('/rooms');
   }
 
   Future<void> requestHistory([_]) async {
+    if (timeline == null || timeline!.isRequestingHistory) return;
     Logs().v('Requesting history...');
     await timeline?.requestHistory(historyCount: _loadHistoryCount);
   }
 
   Future<void> requestFuture() async {
     final timeline = this.timeline;
-    if (timeline == null) return;
+    if (timeline == null || timeline.isRequestingFuture) return;
     Logs().v('Requesting future...');
 
     final mostRecentEvent = timeline.events.filterByVisibleInGui().firstOrNull;
+
+    if (futureSplitEventId == null &&
+        mostRecentEvent != null &&
+        scrollController.hasClients) {
+      // The center of the scroll view moves from the bottom of the footer to
+      // the bottom of the current events, so correct the offset by the
+      // footer's extent to keep the visible messages in place.
+      final footer =
+          footerSliverKey.currentContext?.findRenderObject() as RenderSliver?;
+      setState(() => futureSplitEventId = mostRecentEvent.eventId);
+      scrollController.position.correctBy(
+        -(footer?.geometry?.scrollExtent ?? 0),
+      );
+    }
 
     await timeline.requestFuture(historyCount: _loadHistoryCount);
 
     if (mostRecentEvent != null) {
       setReadMarker(eventId: mostRecentEvent.eventId);
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        final index = timeline.events.filterByVisibleInGui().indexOf(
-          mostRecentEvent,
-        );
-        if (index >= 0) {
-          scrollController.scrollToIndex(
-            index,
-            preferPosition: AutoScrollPosition.begin,
-          );
-        }
-      });
     }
   }
 
@@ -251,9 +327,13 @@ class ChatController extends State<ChatPageWithRoom>
     }
     if (!scrollController.hasClients) return;
     if (timeline?.allowNewEvent == false ||
-        scrollController.position.pixels > 0 && _scrolledUp == false) {
+        scrollController.position.pixels >
+                scrollController.position.minScrollExtent &&
+            _scrolledUp == false) {
       setState(() => _scrolledUp = true);
-    } else if (scrollController.position.pixels <= 0 && _scrolledUp == true) {
+    } else if (scrollController.position.pixels <=
+            scrollController.position.minScrollExtent &&
+        _scrolledUp == true) {
       setState(() => _scrolledUp = false);
       setReadMarker();
     }
@@ -267,7 +347,7 @@ class ChatController extends State<ChatPageWithRoom>
     }
   }
 
-  void _shareItems([_]) {
+  Future<void> _shareItems() async {
     final shareItems = widget.shareItems;
     if (shareItems == null || shareItems.isEmpty) return;
     if (!room.otherPartyCanReceiveMessages) {
@@ -285,10 +365,12 @@ class ChatController extends State<ChatPageWithRoom>
       );
       return;
     }
+    final proceed = await showTrustUserInRoomDialog(context, room);
+    if (!mounted || !proceed) return;
     for (final item in shareItems) {
       if (item is FileShareItem) continue;
       if (item is TextShareItem) room.sendTextEvent(item.value);
-      if (item is ContentShareItem) room.sendEvent(item.value);
+      if (item is ContentShareItem) room.sendEvent(item.value.copy());
     }
     final files = shareItems
         .whereType<FileShareItem>()
@@ -308,6 +390,32 @@ class ChatController extends State<ChatPageWithRoom>
   }
 
   KeyEventResult _customEnterKeyHandling(FocusNode node, KeyEvent evt) {
+    if (evt is KeyDownEvent &&
+        evt.logicalKey == LogicalKeyboardKey.arrowUp &&
+        !PlatformInfos.isMobile &&
+        editEvent == null &&
+        replyEvent == null &&
+        sendController.text.isEmpty) {
+      _editLastSentMessage();
+      return KeyEventResult.handled;
+    }
+
+    if (evt is KeyDownEvent &&
+        evt.logicalKey == LogicalKeyboardKey.escape &&
+        editEvent != null) {
+      _cancelEditWithConfirmation();
+      return KeyEventResult.handled;
+    }
+
+    if ((HardwareKeyboard.instance.isControlPressed ||
+            HardwareKeyboard.instance.isMetaPressed) &&
+        evt.logicalKey.keyLabel == 'Enter') {
+      if (evt is KeyDownEvent) {
+        send();
+      }
+      return KeyEventResult.handled;
+    }
+
     if (!HardwareKeyboard.instance.isShiftPressed &&
         evt.logicalKey.keyLabel == 'Enter' &&
         AppSettings.sendOnEnter.value) {
@@ -356,7 +464,15 @@ class ChatController extends State<ChatPageWithRoom>
     inputFocus.addListener(_inputFocusListener);
 
     _loadDraft();
-    WidgetsBinding.instance.addPostFrameCallback(_shareItems);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _shareItems();
+      _checkMatrixRtcCallSupport();
+      if (widget.action == 'call') {
+        Matrix.of(context).activeCallRoomId.value = room.id;
+      }
+    });
+    web.window.addEventListener('paste', _handleClipboardFilePasteWeb);
+
     super.initState();
     _displayChatDetailsColumn = ValueNotifier(
       AppSettings.displayChatDetailsColumn.value,
@@ -382,6 +498,18 @@ class ChatController extends State<ChatPageWithRoom>
     _tryLoadTimeline();
   }
 
+  Future<void> _checkMatrixRtcCallSupport() async {
+    try {
+      final urls = await room.client.getLiveKitServiceUrls();
+      if (urls.isEmpty) return;
+      setState(() {
+        supportLiveKitCalls = true;
+      });
+    } catch (e) {
+      Logs().d('Unable to check MatrixRTC call support', e);
+    }
+  }
+
   final Set<String> expandedEventIds = {};
 
   void expandEventsFrom(Event event, bool expand) {
@@ -403,10 +531,13 @@ class ChatController extends State<ChatPageWithRoom>
   }
 
   Future<void> _tryLoadTimeline() async {
+    if (room.membership == .invite) return;
+
     final initialEventId = widget.eventId;
     loadTimelineFuture = _getTimeline();
     try {
       await loadTimelineFuture;
+      if (!mounted || timeline == null) return;
       // We launched the chat with a given initial event ID:
       if (initialEventId != null) {
         scrollToEventId(initialEventId);
@@ -425,7 +556,12 @@ class ChatController extends State<ChatPageWithRoom>
       // Read marker is existing but not found in first events. Try a single
       // requestHistory call before opening timeline on event context:
       if (readMarkerEventId.isNotEmpty && readMarkerEventIndex == -1) {
-        await timeline?.requestHistory(historyCount: _loadHistoryCount);
+        try {
+          await timeline?.requestHistory(historyCount: _loadHistoryCount);
+        } catch (e, s) {
+          // Best effort only. We show the scroll up banner instead.
+          Logs().w('Unable to request history to find read marker', e, s);
+        }
         readMarkerEventIndex = timeline!.events
             .filterByVisibleInGui(
               exceptionEventId: readMarkerEventId,
@@ -437,7 +573,6 @@ class ChatController extends State<ChatPageWithRoom>
       if (readMarkerEventIndex > 1) {
         Logs().v('Scroll up to visible event', readMarkerEventId);
         scrollToEventId(readMarkerEventId, highlightEvent: false);
-        return;
       } else if (readMarkerEventId.isNotEmpty && readMarkerEventIndex == -1) {
         _showScrollUpMaterialBanner(readMarkerEventId);
       }
@@ -462,31 +597,53 @@ class ChatController extends State<ChatPageWithRoom>
     scrollUpBannerEventId = eventId;
   });
 
-  bool firstUpdateReceived = false;
+  String? animateInEventId;
+
+  Future<void> _insert(int index) async {
+    if (index > 0) return;
+    final firstEvent = timeline?.events.firstOrNull;
+    final eventId = firstEvent?.transactionId ?? firstEvent?.eventId;
+    animateInEventId = eventId;
+    await Future.delayed(FluffyThemes.animationDuration);
+    if (animateInEventId == eventId) animateInEventId = null;
+  }
 
   void updateView() {
     if (!mounted) return;
     setReadMarker();
-    setState(() {
-      firstUpdateReceived = true;
-    });
+    // Once the timeline is live again and the user is at the bottom, remove
+    // the split so that new events show up at the bottom of the screen:
+    if (futureSplitEventId != null &&
+        timeline?.allowNewEvent == true &&
+        !_scrolledUp &&
+        scrollController.hasClients) {
+      futureSplitEventId = null;
+      scrollController.jumpTo(0);
+    }
+    setState(() {});
   }
 
   Future<void>? loadTimelineFuture;
 
-  Future<void> _getTimeline({String? eventContextId}) async {
-    await Matrix.of(context).client.roomsLoading;
-    await Matrix.of(context).client.accountDataLoading;
+  Future<void> _getTimeline({EventId? eventContextId}) async {
+    futureSplitEventId = null;
+    final matrix = Matrix.of(context);
+    await matrix.client.roomsLoading;
+    await matrix.client.accountDataLoading;
     if (eventContextId != null &&
-        (!eventContextId.isValidMatrixId || eventContextId.sigil != '\$')) {
+        (!eventContextId.isValidMatrixIdStrict() ||
+            eventContextId.sigil != '\$')) {
       eventContextId = null;
     }
     try {
       timeline?.cancelSubscriptions();
-      timeline = await room.getTimeline(
-        onUpdate: updateView,
-        eventContextId: eventContextId,
-      );
+      timeline =
+          widget.timeline ??
+          await room.getTimeline(
+            onUpdate: updateView,
+            onInsert: _insert,
+            eventContextId: eventContextId,
+          );
     } catch (e, s) {
       Logs().w('Unable to load timeline on event ID $eventContextId', e, s);
       if (!mounted) return;
@@ -511,48 +668,101 @@ class ChatController extends State<ChatPageWithRoom>
     setReadMarker();
   }
 
-  Future<void>? _setReadMarkerFuture;
+  EventId? _setReadMarkerEventId;
 
-  void setReadMarker({String? eventId}) {
-    if (eventId?.isValidMatrixId == false) return;
-    if (_setReadMarkerFuture != null) return;
-    if (_scrolledUp) return;
-    if (scrollUpBannerEventId != null) return;
-
-    if (eventId == null &&
-        !room.hasNewMessages &&
-        room.notificationCount == 0) {
-      return;
-    }
-
+  void setReadMarker({EventId? eventId}) {
     // Do not send read markers when app is not in foreground
     if (WidgetsBinding.instance.lifecycleState != AppLifecycleState.resumed) {
       return;
     }
 
+    final setOnLatestEvent = eventId == null;
+
+    // We only set read marker if we are at the bottom
+    if (_scrolledUp && setOnLatestEvent) return;
+
+    // We do not set read marker if we offer user the scroll up banner
+    if (scrollUpBannerEventId != null) return;
+
+    // We do not set read marker if timeline is empty
     final timeline = this.timeline;
     if (timeline == null || timeline.events.isEmpty) return;
 
+    // Do not set read marker on rtc notification while call is active. This
+    // mutes callkit.
+    if (room.hasActiveMatrixRtcCall &&
+        timeline.events.first.type == RtcNotificationContent.eventType) {
+      return;
+    }
+
+    eventId ??= timeline.events.firstWhereOrNull((event) {
+      if (event.eventId == room.lastEvent?.eventId) return true;
+      if (room.client.pushruleEvaluator.match(event).notify) {
+        return true;
+      }
+      final original = event.originalSource;
+      if (original != null &&
+          room.client.pushruleEvaluator
+              .match(Event.fromMatrixEvent(original, room))
+              .notify) {
+        return true;
+      }
+      return false;
+    })?.eventId;
+
+    if (setOnLatestEvent && (room.hasNewMessages || room.isUnread)) {
+      eventId ??=
+          room.lastEvent?.eventId ?? timeline.events.firstOrNull?.eventId;
+    }
+
+    // There is no event we could place a read marker
+    if (eventId == null) return;
+
+    // This is a sending event, we do not set a readmarker yet
+    if (eventId.isValidMatrixIdStrict() == false) return;
+
+    // We are already setting a read marker on this event
+    if (_setReadMarkerEventId == eventId) return;
+
+    // Already set a read marker on this event
+    if (room.fullyRead == eventId && !setOnLatestEvent) return;
+
+    // Set a readmarker on a specific event, not latest, but room is not unread
+    // at all.
+    if (setOnLatestEvent &&
+        !room.hasNewMessages &&
+        room.notificationCount == 0) {
+      return;
+    }
+
     Logs().d('Set read marker...', eventId);
+    _setReadMarkerEventId = eventId;
     // ignore: unawaited_futures
-    _setReadMarkerFuture = timeline
+    timeline
         .setReadMarker(
           eventId: eventId,
           public: AppSettings.sendPublicReadReceipts.value,
         )
-        .then((_) {
-          _setReadMarkerFuture = null;
+        .whenComplete(() {
+          if (_setReadMarkerEventId == eventId) _setReadMarkerEventId = null;
         });
-    if (eventId == null || eventId == timeline.room.lastEvent?.eventId) {
-      Matrix.of(context).backgroundPush?.cancelNotification(roomId);
-    }
   }
 
   @override
   void dispose() {
     timeline?.cancelSubscriptions();
     timeline = null;
+    _storeInputTimeoutTimer?.cancel();
+    typingCoolDown?.cancel();
+    typingTimeout?.cancel();
+    sendController.dispose();
+    scrollController.dispose();
     inputFocus.removeListener(_inputFocusListener);
+    inputFocus.dispose();
+    _displayChatDetailsColumn.dispose();
+    web.window.removeEventListener('paste', _handleClipboardFilePasteWeb);
+    if (currentlyTyping) room.setTyping(false);
+    MxcImage.clearCache(widget.room.id);
     super.dispose();
   }
 
@@ -585,6 +795,8 @@ class ChatController extends State<ChatPageWithRoom>
   });
 
   Future<void> send() async {
+    final proceed = await showTrustUserInRoomDialog(context, room);
+    if (!mounted || !proceed) return;
     if (sendController.text.trim().isEmpty) return;
     _storeInputTimeoutTimer?.cancel();
     final prefs = Matrix.of(context).store;
@@ -604,6 +816,12 @@ class ChatController extends State<ChatPageWithRoom>
       );
       if (dialogResult == OkCancelResult.cancel) return;
       parseCommands = false;
+    }
+
+    if (currentlyTyping) {
+      typingCoolDown?.cancel();
+      currentlyTyping = false;
+      room.setTyping(false);
     }
 
     // ignore: unawaited_futures
@@ -631,6 +849,7 @@ class ChatController extends State<ChatPageWithRoom>
   Future<void> sendFileAction({FileType type = FileType.any}) async {
     final files = await selectFiles(context, allowMultiple: true, type: type);
     if (files.isEmpty) return;
+    if (!mounted) return;
     await showAdaptiveDialog(
       context: context,
       builder: (c) => SendFileDialog(
@@ -645,10 +864,40 @@ class ChatController extends State<ChatPageWithRoom>
 
   Future<void> sendImageFromClipBoard(Uint8List? image) async {
     if (image == null) return;
+    final mimeType = lookupMimeType('', headerBytes: image) ?? 'image/png';
+    final ext = extensionFromMime(mimeType) ?? 'png';
+    final fileName = 'image_${DateTime.now().millisecondsSinceEpoch}.$ext';
     await showAdaptiveDialog(
       context: context,
       builder: (c) => SendFileDialog(
-        files: [XFile.fromData(image)],
+        files: [
+          XFile.fromData(
+            image,
+            mimeType: mimeType,
+            name: fileName,
+            path: fileName,
+          ),
+        ],
+        room: room,
+        outerContext: context,
+        threadRootEventId: activeThreadId,
+        threadLastEventId: threadLastEventId,
+      ),
+    );
+  }
+
+  Future<void> openGalleryAction() async {
+    inputFocus.unfocus();
+    final files = await ImagePicker().pickMultipleMedia(
+      requestFullMetadata: false,
+    );
+    if (files.isEmpty) return;
+    if (!mounted) return;
+
+    await showAdaptiveDialog(
+      context: context,
+      builder: (c) => SendFileDialog(
+        files: files,
         room: room,
         outerContext: context,
         threadRootEventId: activeThreadId,
@@ -658,10 +907,10 @@ class ChatController extends State<ChatPageWithRoom>
   }
 
   Future<void> openCameraAction() async {
-    // Make sure the textfield is unfocused before opening the camera
-    FocusScope.of(context).requestFocus(FocusNode());
+    inputFocus.unfocus();
     final file = await ImagePicker().pickImage(source: ImageSource.camera);
     if (file == null) return;
+    if (!mounted) return;
 
     await showAdaptiveDialog(
       context: context,
@@ -675,14 +924,98 @@ class ChatController extends State<ChatPageWithRoom>
     );
   }
 
+  Future<void> _handleClipboardFilePasteWeb(web.Event event) async {
+    if (event is! web.ClipboardEvent) return;
+
+    final clipboardFiles = event.clipboardData?.files;
+    final length = clipboardFiles?.length ?? 0;
+    if (clipboardFiles == null || length < 1) return;
+
+    // Browser will clear clipboardData when we await!
+    // We MUST extract the files synchronously first.
+    final localFiles = clipboardFiles.toList();
+
+    if (localFiles.isEmpty) return;
+
+    event.preventDefault();
+    event.stopPropagation();
+
+    final xFilesResult = await showFutureLoadingDialog(
+      context: context,
+      future: () async {
+        // Convert one after another seems to be more stable
+        final xFiles = <XFile>[];
+        for (final file in localFiles) {
+          xFiles.add(await webToXFile(file));
+        }
+        return xFiles;
+      },
+    );
+    final xFiles = xFilesResult.result;
+    if (xFiles == null || xFiles.isEmpty) return;
+
+    if (!mounted) return;
+    showAdaptiveDialog(
+      context: context,
+      builder: (c) => SendFileDialog(
+        files: xFiles,
+        room: room,
+        outerContext: context,
+        threadRootEventId: activeThreadId,
+        threadLastEventId: threadLastEventId,
+      ),
+    );
+  }
+
+  Future<void> _handleClipboardImagePaste() async {
+    final files = await Pasteboard.files();
+    if (files.isNotEmpty) {
+      if (!mounted) return;
+      await showAdaptiveDialog(
+        context: context,
+        builder: (c) => SendFileDialog(
+          files: files.map(XFile.new).toList(),
+          room: room,
+          outerContext: context,
+          threadRootEventId: activeThreadId,
+          threadLastEventId: threadLastEventId,
+        ),
+      );
+      return;
+    }
+    final image = await Pasteboard.image;
+    if (image != null) {
+      await sendImageFromClipBoard(image);
+      return;
+    }
+    // No image in clipboard — fall back to pasting text
+    final textData = await Clipboard.getData('text/plain');
+    if (textData?.text != null) {
+      final selection = sendController.selection;
+      final text = sendController.text;
+      final newText = text.replaceRange(
+        selection.start,
+        selection.end,
+        textData!.text!,
+      );
+      sendController.value = TextEditingValue(
+        text: newText,
+        selection: TextSelection.collapsed(
+          offset: selection.start + textData.text!.length,
+        ),
+      );
+      onInputBarChanged(sendController.text);
+    }
+  }
+
   Future<void> openVideoCameraAction() async {
-    // Make sure the textfield is unfocused before opening the camera
-    FocusScope.of(context).requestFocus(FocusNode());
+    inputFocus.unfocus();
     final file = await ImagePicker().pickVideo(
       source: ImageSource.camera,
       maxDuration: const Duration(minutes: 1),
     );
     if (file == null) return;
+    if (!mounted) return;
 
     await showAdaptiveDialog(
       context: context,
@@ -700,43 +1033,58 @@ class ChatController extends State<ChatPageWithRoom>
     String path,
     int duration,
     List<int> waveform,
-    String? fileName,
+    String fileName,
   ) async {
+    final proceed = await showTrustUserInRoomDialog(context, room);
+    if (!mounted || !proceed) return;
     final scaffoldMessenger = ScaffoldMessenger.of(context);
-    final audioFile = XFile(path);
 
     final bytesResult = await showFutureLoadingDialog(
       context: context,
-      future: audioFile.readAsBytes,
+      future: () => XFile(path).readAsBytes(),
     );
-    final bytes = bytesResult.result;
+    var bytes = bytesResult.result;
     if (bytes == null) return;
+
+    // Android's MediaMuxer writes broken Ogg containers:
+    if (PlatformInfos.isAndroid && fileName.endsWith('.ogg')) {
+      bytes = remuxOggOpus(bytes);
+    }
+
+    final mimeType = lookupMimeType(fileName, headerBytes: bytes);
+    final extension = mimeType == null ? null : extensionFromMime(mimeType);
+    if (extension != null) {
+      fileName =
+          'voice_message_${DateTime.now().millisecondsSinceEpoch}.$extension';
+    }
 
     final file = MatrixAudioFile(
       bytes: bytes,
-      name: fileName ?? audioFile.path,
+      name: fileName,
+      mimeType: mimeType,
     );
 
-    room
-        .sendFileEvent(
-          file,
-          inReplyTo: replyEvent,
-          threadRootEventId: activeThreadId,
-          extraContent: {
-            'info': {...file.info, 'duration': duration},
-            'org.matrix.msc3245.voice': {},
-            'org.matrix.msc1767.audio': {
-              'duration': duration,
-              'waveform': waveform,
-            },
+    try {
+      await room.sendFileEvent(
+        file,
+        inReplyTo: replyEvent,
+        threadRootEventId: activeThreadId,
+        extraContent: {
+          'info': {...file.info, 'duration': duration},
+          'org.matrix.msc3245.voice': {},
+          'org.matrix.msc1767.audio': {
+            'duration': duration,
+            'waveform': waveform,
           },
-        )
-        .catchError((e) {
-          scaffoldMessenger.showSnackBar(
-            SnackBar(content: Text((e as Object).toLocalizedString(context))),
-          );
-          return null;
-        });
+        },
+      );
+    } catch (e) {
+      if (!mounted) return;
+      scaffoldMessenger.showSnackBar(
+        SnackBar(content: Text(e.toLocalizedString(context))),
+      );
+      return;
+    }
     setState(() {
       replyEvent = null;
     });
@@ -772,18 +1120,11 @@ class ChatController extends State<ChatPageWithRoom>
   String _getSelectedEventString() {
     var copyString = '';
     if (selectedEvents.length == 1) {
-      return selectedEvents.first
-          .getDisplayEvent(timeline!)
-          .calcLocalizedBodyFallback(MatrixLocals(L10n.of(context)));
+      return selectedEvents.first.getDisplayEvent(timeline!).body;
     }
     for (final event in selectedEvents) {
       if (copyString.isNotEmpty) copyString += '\n\n';
-      copyString += event
-          .getDisplayEvent(timeline!)
-          .calcLocalizedBodyFallback(
-            MatrixLocals(L10n.of(context)),
-            withSenderNamePrefix: true,
-          );
+      copyString += event.getDisplayEvent(timeline!).body;
     }
     return copyString;
   }
@@ -798,45 +1139,32 @@ class ChatController extends State<ChatPageWithRoom>
 
   Future<void> reportEventAction() async {
     final event = selectedEvents.single;
-    final score = await showModalActionPopup<int>(
-      context: context,
-      title: L10n.of(context).reportMessage,
-      message: L10n.of(context).howOffensiveIsThisContent,
-      cancelLabel: L10n.of(context).cancel,
-      actions: [
-        AdaptiveModalAction(
-          value: -100,
-          label: L10n.of(context).extremeOffensive,
-        ),
-        AdaptiveModalAction(value: -50, label: L10n.of(context).offensive),
-        AdaptiveModalAction(value: 0, label: L10n.of(context).inoffensive),
-      ],
-    );
-    if (score == null) return;
+    final l10n = L10n.of(context);
+    final scaffoldMessenger = ScaffoldMessenger.of(context);
+    if (!mounted) return;
     final reason = await showTextInputDialog(
       context: context,
-      title: L10n.of(context).whyDoYouWantToReportThis,
-      okLabel: L10n.of(context).ok,
-      cancelLabel: L10n.of(context).cancel,
-      hintText: L10n.of(context).reason,
+      title: l10n.whyDoYouWantToReportThis,
+      okLabel: l10n.ok,
+      cancelLabel: l10n.cancel,
+      hintText: l10n.reason,
     );
     if (reason == null || reason.isEmpty) return;
+    if (!mounted) return;
     final result = await showFutureLoadingDialog(
       context: context,
-      future: () => Matrix.of(context).client.reportEvent(
-        event.roomId!,
-        event.eventId,
-        reason: reason,
-        score: score,
-      ),
+      future: () => Matrix.of(
+        context,
+      ).client.reportEvent(event.roomId!, event.eventId, reason: reason),
     );
     if (result.error != null) return;
+    if (!mounted) return;
     setState(() {
       showEmojiPicker = false;
       selectedEvents.clear();
     });
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(L10n.of(context).contentHasBeenReported)),
+    scaffoldMessenger.showSnackBar(
+      SnackBar(content: Text(l10n.contentHasBeenReported)),
     );
   }
 
@@ -852,6 +1180,7 @@ class ChatController extends State<ChatPageWithRoom>
       }
       setState(selectedEvents.clear);
     } catch (e, s) {
+      if (!mounted) return;
       ErrorReporter(
         context,
         'Error while delete error events action',
@@ -876,6 +1205,7 @@ class ChatController extends State<ChatPageWithRoom>
         : null;
     if (reasonInput == null) return;
     final reason = reasonInput.isEmpty ? null : reasonInput;
+    if (!mounted) return;
     await showFutureLoadingDialog(
       context: context,
       futureWithProgress: (onProgress) async {
@@ -965,7 +1295,11 @@ class ChatController extends State<ChatPageWithRoom>
       context: context,
       builder: (context) => ShareScaffoldDialog(
         items: forwardEvents
-            .map((event) => ContentShareItem(event.content))
+            .map(
+              (event) => ContentShareItem(
+                event.content.copy()..remove('m.relates_to'),
+              ),
+            )
             .toList(),
       ),
     );
@@ -998,10 +1332,20 @@ class ChatController extends State<ChatPageWithRoom>
   Future<void> scrollToEventId(
     String eventId, {
     bool highlightEvent = true,
+    bool timelineReloaded = false,
   }) async {
+    if (!mounted) return;
     final foundEvent = timeline!.events.firstWhereOrNull(
       (event) => event.eventId == eventId,
     );
+
+    final threadRootId =
+        foundEvent?.relationshipType == RelationshipTypes.thread
+        ? foundEvent?.relationshipEventId
+        : null;
+    if (activeThreadId == null && threadRootId != null) {
+      return scrollToEventId(threadRootId, highlightEvent: highlightEvent);
+    }
 
     final eventIndex = foundEvent == null
         ? -1
@@ -1013,19 +1357,25 @@ class ChatController extends State<ChatPageWithRoom>
               .indexOf(foundEvent);
 
     if (eventIndex == -1) {
+      if (foundEvent != null || timelineReloaded) return;
       setState(() {
         timeline = null;
         _scrolledUp = false;
-        loadTimelineFuture = _getTimeline(eventContextId: eventId).onError(
-          ErrorReporter(
-            context,
-            'Unable to load timeline after scroll to ID',
-          ).onErrorCallback,
-        );
+        loadTimelineFuture = _getTimeline(eventContextId: EventId(eventId))
+            .onError(
+              ErrorReporter(
+                context,
+                'Unable to load timeline after scroll to ID',
+              ).onErrorCallback,
+            );
       });
       await loadTimelineFuture;
       WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
-        scrollToEventId(eventId);
+        scrollToEventId(
+          eventId,
+          highlightEvent: highlightEvent,
+          timelineReloaded: true,
+        );
       });
       return;
     }
@@ -1056,6 +1406,8 @@ class ChatController extends State<ChatPageWithRoom>
       });
       await loadTimelineFuture;
     }
+    // Without split, offset 0 is the bottom of the list again:
+    setState(() => futureSplitEventId = null);
     scrollController.jumpTo(0);
   }
 
@@ -1068,6 +1420,7 @@ class ChatController extends State<ChatPageWithRoom>
     if (emoji == null) return;
     final text = sendController.text;
     final selection = sendController.selection;
+    final start = selection.baseOffset == -1 ? 0 : selection.baseOffset;
     final newText = sendController.text.isEmpty
         ? emoji.emoji
         : text.replaceRange(selection.start, selection.end, emoji.emoji);
@@ -1075,7 +1428,7 @@ class ChatController extends State<ChatPageWithRoom>
       text: newText,
       selection: TextSelection.collapsed(
         // don't forget an UTF-8 combined emoji might have a length > 1
-        offset: selection.baseOffset + emoji.emoji.length,
+        offset: start + emoji.emoji.length,
       ),
     );
   }
@@ -1099,28 +1452,52 @@ class ChatController extends State<ChatPageWithRoom>
     }
   }
 
-  void editSelectedEventAction() {
+  void _startEditingEvent(Event event, {bool clearSelection = false}) {
+    final timeline = this.timeline;
+    if (timeline == null) return;
+
     final client = currentRoomBundle.firstWhere(
-      (cl) => selectedEvents.first.senderId == cl!.userID,
+      (c) => c?.userID == event.senderId,
       orElse: () => null,
     );
-    if (client == null) {
-      return;
-    }
+    if (client == null) return;
+
     setSendingClient(client);
     setState(() {
       pendingText = sendController.text;
-      editEvent = selectedEvents.first;
-      sendController.text = editEvent!
-          .getDisplayEvent(timeline!)
-          .calcLocalizedBodyFallback(
-            MatrixLocals(L10n.of(context)),
-            withSenderNamePrefix: false,
-            hideReply: true,
-          );
-      selectedEvents.clear();
+      editEvent = event;
+      sendController.text = event
+          .getDisplayEvent(timeline)
+          .calcLocalizedBody(MatrixLocals(L10n.of(context)), hideReply: true);
+      if (clearSelection) selectedEvents.clear();
     });
     inputFocus.requestFocus();
+  }
+
+  void editSelectedEventAction() {
+    _startEditingEvent(selectedEvents.first, clearSelection: true);
+  }
+
+  void _editLastSentMessage() {
+    final timeline = this.timeline;
+    if (timeline == null) return;
+
+    final events = timeline.events.filterByVisibleInGui(
+      threadId: activeThreadId,
+    );
+
+    final lastOwnMessage = events.firstWhereOrNull(
+      (e) =>
+          e.type == EventTypes.Message &&
+          e.messageType == MessageTypes.Text &&
+          e.status.isSent &&
+          !e.redacted &&
+          currentRoomBundle.any((c) => c?.userID == e.senderId),
+    );
+
+    if (lastOwnMessage == null) return;
+
+    _startEditingEvent(lastOwnMessage);
   }
 
   Future<void> goToNewRoomAction() async {
@@ -1132,7 +1509,7 @@ class ChatController extends State<ChatPageWithRoom>
           true,
           false,
         );
-        users.sort((a, b) => a.powerLevel.compareTo(b.powerLevel));
+        users.sort((a, b) => a.powerLevel.level.compareTo(b.powerLevel.level));
         final via = users
             .map((user) => user.id.domain)
             .whereType<String>()
@@ -1177,13 +1554,7 @@ class ChatController extends State<ChatPageWithRoom>
     if (eventId is! String) {
       return null;
     }
-    // first fetch the last index the event was at
-    final index = thisEventsKeyMap[eventId];
-    if (index == null) {
-      return null;
-    }
-    // we need to +1 as 0 is the typing thing at the bottom
-    return index + 1;
+    return thisEventsKeyMap[eventId];
   }
 
   void onInputBarSubmitted(String _) {
@@ -1195,14 +1566,14 @@ class ChatController extends State<ChatPageWithRoom>
     room.client.getConfig();
 
     switch (choice) {
+      case AddPopupMenuActions.file:
+        sendFileAction();
+        return;
       case AddPopupMenuActions.image:
         sendFileAction(type: FileType.image);
         return;
       case AddPopupMenuActions.video:
         sendFileAction(type: FileType.video);
-        return;
-      case AddPopupMenuActions.file:
-        sendFileAction();
         return;
       case AddPopupMenuActions.poll:
         showAdaptiveBottomSheet(
@@ -1230,6 +1601,7 @@ class ChatController extends State<ChatPageWithRoom>
       okLabel: L10n.of(context).unpin,
       cancelLabel: L10n.of(context).cancel,
     );
+    if (!mounted) return;
     if (response == OkCancelResult.ok) {
       final events = room.pinnedEventIds
         ..removeWhere((oldEvent) => oldEvent == eventId);
@@ -1260,6 +1632,22 @@ class ChatController extends State<ChatPageWithRoom>
   Timer? _storeInputTimeoutTimer;
   static const Duration _storeInputTimeout = Duration(milliseconds: 500);
 
+  double? inputBarHeight;
+
+  void updateInputBarHeight() {
+    RenderBox? renderBox;
+    if (inputBarKey.currentContext?.findRenderObject() != null) {
+      renderBox = inputBarKey.currentContext!.findRenderObject() as RenderBox;
+    }
+
+    final height = renderBox?.size.height ?? 72.0;
+    if (height != inputBarHeight) {
+      setState(() {
+        inputBarHeight = height;
+      });
+    }
+  }
+
   void onInputBarChanged(String text) {
     if (_inputTextIsEmpty != text.isEmpty) {
       setState(() {
@@ -1289,6 +1677,7 @@ class ChatController extends State<ChatPageWithRoom>
     if (AppSettings.sendTypingNotifications.value) {
       typingCoolDown?.cancel();
       typingCoolDown = Timer(const Duration(seconds: 2), () {
+        if (!mounted) return;
         typingCoolDown = null;
         currentlyTyping = false;
         room.setTyping(false);
@@ -1315,51 +1704,6 @@ class ChatController extends State<ChatPageWithRoom>
   void showEventInfo([Event? event]) =>
       (event ?? selectedEvents.single).showInfoDialog(context);
 
-  Future<void> onPhoneButtonTap() async {
-    // VoIP required Android SDK 21
-    if (PlatformInfos.isAndroid) {
-      DeviceInfoPlugin().androidInfo.then((value) {
-        if (value.version.sdkInt < 21) {
-          Navigator.pop(context);
-          showOkAlertDialog(
-            context: context,
-            title: L10n.of(context).unsupportedAndroidVersion,
-            message: L10n.of(context).unsupportedAndroidVersionLong,
-            okLabel: L10n.of(context).close,
-          );
-        }
-      });
-    }
-    final callType = await showModalActionPopup<CallType>(
-      context: context,
-      title: L10n.of(context).warning,
-      message: L10n.of(context).videoCallsBetaWarning,
-      cancelLabel: L10n.of(context).cancel,
-      actions: [
-        AdaptiveModalAction(
-          label: L10n.of(context).voiceCall,
-          icon: const Icon(Icons.phone_outlined),
-          value: CallType.kVoice,
-        ),
-        AdaptiveModalAction(
-          label: L10n.of(context).videoCall,
-          icon: const Icon(Icons.video_call_outlined),
-          value: CallType.kVideo,
-        ),
-      ],
-    );
-    if (callType == null) return;
-
-    final voipPlugin = Matrix.of(context).voipPlugin;
-    try {
-      await voipPlugin!.voip.inviteToCall(room, callType);
-    } catch (e) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(e.toLocalizedString(context))));
-    }
-  }
-
   void cancelReplyEventAction() => setState(() {
     if (editEvent != null) {
       sendController.text = pendingText;
@@ -1368,6 +1712,31 @@ class ChatController extends State<ChatPageWithRoom>
     replyEvent = null;
     editEvent = null;
   });
+
+  void startOrJoinVideoCall() {
+    Matrix.of(context).activeCallRoomId.value = room.id;
+  }
+
+  bool supportLiveKitCalls = false;
+
+  Future<void> _cancelEditWithConfirmation() async {
+    final originalText = editEvent!
+        .getDisplayEvent(timeline!)
+        .calcLocalizedBody(MatrixLocals(L10n.of(context)), hideReply: true);
+
+    if (sendController.text != originalText) {
+      final result = await showOkCancelAlertDialog(
+        context: context,
+        title: L10n.of(context).areYouSure,
+        message: L10n.of(context).discardEdits,
+        okLabel: L10n.of(context).ok,
+        cancelLabel: L10n.of(context).cancel,
+      );
+      if (result == OkCancelResult.cancel) return;
+    }
+
+    cancelReplyEventAction();
+  }
 
   late final ValueNotifier<bool> _displayChatDetailsColumn;
 
@@ -1381,34 +1750,44 @@ class ChatController extends State<ChatPageWithRoom>
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Row(
-      children: [
-        Expanded(child: ChatView(this)),
-        ValueListenableBuilder(
-          valueListenable: _displayChatDetailsColumn,
-          builder: (context, displayChatDetailsColumn, _) =>
-              !FluffyThemes.isThreeColumnMode(context) ||
-                  room.membership != Membership.join ||
-                  !displayChatDetailsColumn
-              ? const SizedBox(height: double.infinity, width: 0)
-              : Container(
-                  width: FluffyThemes.columnWidth,
-                  clipBehavior: Clip.hardEdge,
-                  decoration: BoxDecoration(
-                    border: Border(
-                      left: BorderSide(width: 1, color: theme.dividerColor),
+    return Actions(
+      actions: kIsWeb
+          ? {}
+          : <Type, Action<Intent>>{
+              PasteTextIntent: CallbackAction<PasteTextIntent>(
+                onInvoke: (PasteTextIntent intent) =>
+                    _handleClipboardImagePaste(),
+              ),
+            },
+      child: Row(
+        children: [
+          Expanded(child: ChatView(this)),
+          ValueListenableBuilder(
+            valueListenable: _displayChatDetailsColumn,
+            builder: (context, displayChatDetailsColumn, _) =>
+                !FluffyThemes.isThreeColumnMode(context) ||
+                    room.membership != Membership.join ||
+                    !displayChatDetailsColumn
+                ? const SizedBox(height: double.infinity, width: 0)
+                : Container(
+                    width: FluffyThemes.columnWidth,
+                    clipBehavior: Clip.hardEdge,
+                    decoration: BoxDecoration(
+                      border: Border(
+                        left: BorderSide(width: 1, color: theme.dividerColor),
+                      ),
+                    ),
+                    child: ChatDetails(
+                      roomId: roomId,
+                      embeddedCloseButton: IconButton(
+                        icon: const Icon(Icons.close),
+                        onPressed: toggleDisplayChatDetailsColumn,
+                      ),
                     ),
                   ),
-                  child: ChatDetails(
-                    roomId: roomId,
-                    embeddedCloseButton: IconButton(
-                      icon: const Icon(Icons.close),
-                      onPressed: toggleDisplayChatDetailsColumn,
-                    ),
-                  ),
-                ),
-        ),
-      ],
+          ),
+        ],
+      ),
     );
   }
 }

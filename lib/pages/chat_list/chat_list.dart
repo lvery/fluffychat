@@ -1,37 +1,47 @@
+// SPDX-FileCopyrightText: 2019-Present Christian Kußowski
+// SPDX-FileCopyrightText: 2019-Present Contributors to FluffyChat
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+// ignore_for_file: experimental_member_use
+
 import 'dart:async';
-import 'dart:developer';
 
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-
+import 'package:collection/collection.dart';
 import 'package:cross_file/cross_file.dart';
-import 'package:flutter_shortcuts_new/flutter_shortcuts_new.dart';
-import 'package:go_router/go_router.dart';
-import 'package:matrix/matrix.dart' as sdk;
-import 'package:matrix/matrix.dart';
-import 'package:receive_sharing_intent/receive_sharing_intent.dart';
-import 'package:url_launcher/url_launcher_string.dart';
-
 import 'package:fluffychat/config/app_config.dart';
+import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pages/chat_list/chat_list_view.dart';
+import 'package:fluffychat/utils/error_reporter.dart';
 import 'package:fluffychat/utils/localized_exception_extension.dart';
 import 'package:fluffychat/utils/matrix_sdk_extensions/matrix_locals.dart';
 import 'package:fluffychat/utils/platform_infos.dart';
+import 'package:fluffychat/utils/position_from_build_context.dart';
 import 'package:fluffychat/utils/show_scaffold_dialog.dart';
 import 'package:fluffychat/utils/show_update_snackbar.dart';
 import 'package:fluffychat/widgets/adaptive_dialogs/show_modal_action_popup.dart';
 import 'package:fluffychat/widgets/adaptive_dialogs/show_ok_cancel_alert_dialog.dart';
 import 'package:fluffychat/widgets/adaptive_dialogs/show_text_input_dialog.dart';
-import 'package:fluffychat/widgets/avatar.dart';
 import 'package:fluffychat/widgets/future_loading_dialog.dart';
 import 'package:fluffychat/widgets/share_scaffold_dialog.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_callkit_incoming/entities/entities.dart';
+import 'package:flutter_callkit_incoming/flutter_callkit_incoming.dart';
+import 'package:flutter_shortcuts_new/flutter_shortcuts_new.dart';
+import 'package:go_router/go_router.dart';
+import 'package:livekit_client/livekit_client.dart' as lk;
+import 'package:material_ui/material_ui.dart';
+import 'package:matrix/matrix.dart' as sdk;
+import 'package:matrix/matrix.dart';
+import 'package:receive_sharing_intent/receive_sharing_intent.dart';
+
 import '../../../utils/account_bundles.dart';
 import '../../config/setting_keys.dart';
 import '../../utils/url_launcher.dart';
 import '../../widgets/matrix.dart';
 
-enum ActiveFilter { allChats, messages, groups, unread, spaces }
+enum ActiveFilter { allChats, unread, groups, messages, tag }
 
 extension LocalizedActiveFilter on ActiveFilter {
   String toLocalizedString(BuildContext context) {
@@ -44,14 +54,13 @@ extension LocalizedActiveFilter on ActiveFilter {
         return L10n.of(context).unread;
       case ActiveFilter.groups:
         return L10n.of(context).groups;
-      case ActiveFilter.spaces:
-        return L10n.of(context).spaces;
+      case ActiveFilter.tag:
+        throw 'Tags should not directly be displayed!';
     }
   }
 }
 
 class ChatList extends StatefulWidget {
-  static BuildContext? contextForVoip;
   final String? activeChat;
   final String? activeSpace;
   final bool displayNavigationRail;
@@ -73,13 +82,22 @@ class ChatListController extends State<ChatList>
 
   StreamSubscription? _intentFileStreamSubscription;
 
+  StreamSubscription? _callEventSubscription;
+
   late ActiveFilter activeFilter;
+  String? activeTag;
 
   String? _activeSpaceId;
+
   String? get activeSpaceId => _activeSpaceId;
 
   Future<void> setActiveSpace(String spaceId) async {
-    await Matrix.of(context).client.getRoomById(spaceId)!.postLoad();
+    await Matrix.of(context).client.getRoomById(RoomId(spaceId))!.postLoad();
+    if (!mounted) return;
+    if (!FluffyThemes.isColumnMode(context) &&
+        !AppSettings.displayNavigationRail.value) {
+      await AppSettings.displayNavigationRail.setItem(true);
+    }
 
     setState(() {
       _activeSpaceId = spaceId;
@@ -90,36 +108,41 @@ class ChatListController extends State<ChatList>
     _activeSpaceId = null;
   });
 
+  Future<void> _onCallEvent(CallEvent? event) async {
+    switch (event) {
+      case CallEventActionCallAccept():
+        _joinCallWith(event.callKitParams);
+        break;
+      case CallEventActionCallEnded():
+        final roomId = event.callKitParams.extra?.tryGet<String>('roomId');
+        if (roomId != null &&
+            Matrix.of(context).activeCallRoomId.value == roomId) {
+          Matrix.of(context).activeCallRoomId.value = null;
+        }
+        break;
+      case CallEventActionCallIncoming() || CallEventActionCallStart()
+          when PlatformInfos.isIOS:
+        // To have audio session correctly configured on iOS:
+        lk.AudioManager.instance.setEngineAvailability(.none);
+        break;
+      case CallEventActionCallToggleAudioSession() when PlatformInfos.isIOS:
+        // To have audio session correctly configured on iOS:
+        await lk.AudioManager.instance.setEngineAvailability(
+          event.isActive ? .defaultAvailability : .none,
+        );
+        break;
+      default:
+        break;
+    }
+  }
+
   Future<void> onChatTap(Room room) async {
-    if (room.membership == Membership.invite) {
-      final joinResult = await showFutureLoadingDialog(
-        context: context,
-        future: () async {
-          final waitForRoom = room.client.waitForRoomInSync(
-            room.id,
-            join: true,
-          );
-          await room.join();
-          await waitForRoom;
-        },
-        exceptionContext: ExceptionContext.joinRoom,
-      );
-      if (joinResult.error != null) return;
-    }
-
-    if (room.membership == Membership.ban) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(L10n.of(context).youHaveBeenBannedFromThisChat)),
-      );
-      return;
-    }
-
     if (room.membership == Membership.leave) {
       context.go('/rooms/archive/${room.id}');
       return;
     }
 
-    if (room.isSpace) {
+    if (room.membership == .join && room.isSpace) {
       setActiveSpace(room.id);
       return;
     }
@@ -137,8 +160,8 @@ class ChatListController extends State<ChatList>
         return (room) => !room.isSpace && !room.isDirectChat;
       case ActiveFilter.unread:
         return (room) => room.isUnreadOrInvited;
-      case ActiveFilter.spaces:
-        return (room) => room.isSpace;
+      case ActiveFilter.tag:
+        return (room) => room.tags.keys.contains(activeTag);
     }
   }
 
@@ -157,23 +180,25 @@ class ChatListController extends State<ChatList>
   static const String _serverStoreNamespace = 'im.fluffychat.search.server';
 
   Future<void> setServer() async {
+    final matrix = Matrix.of(context);
+    final l10n = L10n.of(context);
     final newServer = await showTextInputDialog(
       useRootNavigator: false,
-      title: L10n.of(context).changeTheHomeserver,
+      title: l10n.changeTheHomeserver,
       context: context,
-      okLabel: L10n.of(context).ok,
-      cancelLabel: L10n.of(context).cancel,
+      okLabel: l10n.ok,
+      cancelLabel: l10n.cancel,
       prefixText: 'https://',
-      hintText: Matrix.of(context).client.homeserver?.host,
+      hintText: matrix.client.homeserver?.host,
       initialText: searchServer,
       keyboardType: TextInputType.url,
       autocorrect: false,
-      validator: (server) => server.contains('.') == true
-          ? null
-          : L10n.of(context).invalidServerName,
+      validator: (server) =>
+          server.contains('.') == true ? null : l10n.invalidServerName,
     );
     if (newServer == null) return;
-    Matrix.of(context).store.setString(_serverStoreNamespace, newServer);
+    if (!mounted) return;
+    matrix.store.setString(_serverStoreNamespace, newServer);
     setState(() {
       searchServer = newServer;
     });
@@ -186,6 +211,7 @@ class ChatListController extends State<ChatList>
 
   Future<void> _search() async {
     final client = Matrix.of(context).client;
+    final scaffoldMessenger = ScaffoldMessenger.of(context);
     if (!isSearching) {
       setState(() {
         isSearching = true;
@@ -201,13 +227,13 @@ class ChatListController extends State<ChatList>
         limit: 20,
       );
 
-      if (searchQuery.isValidMatrixId &&
+      if (searchQuery.isValidMatrixIdStrict() &&
           searchQuery.sigil == '#' &&
           roomSearchResult.chunk.any(
                 (room) => room.canonicalAlias == searchQuery,
               ) ==
               false) {
-        final response = await client.getRoomIdByAlias(searchQuery);
+        final response = await client.getRoomIdByAlias(RoomAlias(searchQuery));
         final roomId = response.roomId;
         if (roomId != null) {
           roomSearchResult.chunk.add(
@@ -217,7 +243,7 @@ class ChatListController extends State<ChatList>
               numJoinedMembers: 0,
               roomId: roomId,
               worldReadable: false,
-              canonicalAlias: searchQuery,
+              canonicalAlias: RoomAlias(searchQuery),
             ),
           );
         }
@@ -228,9 +254,10 @@ class ChatListController extends State<ChatList>
       );
     } catch (e, s) {
       Logs().w('Searching has crashed', e, s);
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(e.toLocalizedString(context))));
+      if (!mounted) return;
+      scaffoldMessenger.showSnackBar(
+        SnackBar(content: Text(e.toLocalizedString(context))),
+      );
     }
     if (!isSearchMode) return;
     setState(() {
@@ -253,6 +280,14 @@ class ChatListController extends State<ChatList>
     if (globalSearch) {
       _coolDown = Timer(const Duration(milliseconds: 500), _search);
     }
+  }
+
+  void openNavrail() {
+    setState(() {
+      AppSettings.displayNavigationRail.setItem(
+        !AppSettings.displayNavigationRail.value,
+      );
+    });
   }
 
   void startSearch() {
@@ -293,10 +328,9 @@ class ChatListController extends State<ChatList>
   }
 
   Future<void> editSpace(BuildContext context, String spaceId) async {
-    await Matrix.of(context).client.getRoomById(spaceId)!.postLoad();
-    if (mounted) {
-      context.push('/rooms/$spaceId/details');
-    }
+    await Matrix.of(context).client.getRoomById(RoomId(spaceId))!.postLoad();
+    if (!context.mounted) return;
+    context.push('/rooms/$spaceId/details');
   }
 
   // Needs to match GroupsSpacesEntry for 'separate group' checking.
@@ -306,13 +340,12 @@ class ChatListController extends State<ChatList>
   String? get activeChat => widget.activeChat;
 
   void _processIncomingSharedMedia(List<SharedMediaFile> files) {
+    files.removeWhere(
+      (file) =>
+          file.path.startsWith(AppConfig.deepLinkPrefix) ||
+          Uri.tryParse(file.path)?.scheme == 'matrix',
+    );
     if (files.isEmpty) return;
-
-    if (files.singleOrNull?.path.startsWith(AppConfig.deepLinkPrefix) == true) {
-      return;
-    }
-
-    inspect(files);
 
     showScaffoldDialog(
       context: context,
@@ -356,23 +389,57 @@ class ChatListController extends State<ChatList>
     }
   }
 
+  void _joinCallWith(CallKitParams params) {
+    final roomId = params.extra?.tryGet<String>('roomId');
+    final clientName = params.extra?.tryGet<String>('clientName');
+    if (roomId != null) {
+      context.go('/rooms/$roomId?client=$clientName&action=call');
+    }
+  }
+
+  StreamSubscription? _onRoomTagUpdate;
+
+  @override
+  void didUpdateWidget(covariant ChatList oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.activeSpace != null &&
+        widget.activeSpace != oldWidget.activeSpace) {
+      setActiveSpace(widget.activeSpace!);
+    }
+  }
+
   @override
   void initState() {
-    activeFilter = ActiveFilter.allChats;
     _initReceiveSharingIntent();
-    _activeSpaceId = widget.activeSpace;
 
     scrollController.addListener(_onScroll);
     _waitForFirstSync();
-    _hackyWebRTCFixForWeb();
+    if (PlatformInfos.isMobile) {
+      _callEventSubscription = FlutterCallkitIncoming.onEvent.listen(
+        _onCallEvent,
+      );
+      // To have audio session correctly configured on iOS:
+      lk.AudioManager.instance.setAudioSessionManagementMode(
+        lk.AudioSessionManagementMode.externalCallSystem,
+      );
+      FlutterCallkitIncoming.activeCalls().then((calls) {
+        final params = calls.firstOrNull;
+        if (params == null) return;
+        _joinCallWith(params);
+      });
+    }
+
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (widget.activeSpace != null) {
+        setActiveSpace(widget.activeSpace!);
+      }
       if (mounted) {
-        _showLastSeenSupportBanner();
         searchServer = Matrix.of(
           context,
         ).store.getString(_serverStoreNamespace);
-        Matrix.of(context).backgroundPush?.setupPush();
-        UpdateNotifier.showUpdateSnackBar(context);
+        Matrix.of(context).backgroundPush?.setupPush(context);
+        UpdateNotifier.showUpdateDialog(context);
+        UpdateNotifier.showUpdateAvailableBanner(context);
       }
 
       // Workaround for system UI overlay style not applied on app start
@@ -381,6 +448,34 @@ class ChatListController extends State<ChatList>
       );
     });
 
+    _updateRoomTags();
+    _onRoomTagUpdate = Matrix.of(context).client.onSync.stream
+        .where(
+          (syncUpdate) =>
+              syncUpdate.rooms?.join?.values.any(
+                (roomUpdate) =>
+                    roomUpdate.accountData?.any(
+                      (accountData) => accountData.type == 'm.tag',
+                    ) ??
+                    false,
+              ) ??
+              false,
+        )
+        .listen(_updateRoomTags);
+
+    if (roomTags.containsKey(AppSettings.chatFilter.value)) {
+      activeFilter = ActiveFilter.tag;
+      activeTag = AppSettings.chatFilter.value;
+    } else {
+      activeFilter =
+          ActiveFilter.values.singleWhereOrNull(
+            (filter) => AppSettings.chatFilter.value == filter.name,
+          ) ??
+          ActiveFilter.allChats;
+    }
+
+    _processPushHelperCrashReport();
+
     super.initState();
   }
 
@@ -388,115 +483,59 @@ class ChatListController extends State<ChatList>
   void dispose() {
     _intentDataStreamSubscription?.cancel();
     _intentFileStreamSubscription?.cancel();
+    _callEventSubscription?.cancel();
+    _onRoomTagUpdate?.cancel();
     scrollController.removeListener(_onScroll);
+    searchController.dispose();
+    searchFocusNode.dispose();
+    scrollController.dispose();
+    scrolledToTop.dispose();
+    _clientStream.close();
     super.dispose();
   }
 
-  Future<void> _showLastSeenSupportBanner() async {
-    if (AppSettings.supportBannerOptOut.value) return;
-
-    if (AppSettings.lastSeenSupportBanner.value == 0) {
-      await AppSettings.lastSeenSupportBanner.setItem(
-        DateTime.now().millisecondsSinceEpoch,
-      );
-      return;
-    }
-
-    final lastSeenSupportBanner = DateTime.fromMillisecondsSinceEpoch(
-      AppSettings.lastSeenSupportBanner.value,
-    );
-
-    if (DateTime.now().difference(lastSeenSupportBanner) >=
-        Duration(days: 6 * 7)) {
-      final theme = Theme.of(context);
-      final messenger = ScaffoldMessenger.of(context);
-      messenger.showMaterialBanner(
-        MaterialBanner(
-          backgroundColor: theme.colorScheme.errorContainer,
-          leading: CloseButton(
-            color: theme.colorScheme.onErrorContainer,
-            onPressed: () async {
-              final okCancelResult = await showOkCancelAlertDialog(
-                context: context,
-                title: L10n.of(context).skipSupportingFluffyChat,
-                message: L10n.of(context).fluffyChatSupportBannerMessage,
-                okLabel: L10n.of(context).iDoNotWantToSupport,
-                cancelLabel: L10n.of(context).iAlreadySupportFluffyChat,
-                isDestructive: true,
-              );
-              switch (okCancelResult) {
-                case null:
-                  return;
-                case OkCancelResult.ok:
-                  messenger.clearMaterialBanners();
-                  return;
-                case OkCancelResult.cancel:
-                  messenger.clearMaterialBanners();
-                  await AppSettings.supportBannerOptOut.setItem(true);
-                  return;
-              }
-            },
-          ),
-          content: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 8.0),
-            child: Text(
-              L10n.of(context).fluffyChatSupportBannerMessage,
-              style: TextStyle(color: theme.colorScheme.onErrorContainer),
-            ),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () {
-                messenger.clearMaterialBanners();
-                launchUrlString(
-                  'https://fluffychat.im/faq/#how_can_i_support_fluffychat',
-                );
-              },
-              child: Text(
-                L10n.of(context).support,
-                style: TextStyle(color: theme.colorScheme.onErrorContainer),
-              ),
-            ),
-          ],
-        ),
-      );
-      await AppSettings.lastSeenSupportBanner.setItem(
-        DateTime.now().millisecondsSinceEpoch,
-      );
-    }
-
-    return;
+  void _processPushHelperCrashReport() {
+    if (AppSettings.autoSendErrorReports.value != true) return;
+    final store = Matrix.of(context).store;
+    final report = store.getStringList(AppConfig.pushHelperCrashReportKey);
+    if (report == null) return;
+    store.remove(AppConfig.pushHelperCrashReportKey);
+    ErrorReporter(
+      context,
+      'Push Helper has been crashed',
+    ).onErrorCallback(report.first, StackTrace.fromString(report.last));
   }
 
   Future<void> chatContextAction(
     Room room,
     BuildContext posContext, [
     Room? space,
+    Offset? globalPosition,
   ]) async {
-    final overlay =
-        Overlay.of(posContext).context.findRenderObject() as RenderBox;
-
-    final button = posContext.findRenderObject() as RenderBox;
-
-    final position = RelativeRect.fromRect(
-      Rect.fromPoints(
-        button.localToGlobal(const Offset(0, -65), ancestor: overlay),
-        button.localToGlobal(
-          button.size.bottomRight(Offset.zero) + const Offset(-50, 0),
-          ancestor: overlay,
+    final RelativeRect position;
+    if (globalPosition != null) {
+      position = posContext.positionAt(globalPosition);
+    } else {
+      final overlay =
+          Overlay.of(posContext).context.findRenderObject() as RenderBox;
+      final button = posContext.findRenderObject() as RenderBox;
+      position = RelativeRect.fromRect(
+        Rect.fromPoints(
+          button.localToGlobal(const Offset(0, -65), ancestor: overlay),
+          button.localToGlobal(
+            button.size.bottomRight(Offset.zero) + const Offset(-50, 0),
+            ancestor: overlay,
+          ),
         ),
-      ),
-      Offset.zero & overlay.size,
-    );
-
-    final displayname = room.getLocalizedDisplayname(
-      MatrixLocals(L10n.of(context)),
-    );
+        Offset.zero & overlay.size,
+      );
+    }
 
     final spacesWithPowerLevels = room.client.rooms
         .where(
           (space) =>
               space.isSpace &&
+              space.id != room.id &&
               space.canChangeStateEvent(EventTypes.SpaceChild) &&
               !space.spaceChildren.any((c) => c.roomId == room.id),
         )
@@ -506,39 +545,6 @@ class ChatListController extends State<ChatList>
       context: posContext,
       position: position,
       items: [
-        PopupMenuItem(
-          value: ChatContextAction.open,
-          child: Row(
-            spacing: 12.0,
-            children: [
-              Avatar(mxContent: room.avatar, name: displayname, size: 24),
-              ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 200),
-                child: Text(displayname, maxLines: 1, overflow: .ellipsis),
-              ),
-            ],
-          ),
-        ),
-        if (space != null)
-          PopupMenuItem(
-            value: ChatContextAction.goToSpace,
-            child: Row(
-              mainAxisSize: .min,
-              children: [
-                Avatar(
-                  mxContent: space.avatar,
-                  size: Avatar.defaultSize / 2,
-                  name: space.getLocalizedDisplayname(),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Text(
-                    L10n.of(context).goToSpace(space.getLocalizedDisplayname()),
-                  ),
-                ),
-              ],
-            ),
-          ),
         if (room.membership == Membership.join) ...[
           PopupMenuItem(
             value: ChatContextAction.mute,
@@ -596,39 +602,65 @@ class ChatListController extends State<ChatList>
                 ],
               ),
             ),
-          if (!room.isFavourite)
-            PopupMenuItem(
-              value: ChatContextAction.lowPriority,
-              child: Row(
-                mainAxisSize: .min,
-                children: [
-                  Icon(
-                    room.isLowPriority
-                        ? Icons.low_priority
-                        : Icons.low_priority_outlined,
-                  ),
-                  const SizedBox(width: 12),
-                  Text(
-                    room.isLowPriority
-                        ? L10n.of(context).unsetLowPriority
-                        : L10n.of(context).setLowPriority,
-                  ),
-                ],
-              ),
-            ),
-          if (spacesWithPowerLevels.isNotEmpty)
-            PopupMenuItem(
-              value: ChatContextAction.addToSpace,
-              child: Row(
-                mainAxisSize: .min,
-                children: [
-                  const Icon(Icons.group_work_outlined),
-                  const SizedBox(width: 12),
-                  Text(L10n.of(context).addToSpace),
-                ],
-              ),
-            ),
         ],
+
+        if (!room.isFavourite)
+          PopupMenuItem(
+            value: ChatContextAction.lowPriority,
+            child: Row(
+              mainAxisSize: .min,
+              children: [
+                Icon(
+                  room.isLowPriority
+                      ? Icons.low_priority
+                      : Icons.low_priority_outlined,
+                ),
+                const SizedBox(width: 12),
+                Text(
+                  room.isLowPriority
+                      ? L10n.of(context).unsetLowPriority
+                      : L10n.of(context).setLowPriority,
+                ),
+              ],
+            ),
+          ),
+        if (activeTag == null)
+          PopupMenuItem(
+            value: ChatContextAction.addTag,
+            child: Row(
+              mainAxisSize: .min,
+              children: [
+                Icon(Icons.bookmark_add_outlined),
+                const SizedBox(width: 12),
+                Text(L10n.of(context).addTag),
+              ],
+            ),
+          )
+        else
+          PopupMenuItem(
+            value: ChatContextAction.removeTag,
+            child: Row(
+              mainAxisSize: .min,
+              children: [
+                Icon(Icons.bookmark_remove_outlined),
+                const SizedBox(width: 12),
+                Text(L10n.of(context).removeTag),
+              ],
+            ),
+          ),
+        if (spacesWithPowerLevels.isNotEmpty)
+          PopupMenuItem(
+            value: ChatContextAction.addToSpace,
+            child: Row(
+              mainAxisSize: .min,
+              children: [
+                const Icon(Icons.group_work_outlined),
+                const SizedBox(width: 12),
+                Text(L10n.of(context).addToSpace),
+              ],
+            ),
+          ),
+        PopupMenuDivider(),
         PopupMenuItem(
           value: ChatContextAction.leave,
           child: Row(
@@ -677,12 +709,6 @@ class ChatListController extends State<ChatList>
     if (!mounted) return;
 
     switch (action) {
-      case ChatContextAction.open:
-        onChatTap(room);
-        return;
-      case ChatContextAction.goToSpace:
-        setActiveSpace(space!.id);
-        return;
       case ChatContextAction.favorite:
         await showFutureLoadingDialog(
           context: context,
@@ -706,10 +732,8 @@ class ChatListController extends State<ChatList>
         );
         return;
       case ChatContextAction.block:
-        final inviteEvent = room.getState(
-          EventTypes.RoomMember,
-          room.client.userID!,
-        );
+        final inviteEvent = await room.requestUser(room.client.userID!);
+        if (!mounted) return;
         context.go(
           '/rooms/settings/security/ignorelist',
           extra: inviteEvent?.senderId,
@@ -733,6 +757,7 @@ class ChatListController extends State<ChatList>
         final space = await showModalActionPopup(
           context: context,
           title: L10n.of(context).space,
+          cancelLabel: L10n.of(context).cancel,
           actions: spacesWithPowerLevels
               .map(
                 (space) => AdaptiveModalAction(
@@ -745,6 +770,7 @@ class ChatListController extends State<ChatList>
               .toList(),
         );
         if (space == null) return;
+        if (!mounted) return;
         await showFutureLoadingDialog(
           context: context,
           future: () => space.setSpaceChild(room.id),
@@ -755,31 +781,81 @@ class ChatListController extends State<ChatList>
           future: () => room.setLowPriority(!room.isLowPriority),
         );
         return;
+      case ChatContextAction.addTag:
+        final existingTags = List.of(roomTags.keys);
+        existingTags.removeWhere(room.tags.containsKey);
+        String? tag;
+        if (existingTags.isNotEmpty) {
+          tag = await showModalActionPopup<String?>(
+            context: context,
+            actions: [
+              ...existingTags.map((tag) {
+                final displayTag = tag.replaceFirst('u.', '');
+                return AdaptiveModalAction(
+                  label: displayTag,
+                  value: displayTag,
+                );
+              }),
+              AdaptiveModalAction(
+                label: L10n.of(context).createNewTag,
+                value: null,
+              ),
+            ],
+          );
+          if (!mounted) return;
+        }
+        tag ??= await showTextInputDialog(
+          context: context,
+          title: L10n.of(context).addTag,
+          hintText: L10n.of(context).tagName,
+        );
+        final newTag = tag;
+        if (!mounted) return;
+        if (newTag == null) return;
+        await showFutureLoadingDialog(
+          context: context,
+          future: () => room.addTag('u.$newTag'),
+        );
+        return;
+      case ChatContextAction.removeTag:
+        await showFutureLoadingDialog(
+          context: context,
+          future: () => room.removeTag(activeTag!),
+        );
+        return;
     }
   }
 
-  Future<void> dismissStatusList() async {
-    final result = await showOkCancelAlertDialog(
-      title: L10n.of(context).hidePresences,
-      context: context,
-    );
-    if (result == OkCancelResult.ok) {
-      AppSettings.showPresences.setItem(false);
-      setState(() {});
+  Map<String, int> roomTags = {};
+
+  void _updateRoomTags([_]) {
+    roomTags.clear();
+    for (final room in Matrix.of(context).client.rooms) {
+      for (final tag in room.tags.keys) {
+        if (tag.startsWith('u.')) roomTags[tag] = (roomTags[tag] ?? 0) + 1;
+      }
     }
+    setState(() {
+      if (activeTag != null && !roomTags.keys.contains(activeTag)) {
+        activeTag = null;
+        activeFilter = ActiveFilter.allChats;
+      }
+    });
   }
 
   Future<void> setStatus() async {
+    final l10n = L10n.of(context);
     final client = Matrix.of(context).client;
     final currentPresence = await client.fetchCurrentPresence(client.userID!);
+    if (!mounted) return;
     final input = await showTextInputDialog(
       useRootNavigator: false,
       context: context,
-      title: L10n.of(context).setStatus,
-      message: L10n.of(context).leaveEmptyToClearStatus,
-      okLabel: L10n.of(context).ok,
-      cancelLabel: L10n.of(context).cancel,
-      hintText: L10n.of(context).statusExampleMessage,
+      title: l10n.setStatus,
+      message: l10n.leaveEmptyToClearStatus,
+      okLabel: l10n.ok,
+      cancelLabel: l10n.cancel,
+      hintText: l10n.statusExampleMessage,
       maxLines: 6,
       minLines: 1,
       maxLength: 255,
@@ -849,10 +925,17 @@ class ChatListController extends State<ChatList>
     }
   }
 
-  void setActiveFilter(ActiveFilter filter) {
+  void setActiveFilter(ActiveFilter filter, String? tag) {
+    if (filter == ActiveFilter.tag && tag == null) {
+      throw ('Must set a tag when setting filter to tags!');
+    }
     setState(() {
+      activeTag = tag;
       activeFilter = filter;
     });
+    AppSettings.chatFilter.setItem(
+      filter == ActiveFilter.tag ? tag! : filter.name,
+    );
   }
 
   void setActiveClient(Client client) {
@@ -907,18 +990,21 @@ class ChatListController extends State<ChatList>
     if (action == null) return;
     switch (action) {
       case EditBundleAction.addToBundle:
+        if (!mounted) return;
         final bundle = await showTextInputDialog(
           context: context,
           title: l10n.bundleName,
           hintText: l10n.bundleName,
         );
         if (bundle == null || bundle.isEmpty || bundle.isEmpty) return;
+        if (!mounted) return;
         await showFutureLoadingDialog(
           context: context,
           future: () => client.setAccountBundle(bundle),
         );
         break;
       case EditBundleAction.removeFromBundle:
+        if (!mounted) return;
         await showFutureLoadingDialog(
           context: context,
           future: () => client.removeFromAccountBundle(activeBundle!),
@@ -951,20 +1037,16 @@ class ChatListController extends State<ChatList>
   @override
   Widget build(BuildContext context) => ChatListView(this);
 
-  void _hackyWebRTCFixForWeb() {
-    ChatList.contextForVoip = context;
-  }
-
   Future<void> dehydrate() => Matrix.of(context).dehydrateAction(context);
 }
 
 enum EditBundleAction { addToBundle, removeFromBundle }
 
 enum ChatContextAction {
-  open,
-  goToSpace,
   favorite,
   lowPriority,
+  addTag,
+  removeTag,
   markUnread,
   mute,
   leave,

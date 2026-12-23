@@ -63,7 +63,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "areGuestsAllowedToJoin": "Чи дозволено гостям приєднуватись",
+    "areGuestsAllowedToJoin": "Чи дозволено гостям приєднуватись?",
     "@areGuestsAllowedToJoin": {
         "type": "String",
         "placeholders": {}
@@ -124,30 +124,6 @@
         "type": "String",
         "placeholders": {
             "username": {
-                "type": "String"
-            }
-        }
-    },
-    "changedTheChatDescriptionTo": "{username} змінює опис бесіди на: '{description}'",
-    "@changedTheChatDescriptionTo": {
-        "type": "String",
-        "placeholders": {
-            "username": {
-                "type": "String"
-            },
-            "description": {
-                "type": "String"
-            }
-        }
-    },
-    "changedTheChatNameTo": "{username} змінює назву бесіди на: '{chatname}'",
-    "@changedTheChatNameTo": {
-        "type": "String",
-        "placeholders": {
-            "username": {
-                "type": "String"
-            },
-            "chatname": {
                 "type": "String"
             }
         }
@@ -337,7 +313,7 @@
             }
         }
     },
-    "countParticipants": "Учасників: {count}",
+    "countParticipants": "{count, plural, =1{1 учасник} other{Учасників: {count}}}",
     "@countParticipants": {
         "type": "String",
         "placeholders": {
@@ -392,11 +368,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "device": "Пристрій",
-    "@device": {
-        "type": "String",
-        "placeholders": {}
-    },
     "devices": "Пристрої",
     "@devices": {
         "type": "String",
@@ -424,11 +395,6 @@
     },
     "emoteInvalid": "Неприпустимий короткий код емодзі!",
     "@emoteInvalid": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "emoteSettings": "Налаштування емодзі",
-    "@emoteSettings": {
         "type": "String",
         "placeholders": {}
     },
@@ -466,16 +432,6 @@
             }
         }
     },
-    "fileName": "Назва файлу",
-    "@fileName": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "fluffychat": "FluffyChat",
-    "@fluffychat": {
-        "type": "String",
-        "placeholders": {}
-    },
     "forward": "Переслати",
     "@forward": {
         "type": "String",
@@ -493,11 +449,6 @@
     },
     "group": "Група",
     "@group": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "groupIsPublic": "Загальнодоступна група",
-    "@groupIsPublic": {
         "type": "String",
         "placeholders": {}
     },
@@ -534,11 +485,6 @@
     },
     "help": "Довідка",
     "@help": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "id": "ID",
-    "@id": {
         "type": "String",
         "placeholders": {}
     },
@@ -595,7 +541,7 @@
             }
         }
     },
-    "isTyping": "пише…",
+    "isTyping": "пише",
     "@isTyping": {
         "type": "String",
         "placeholders": {}
@@ -710,11 +656,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "needPantalaimonWarning": "Майте на увазі, що на цей час вам потрібен Pantalaimon, щоб використовувати наскрізне шифрування.",
-    "@needPantalaimonWarning": {
-        "type": "String",
-        "placeholders": {}
-    },
     "newMessageInFluffyChat": "💬 Нове повідомлення у FluffyChat",
     "@newMessageInFluffyChat": {
         "type": "String",
@@ -732,11 +673,6 @@
     },
     "noGoogleServicesWarning": "Схоже, Firebase Cloud Messaging недоступна на вашому пристрої. Щоб отримувати push-сповіщення, радимо встановити ntfy. За допомогою ntfy або іншого постачальника Unified Push ви можете отримувати push-сповіщення у безпечний спосіб. Ви можете завантажити ntfy з PlayStore або з F-Droid.",
     "@noGoogleServicesWarning": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "none": "Нічого",
-    "@none": {
         "type": "String",
         "placeholders": {}
     },
@@ -785,20 +721,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "pickImage": "Вибрати зображення",
-    "@pickImage": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "play": "Відтворити {fileName}",
-    "@play": {
-        "type": "String",
-        "placeholders": {
-            "fileName": {
-                "type": "String"
-            }
-        }
-    },
     "pleaseEnterYourPassword": "Введіть свій пароль",
     "@pleaseEnterYourPassword": {
         "type": "String",
@@ -811,11 +733,6 @@
     },
     "publicRooms": "Загальнодоступні кімнати",
     "@publicRooms": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "recording": "Запис",
-    "@recording": {
         "type": "String",
         "placeholders": {}
     },
@@ -852,15 +769,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "removedBy": "Вилучено користувачем {username}",
-    "@removedBy": {
-        "type": "String",
-        "placeholders": {
-            "username": {
-                "type": "String"
-            }
-        }
-    },
     "unbanFromChat": "Розблокувати у бесіді",
     "@unbanFromChat": {
         "type": "String",
@@ -868,11 +776,6 @@
     },
     "reply": "Відповісти",
     "@reply": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "requestPermission": "Запит дозволу",
-    "@requestPermission": {
         "type": "String",
         "placeholders": {}
     },
@@ -1005,12 +908,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "title": "FluffyChat",
-    "@title": {
-        "description": "Title for the application",
-        "type": "String",
-        "placeholders": {}
-    },
     "tryToSendAgain": "Спробуйте надіслати ще раз",
     "@tryToSendAgain": {
         "type": "String",
@@ -1030,11 +927,6 @@
     },
     "unblockDevice": "Розблокувати пристрій",
     "@unblockDevice": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "unknownDevice": "Невідомий пристрій",
-    "@unknownDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -1099,11 +991,6 @@
             }
         }
     },
-    "username": "Ім'я користувача",
-    "@username": {
-        "type": "String",
-        "placeholders": {}
-    },
     "userSentUnknownEvent": "{username} надсилає подію {type}",
     "@userSentUnknownEvent": {
         "type": "String",
@@ -1115,11 +1002,6 @@
                 "type": "String"
             }
         }
-    },
-    "verify": "Перевірити",
-    "@verify": {
-        "type": "String",
-        "placeholders": {}
     },
     "verifyStart": "Почати перевірку",
     "@verifyStart": {
@@ -1133,11 +1015,6 @@
     },
     "verifyTitle": "Перевірка іншого облікового запису",
     "@verifyTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "videoCall": "Відеовиклик",
-    "@videoCall": {
         "type": "String",
         "placeholders": {}
     },
@@ -1201,16 +1078,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "youHaveBeenBannedFromThisChat": "Ви були заблоковані у цій бесіді",
-    "@youHaveBeenBannedFromThisChat": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "pushRules": "Правила сповіщень",
-    "@pushRules": {
-        "type": "String",
-        "placeholders": {}
-    },
     "notifications": "Сповіщення",
     "@notifications": {
         "type": "String",
@@ -1231,23 +1098,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "emotePacks": "Набори емодзі для кімнати",
-    "@emotePacks": {
-        "type": "String",
-        "placeholders": {}
-    },
     "edit": "Редагувати",
     "@edit": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "directChats": "Особисті бесіди",
-    "@directChats": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "deviceId": "ID пристрою",
-    "@deviceId": {
         "type": "String",
         "placeholders": {}
     },
@@ -1377,11 +1229,6 @@
             }
         }
     },
-    "online": "Онлайн",
-    "@online": {
-        "type": "String",
-        "placeholders": {}
-    },
     "oopsPushError": "Дідько! На жаль, сталася помилка під час налаштування push-сповіщень.",
     "@oopsPushError": {
         "type": "String",
@@ -1392,18 +1239,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pleaseEnter4Digits": "Введіть 4 цифри або залиште порожнім, щоб вимкнути блокування застосунку.",
-    "@pleaseEnter4Digits": {
-        "type": "String",
-        "placeholders": {}
-    },
     "redactMessage": "Редагувати повідомлення",
     "@redactMessage": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "register": "Зареєструватися",
-    "@register": {
         "type": "String",
         "placeholders": {}
     },
@@ -1424,11 +1261,6 @@
     },
     "weSentYouAnEmail": "Ми надіслали вам електронний лист",
     "@weSentYouAnEmail": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "wipeChatBackup": "Стерти резервну копію бесіди, щоб створити новий ключ відновлення?",
-    "@wipeChatBackup": {
         "type": "String",
         "placeholders": {}
     },
@@ -1460,16 +1292,6 @@
     "commandInvalid": "Неприпустима команда",
     "@commandInvalid": {
         "type": "String"
-    },
-    "extremeOffensive": "Украй образливий",
-    "@extremeOffensive": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "howOffensiveIsThisContent": "Наскільки образливий цей вміст?",
-    "@howOffensiveIsThisContent": {
-        "type": "String",
-        "placeholders": {}
     },
     "participant": "Учасник",
     "@participant": {
@@ -1513,11 +1335,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "allChats": "Усі бесіди",
-    "@allChats": {
-        "type": "String",
-        "placeholders": {}
-    },
     "commandHint_join": "Приєднатися до цієї кімнати",
     "@commandHint_join": {
         "type": "String",
@@ -1547,11 +1364,6 @@
                 "type": "String"
             }
         }
-    },
-    "hideRedactedEvents": "Сховати змінені події",
-    "@hideRedactedEvents": {
-        "type": "String",
-        "placeholders": {}
     },
     "synchronizingPleaseWait": "Синхронізація… Будь ласка, зачекайте.",
     "@synchronizingPleaseWait": {
@@ -1604,11 +1416,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "transferFromAnotherDevice": "Перенесення з іншого пристрою",
-    "@transferFromAnotherDevice": {
-        "type": "String",
-        "placeholders": {}
-    },
     "sendMessages": "Надсилати повідомлення",
     "@sendMessages": {
         "type": "String",
@@ -1634,19 +1441,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "everythingReady": "Усе готово!",
-    "@everythingReady": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "homeserver": "Домашній сервер",
     "groups": "Групи",
     "@groups": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "inoffensive": "Необразливий",
-    "@inoffensive": {
         "type": "String",
         "placeholders": {}
     },
@@ -1655,17 +1451,11 @@
         "type": "String",
         "placeholders": {}
     },
-    "chatBackupDescription": "Ваші повідомлення захищені ключем відновлення. Переконайтеся, що ви не втратите його.",
-    "@chatBackupDescription": {
-        "type": "String",
-        "placeholders": {}
-    },
     "chatBackup": "Резервне копіювання бесіди",
     "@chatBackup": {
         "type": "String",
         "placeholders": {}
     },
-    "yourChatBackupHasBeenSetUp": "Рез. копію чату налаштовано.",
     "clearArchive": "Очистити архів",
     "commandHint_html": "Надіслати текст у форматі HTML",
     "@commandHint_html": {
@@ -1702,24 +1492,12 @@
         "type": "String",
         "placeholders": {}
     },
-    "offensive": "Образливий",
-    "@offensive": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "offline": "Офлайн",
-    "@offline": {
-        "type": "String",
-        "placeholders": {}
-    },
     "addAccount": "Додати обліковий запис",
-    "enableMultiAccounts": "(БЕТА) Увімкнути кілька облікових записів на цьому пристрої",
     "openInMaps": "Відкрити в картах",
     "@openInMaps": {
         "type": "String",
         "placeholders": {}
     },
-    "serverRequiresEmail": "Цей сервер потребує перевірки вашої адресу е-пошти для реєстрації.",
     "pleaseFollowInstructionsOnWeb": "Виконайте вказівки вебсайту та торкніться далі.",
     "@pleaseFollowInstructionsOnWeb": {
         "type": "String",
@@ -1747,11 +1525,6 @@
     },
     "tooManyRequestsWarning": "Забагато запитів. Спробуйте пізніше!",
     "@tooManyRequestsWarning": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "unavailable": "Недоступний",
-    "@unavailable": {
         "type": "String",
         "placeholders": {}
     },
@@ -1828,11 +1601,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "showPassword": "Показати пароль",
-    "@showPassword": {
-        "type": "String",
-        "placeholders": {}
-    },
     "editRoomAliases": "Змінити псевдоніми кімнати",
     "@editRoomAliases": {
         "type": "String",
@@ -1858,7 +1626,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "pleaseEnterYourPin": "Введіть свій PIN-код",
+    "pleaseEnterYourPin": "Будь ласка, введіть свій PIN-код",
     "@pleaseEnterYourPin": {
         "type": "String",
         "placeholders": {}
@@ -1875,11 +1643,6 @@
     },
     "yourPublicKey": "Ваш відкритий ключ",
     "@yourPublicKey": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "spaceIsPublic": "Простір загальнодоступний",
-    "@spaceIsPublic": {
         "type": "String",
         "placeholders": {}
     },
@@ -1907,11 +1670,9 @@
     "repeatPassword": "Повторіть пароль",
     "messageInfo": "Відомості про повідомлення",
     "time": "Час",
-    "messageType": "Тип повідомлення",
     "openGallery": "Відкрити галерею",
     "sender": "Відправник",
     "removeFromSpace": "Вилучити з простору",
-    "start": "Почати",
     "commandHint_discardsession": "Відкинути сеанс",
     "@commandHint_discardsession": {
         "type": "String",
@@ -1932,10 +1693,8 @@
         "type": "String",
         "description": "Usage hint for the command /dm"
     },
-    "dismiss": "Відхилити",
     "markAsRead": "Позначити прочитаним",
     "reportUser": "Поскаржився на користувача",
-    "openChat": "Відкрити бесіду",
     "reactedWith": "{sender} реагує з {reaction}",
     "@reactedWith": {
         "type": "String",
@@ -1951,12 +1710,8 @@
     "emojis": "Емодзі",
     "pinMessage": "Прикріпити в кімнаті",
     "confirmEventUnpin": "Ви впевнені, що бажаєте назавжди відкріпити подію?",
-    "placeCall": "Здійснити виклик",
     "unsupportedAndroidVersion": "Непідтримувана версія Android",
-    "voiceCall": "Голосовий виклик",
     "unsupportedAndroidVersionLong": "Для цієї функції потрібна новіша версія Android. Перевірте наявність оновлень або підтримку Lineage OS.",
-    "videoCallsBetaWarning": "Зауважте, що відеовиклики на ранньому етапі розробки. Вони можуть працювати не так, як очікувалося, або взагалі не працювати на всіх платформах.",
-    "experimentalVideoCalls": "Експериментальні відеовиклики",
     "youInvitedBy": "📩 Ви були запрошені {user}",
     "@youInvitedBy": {
         "placeholders": {
@@ -2016,16 +1771,10 @@
             }
         }
     },
-    "saveKeyManuallyDescription": "Збережіть цей ключ вручну, запустивши діалогове вікно спільного доступу до системи або буфер обміну.",
     "storeInAndroidKeystore": "Зберегти в Android KeyStore",
     "storeInAppleKeyChain": "Зберегти в Apple KeyChain",
     "storeSecurlyOnThisDevice": "Зберегти безпечно на цей пристрій",
-    "pleaseEnterRecoveryKeyDescription": "Щоб розблокувати старі повідомлення, введіть ключ відновлення, згенерований у попередньому сеансі. Ваш ключ відновлення це НЕ ваш пароль.",
-    "recoveryKey": "Ключ відновлення",
-    "recoveryKeyLost": "Ключ відновлення втрачено?",
     "users": "Користувачі",
-    "unlockOldMessages": "Розблокувати старі повідомлення",
-    "storeInSecureStorageDescription": "Збережіть ключ відновлення в безпечному сховищі цього пристрою.",
     "countFiles": "{count} файлів",
     "@countFiles": {
         "placeholders": {
@@ -2053,12 +1802,7 @@
     "commandHint_markasdm": "Позначити кімнатою особистого спілкування для надання Matrix ID",
     "whyIsThisMessageEncrypted": "Чому це повідомлення нечитабельне?",
     "noKeyForThisMessage": "Це може статися, якщо повідомлення було надіслано до того, як ви ввійшли у свій обліковий запис на цьому пристрої.\n\nТакож можливо, що відправник заблокував ваш пристрій або щось пішло не так з під'єднанням до інтернету.\n\nЧи можете ви прочитати повідомлення на іншому сеансі? Тоді ви зможете перенести повідомлення з нього! Перейдіть до Налаштування > Пристрої та переконайтеся, що ваші пристрої перевірили один одного. Коли ви відкриєте кімнату наступного разу й обидва сеанси будуть на активні, ключі будуть передані автоматично.\n\nВи ж не хочете втрачати ключі після виходу або зміни пристроїв? Переконайтеся, що ви ввімкнули резервне копіювання бесід у налаштуваннях.",
-    "foregroundServiceRunning": "Це сповіщення з'являється під час роботи основної служби.",
-    "screenSharingTitle": "спільний доступ до екрана",
-    "newGroup": "Нова група",
     "newSpace": "Новий простір",
-    "allSpaces": "Усі простори",
-    "screenSharingDetail": "Ви ділитеся своїм екраном FuffyChat",
     "doNotShowAgain": "Не показувати знову",
     "commandHint_cuddle": "Надіслати пригортайку",
     "googlyEyesContent": "{senderName} надсилає вам гугл-очі",
@@ -2103,7 +1847,6 @@
     "encryptThisChat": "Зашифрувати цю бесіду",
     "disableEncryptionWarning": "З міркувань безпеки ви не можете вимкнути шифрування в бесіді, ув якій воно було ввімкнене раніше.",
     "sorryThatsNotPossible": "Вибачте... це неможливо",
-    "deviceKeys": "Ключі пристрою:",
     "reopenChat": "Відновити бесіду",
     "noOtherDevicesFound": "Інших пристроїв не знайдено",
     "noBackupWarning": "Увага! Якщо ви не ввімкнете резервне копіювання бесіди, ви втратите доступ до своїх зашифрованих повідомлень. Наполегливо радимо ввімкнути резервне копіювання бесіди перед виходом.",
@@ -2150,7 +1893,6 @@
             }
         }
     },
-    "directChat": "Особисте повідомлення",
     "redactedByBecause": "Відредаговано {username}, тому що: \"{reason}\"",
     "@redactedByBecause": {
         "type": "String",
@@ -2173,7 +1915,7 @@
         "placeholders": {}
     },
     "invalidInput": "Недійсний ввід!",
-    "wrongPinEntered": "Введено неправильний PIN! Повторіть спробу за {seconds} секунд...",
+    "wrongPinEntered": "Введено невірний PIN-код! Спробуйте знову через {seconds} секунд...",
     "@wrongPinEntered": {
         "type": "String",
         "placeholders": {
@@ -2201,9 +1943,7 @@
     "pleaseEnterANumber": "Введіть число більше ніж 0",
     "kickUserDescription": "Користувача вигнали з бесіди, але не заблокували. До загальнодоступних бесід користувач може приєднатися будь-коли.",
     "blockListDescription": "Ви можете заблокувати користувачів, які вас турбують. Ви не зможете отримувати жодних повідомлень або запрошень до кімнати від користувачів з вашого персонального списку блокування.",
-    "createGroupAndInviteUsers": "Створити групу та запросити користувачів",
     "blockedUsers": "Заблоковані користувачі",
-    "groupCanBeFoundViaSearch": "Групу можна знайти через пошук",
     "noUsersFoundWithQuery": "На жаль, не знайдено жодного користувача з запитом \"{query}\".Перевірте, чи не було допущено помилки.",
     "@noUsersFoundWithQuery": {
         "type": "String",
@@ -2231,7 +1971,6 @@
     "passwordsDoNotMatch": "Паролі відрізняються",
     "select": "Вибрати",
     "pleaseChooseAStrongPassword": "Виберіть надійний пароль",
-    "addChatOrSubSpace": "Додати бесіду або підпростір",
     "leaveEmptyToClearStatus": "Лишіть порожнім, щоб оновити статус.",
     "joinSpace": "Приєднатися до простору",
     "searchForUsers": "Пошук @користувачів...",
@@ -2287,7 +2026,6 @@
             }
         }
     },
-    "transparent": "Прозорий",
     "sendReadReceiptsDescription": "Інші учасники бесіди бачитимуть, що ви прочитали повідомлення.",
     "formattedMessages": "Форматовані повідомлення",
     "sendReadReceipts": "Надіслати підтвердження прочитання",
@@ -2324,12 +2062,6 @@
             }
         }
     },
-    "presencesToggle": "Показувати повідомлення про стан від інших користувачів",
-    "@presencesToggle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "hidePresences": "Сховати список станів?",
     "incomingMessages": "Вхідні повідомлення",
     "discover": "Огляд",
     "stickers": "Наліпки",
@@ -2343,22 +2075,18 @@
         }
     },
     "commandHint_ignore": "Ігнорувати цей Matrix ID",
-    "restricted": "Обмежено",
     "swipeRightToLeftToReply": "Посунути праворуч або ліворуч, щоб відповісти",
     "globalChatId": "Глобальний ID бесіди",
     "accessAndVisibility": "Доступ і видимість",
     "accessAndVisibilityDescription": "Хто може приєднатися до цієї бесіди і як її можна знайти.",
-    "calls": "Виклики",
     "customEmojisAndStickers": "Власні емодзі та наліпки",
     "customEmojisAndStickersBody": "Додавайте або діліться власними емодзі або наліпками, які можна використовувати в будь-якій бесіді.",
     "createNewAddress": "Створити нову адресу",
     "commandHint_unignore": "Не ігнорувати цей Matrix ID",
-    "knockRestricted": "Стук обмежено",
-    "appLockDescription": "Блокувати застосунок, коли не використовується ПІН-код",
+    "appLockDescription": "Блокувати додаток, коли не використовується PIN-код",
     "hideRedactedMessages": "Сховати змінені повідомлення",
     "hideRedactedMessagesBody": "Якщо хтось змінить повідомлення, його більше не буде видно в бесіді.",
     "hideInvalidOrUnknownMessageFormats": "Сховати недійсні або невідомі формати повідомлень",
-    "overview": "Огляд",
     "passwordRecoverySettings": "Налаштування відновлення пароля",
     "knock": "Постукатись",
     "knocking": "Стукаються",
@@ -2429,25 +2157,7 @@
     "changeTheCanonicalRoomAlias": "Змінити основну адресу загальнодоступного чату",
     "sendRoomNotifications": "Надсилати сповіщення @room",
     "space": "Простір",
-    "spaces": "Простори",
-    "goToSpace": "Перейти до простору: {space}",
-    "@goToSpace": {
-        "type": "String",
-        "space": {}
-    },
     "markAsUnread": "Позначити непрочитаним",
-    "alwaysUse24HourFormat": "false",
-    "@alwaysUse24HourFormat": {
-        "description": "Set to true to always display time of day in 24 hour format."
-    },
-    "invitedBy": "📩 Запрошений {user}",
-    "@invitedBy": {
-        "placeholders": {
-            "user": {
-                "type": "String"
-            }
-        }
-    },
     "changeTheDescriptionOfTheGroup": "Змінити опис чату",
     "updateInstalled": "🎉 Оновлення {version} встановлено!",
     "@updateInstalled": {
@@ -2467,36 +2177,10 @@
     "loginWithMatrixId": "Увійти за допомогою Matrix-ID",
     "doesNotSeemToBeAValidHomeserver": "Здається, це несумісний домашній сервер. Неправильна URL-адреса?",
     "calculatingFileSize": "Обчислення розміру файлу...",
-    "prepareSendingAttachment": "Підготовка до надсилання вкладення...",
-    "sendingAttachment": "Надсилання вкладення...",
-    "generatingVideoThumbnail": "Генерування мініатюри відео...",
-    "compressVideo": "Стиснення відео...",
-    "sendingAttachmentCountOfCount": "Надсилання вкладення {index} з {length}...",
-    "@sendingAttachmentCountOfCount": {
-        "type": "integer",
-        "placeholders": {
-            "index": {
-                "type": "int"
-            },
-            "length": {
-                "type": "int"
-            }
-        }
-    },
-    "serverLimitReached": "Досягнуто ліміту сервера! Очікування {seconds} секунд...",
-    "@serverLimitReached": {
-        "type": "integer",
-        "placeholders": {
-            "seconds": {
-                "type": "int"
-            }
-        }
-    },
     "oneOfYourDevicesIsNotVerified": "Один із ваших пристроїв не верифікований",
     "noticeChatBackupDeviceVerification": "Примітка: Коли ви під'єднуєте всі свої пристрої до резервної копії бесіди, вони автоматично верифікуються.",
     "continueText": "Продовжити",
     "manageAccount": "Керувати обліковим записом",
-    "welcomeText": "Привіт-привіт 👋 Це FluffyChat. Ви можете увійти на будь-який сервер, сумісний із https://matrix.org. А потім спілкуватися з будь-ким. Це величезна децентралізована мережа для обміну повідомленнями!",
     "blur": "Розмиття:",
     "opacity": "Прозорість:",
     "setWallpaper": "Встановити шпалери",
@@ -2521,7 +2205,7 @@
     "italicText": "Курсивний текст",
     "strikeThrough": "Перекреслений текст",
     "pleaseFillOut": "Будь ласка, заповніть",
-    "invalidUrl": "Недійсний URL",
+    "invalidUrl": "Недійсна URL-адреса",
     "addLink": "Додати посилання",
     "unableToJoinChat": "Неможливо приєднатися до бесіди. Можливо, інша сторона вже закрила розмову.",
     "sendImages": "Надіслати {count} зображення",
@@ -2621,7 +2305,6 @@
     "pleaseWaitUntilInvited": "Будь ласка, зачекайте, поки хтось з кімнати запросить вас.",
     "notificationRuleEncryptedRoomOneToOne": "Зашифрована кімната \"Один на один\"",
     "deletePushRuleCanNotBeUndone": "Якщо ви видалите це налаштування сповіщень, відновити його буде неможливо.",
-    "ignoreUser": "Ігнорувати користувача",
     "notificationRuleEncryptedDescription": "Повідомляє користувача про повідомлення в зашифрованих кімнатах.",
     "notificationRuleRoomServerAclDescription": "Приховує сповіщення про списки контролю доступу (ACL) сервера кімнати.",
     "notificationRuleReaction": "Реакція",
@@ -2690,16 +2373,6 @@
             }
         }
     },
-    "startedAPoll": "Нове опитування від {username}.",
-    "@startedAPoll": {
-        "type": "String",
-        "placeholders": {
-            "username": {
-                "type": "String"
-            }
-        }
-    },
-    "poll": "Опитування",
     "startPoll": "Розпочати опитування",
     "endPoll": "Завершити опитування",
     "answersVisible": "Відповіді видимі",
@@ -2709,8 +2382,6 @@
     "allowMultipleAnswers": "Дозволити декілька варіантів відповіді",
     "pollHasBeenEnded": "Опитування завершилось",
     "skipChatBackupWarning": "Ви впевнені? Без резервного копіювання бесід ви можете втратити доступ до повідомлень, якщо ви зміните пристрій.",
-    "loadingMessages": "Завантажуються повідомлення",
-    "setupChatBackup": "Налаштувати резервне копіювання бесід",
     "replyInThread": "Відповісти у вітці",
     "saveChanges": "Зберегти зміни",
     "createSticker": "Створити наліпку чи емодзі",
@@ -2774,6 +2445,144 @@
     "createNewAccount": "Створити новий обліковий запис",
     "signUpGreeting": "FluffyChat децентралізований! Виберіть сервер, на якому ви хочете створити свій обліковий запис, і почнімо!",
     "signInGreeting": "Ви вже маєте обліковий запис у Matrix? Ласкаво просимо! Виберіть свій домашній сервер і ввійдіть.",
-    "appIntro": "За допомогою FluffyChat ви можете спілкуватися зі своїми друзями. Це безпечний децентралізований месенджер [matrix]! Дізнайтеся більше на сайті https://matrix.org або просто зареєструйтеся.",
-    "theProcessWasCanceled": "Процес скасовано."
+    "theProcessWasCanceled": "Процес скасовано.",
+    "searchOrEnterHomeserverAddress": "Знайдіть або введіть адресу домашнього сервера",
+    "matrixId": "Matrix-ідентифікатор",
+    "setPowerLevel": "Встановити рівень можливостей",
+    "makeModerator": "Зробити модератором",
+    "makeAdmin": "Зробити адміністратором",
+    "removeModeratorRights": "Позбавити прав модератора",
+    "removeAdminRights": "Позбавити прав адміністратора",
+    "powerLevel": "Рівень можливостей",
+    "setPowerLevelDescription": "Рівні можливостей визначають, що користувач може робити в цій кімнаті та, зазвичай, мають діапазон від 0 до 100.",
+    "owner": "Власник",
+    "mute": "Мут",
+    "@mute": {
+        "description": "This should be a very short string because there is not much space in the button!"
+    },
+    "createNewChat": "Створити новий чат",
+    "reset": "Скинути",
+    "supportFluffyChat": "Підтримати FluffyChat",
+    "support": "Підтримка",
+    "setLowPriority": "Встановити низький пріоритет",
+    "unsetLowPriority": "Скинути низький пріоритет",
+    "playSoundOnNotification": "Відтворити звук при сповіщенні",
+    "addTag": "Додати тег",
+    "removeTag": "Видалити тег",
+    "tagName": "Назва тегу",
+    "createNewTag": "Створити новий тег",
+    "discardEdits": "У вас є незбережені зміни. Відхилити?",
+    "@discardEdits": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "hideRoomsInSpaces": "Приховати чати, що належать просторам",
+    "possibleByYou": "Цей реліз став можливим лише завдяки вашій підтримці. FluffyChat залишається безкоштовним, з відкритим джерельним кодом й цілком підтримуваний спільнотою.",
+    "showThumbnailsInTimeline": "Показувати мініатюри зображень та відео",
+    "appSubtitle": "Безпечні чати [matrix]",
+    "appDescription": "Спілкуйтеся зашифровано через децентралізовану мережу [matrix] простим та доступним кожному способом.",
+    "interactiveVerification": "Інтерактивна перевірка",
+    "interactiveVerificationDescription": "Якщо ви перебуваєте поруч або спілкуєтеся через захищений канал, ви можете перевірити всі пристрої одночасно, порівнявши секретний номер або емодзі.",
+    "countUnverifiedDevices": "{count} неперевірених пристроїв в чаті.",
+    "@countUnverifiedDevices": {
+        "type": "int",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "encryptedMessage": "Зашифроване повідомлення",
+    "unencryptedMessage": "Незашифроване повідомлення",
+    "publicKey": "Публічний ключ: {key}",
+    "@publicKey": {
+        "type": "String",
+        "placeholders": {
+            "key": {
+                "type": "String"
+            }
+        }
+    },
+    "deviceIdentityKey": "Ключ пристрою",
+    "showMore": "Показати ще",
+    "showLess": "Показати менше",
+    "unexpectedErrorOccurded": "На жаль сталася неочікувана помилка: {msg}",
+    "@unexpectedErrorOccurded": {
+        "placeholders": {
+            "msg": {
+                "type": "String"
+            }
+        }
+    },
+    "videoCallsBetaWarning": "Відеовиклики на ранньому етапі розробки. Поведінка може бути непередбачуваною. Будемо раді отримати від вас відгук.",
+    "editImage": "Змінити зображення",
+    "@editImage": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "rotateLeft": "Обернути ліворуч",
+    "@rotateLeft": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "rotateRight": "Обернути праворуч",
+    "@rotateRight": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "mirror": "Віддзеркалити",
+    "@mirror": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "save": "Зберегти",
+    "@save": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "draw": "Малювати",
+    "@draw": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "undo": "Скасувати",
+    "@undo": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "clear": "Очистити",
+    "@clear": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "eraser": "Гумка",
+    "@eraser": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "crop": "Обрізати",
+    "@crop": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "accountsAndSettings": "Облікові записи та налаштування",
+    "@accountsAndSettings": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "sendingFilesDoNotExit": "Надсилання {count} файлів... Не виходьте!",
+    "@sendingFilesDoNotExit": {
+        "type": "String",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "compressingVideo": "Стиснення відео...",
+    "resetAccount": "Скинути обліковий запис",
+    "@resetAccount": {
+        "type": "String",
+        "placeholders": {}
+    }
 }

@@ -1,6 +1,11 @@
-import 'package:flutter/material.dart';
+// SPDX-FileCopyrightText: 2019-Present Christian Kußowski
+// SPDX-FileCopyrightText: 2019-Present Contributors to FluffyChat
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
 
+import 'package:fluffychat/utils/fluffy_share.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:matrix/matrix.dart';
 
 class LogViewer extends StatefulWidget {
@@ -25,6 +30,16 @@ class LogViewerState extends State<LogViewer> {
         leading: BackButton(onPressed: () => context.go('/')),
         actions: [
           IconButton(
+            icon: const Icon(Icons.copy_outlined),
+            onPressed: () => FluffyShare.share(
+              outputEvents.fold(
+                '',
+                (string, event) => '$string\n${event.toDisplayString()}',
+              ),
+              context,
+            ),
+          ),
+          IconButton(
             icon: const Icon(Icons.zoom_in_outlined),
             onPressed: () => setState(() => fontSize++),
           ),
@@ -46,13 +61,16 @@ class LogViewerState extends State<LogViewer> {
           ),
         ],
       ),
-      body: ListView.builder(
-        itemCount: outputEvents.length,
-        itemBuilder: (context, i) => SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: SelectableText(
-            outputEvents[i].toDisplayString(),
-            style: TextStyle(color: outputEvents[i].color),
+      body: SelectionArea(
+        child: ListView.builder(
+          itemCount: outputEvents.length,
+          itemBuilder: (context, i) => SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Text(
+              outputEvents[i].toDisplayString(),
+              style: TextStyle(color: outputEvents[i].color),
+              selectionColor: Colors.grey.shade700,
+            ),
           ),
         ),
       ),

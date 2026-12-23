@@ -1,16 +1,19 @@
+// SPDX-FileCopyrightText: 2019-Present Christian Kußowski
+// SPDX-FileCopyrightText: 2019-Present Contributors to FluffyChat
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 import 'dart:convert';
-
-import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
-
-import 'package:flutter_web_auth_2/flutter_web_auth_2.dart';
-import 'package:matrix/matrix.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:fluffychat/config/setting_keys.dart';
 import 'package:fluffychat/utils/matrix_sdk_extensions/oidc_session_json_extension.dart';
 import 'package:fluffychat/utils/platform_infos.dart';
 import 'package:fluffychat/utils/sign_in_flows/calc_redirect_url.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter_web_auth_2/flutter_web_auth_2.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:matrix/matrix.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 Future<void> oidcLoginFlow(
   Client client,
@@ -78,9 +81,10 @@ Future<void> oidcLoginFlow(
   if (kIsWeb) return; // On Web we return at intro page when app starts again!
 
   final returnUrl = Uri.parse(returnUrlString);
-  final queryParameters = returnUrl.hasFragment
+  final queryParameters = returnUrl.fragment.isNotEmpty
       ? Uri.parse(returnUrl.fragment).queryParameters
       : returnUrl.queryParameters;
+
   final code = queryParameters['code'] as String;
   final state = queryParameters['state'] as String;
 

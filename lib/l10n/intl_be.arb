@@ -1,31 +1,17 @@
 {
-    "alwaysUse24HourFormat": "адключана",
-    "@alwaysUse24HourFormat": {
-        "description": "Set to true to always display time of day in 24 hour format."
-    },
     "repeatPassword": "Паўтарыце пароль",
-    "@repeatPassword": {},
     "notAnImage": "Не файл выявы.",
-    "@notAnImage": {},
-    "ignoreUser": "Ігнараваць карыстальніка",
-    "@ignoreUser": {},
     "remove": "Прыбраць",
     "@remove": {
         "type": "String",
         "placeholders": {}
     },
     "importNow": "Імпартаваць зараз",
-    "@importNow": {},
     "importEmojis": "Імпартаваць эмодзі",
-    "@importEmojis": {},
     "importFromZipFile": "Імпартаваць з файла .zip",
-    "@importFromZipFile": {},
     "exportEmotePack": "Экспартаваць пак эмодзі як .zip",
-    "@exportEmotePack": {},
     "replace": "Замяніць",
-    "@replace": {},
     "about": "Пра праграму",
-    "@about": {},
     "aboutHomeserver": "Пра {homeserver}",
     "@aboutHomeserver": {
         "type": "String",
@@ -69,7 +55,6 @@
         "placeholders": {}
     },
     "confirmMatrixId": "Калі ласка, спраўдзіце свой Matrix ID перад выдаленнем свайго ўліковага запісу.",
-    "@confirmMatrixId": {},
     "supposedMxid": "Гэта павінна быць накшталт {mxid}",
     "@supposedMxid": {
         "type": "String",
@@ -80,7 +65,6 @@
         }
     },
     "addToSpace": "Дадаць у прастору",
-    "@addToSpace": {},
     "admin": "Адмін",
     "@admin": {
         "type": "String",
@@ -96,19 +80,10 @@
         "type": "String",
         "placeholders": {}
     },
-    "allChats": "Усе чаты",
-    "@allChats": {
-        "type": "String",
-        "placeholders": {}
-    },
     "commandHint_roomupgrade": "Абнавіце гэты пакой да згаданай версіі",
-    "@commandHint_roomupgrade": {},
     "commandHint_googly": "Даслаць смешныя вочы",
-    "@commandHint_googly": {},
     "commandHint_cuddle": "Даслаць усмешку",
-    "@commandHint_cuddle": {},
     "commandHint_hug": "Даслаць абдымашкі",
-    "@commandHint_hug": {},
     "googlyEyesContent": "{senderName} даслаў(-ла) вам смешныя вочы",
     "@googlyEyesContent": {
         "type": "String",
@@ -156,13 +131,12 @@
         "placeholders": {}
     },
     "appLockDescription": "Блакіруе праграму, пакуль вы не ўвядзіце пін-код",
-    "@appLockDescription": {},
     "archive": "Архіў",
     "@archive": {
         "type": "String",
         "placeholders": {}
     },
-    "areGuestsAllowedToJoin": "Ці дазволена карыстальнікам-гасцям далучыцца",
+    "areGuestsAllowedToJoin": "Ці дазволена карыстальнікам-гасцям далучыцца?",
     "@areGuestsAllowedToJoin": {
         "type": "String",
         "placeholders": {}
@@ -209,21 +183,12 @@
         }
     },
     "sendTypingNotifications": "Дасылаць паведамленне пра друк",
-    "@sendTypingNotifications": {},
     "swipeRightToLeftToReply": "Змахніце ўлева, каб адказаць",
-    "@swipeRightToLeftToReply": {},
     "sendOnEnter": "Дасылаць на enter",
-    "@sendOnEnter": {},
     "noMoreChatsFound": "Болей чатаў не знойдзена...",
-    "@noMoreChatsFound": {},
     "noChatsFoundHere": "Здаецца, тут пуста. Пачніце новы чат з кімсьці праз кнопку ніжэй. ⤵️",
-    "@noChatsFoundHere": {},
     "unread": "Непрачытаные",
-    "@unread": {},
     "space": "Прастора",
-    "@space": {},
-    "spaces": "Прасторы",
-    "@spaces": {},
     "banFromChat": "Заблакіраваць ў чаце",
     "@banFromChat": {
         "type": "String",
@@ -280,30 +245,6 @@
         "type": "String",
         "placeholders": {
             "username": {
-                "type": "String"
-            }
-        }
-    },
-    "changedTheChatDescriptionTo": "{username} змяніў апісанне чата на :'{description}'",
-    "@changedTheChatDescriptionTo": {
-        "type": "String",
-        "placeholders": {
-            "username": {
-                "type": "String"
-            },
-            "description": {
-                "type": "String"
-            }
-        }
-    },
-    "changedTheChatNameTo": "{username} змяніў назву чата на '{chatname}'",
-    "@changedTheChatNameTo": {
-        "type": "String",
-        "placeholders": {
-            "username": {
-                "type": "String"
-            },
-            "chatname": {
                 "type": "String"
             }
         }
@@ -402,7 +343,6 @@
         }
     },
     "noMessagesYet": "Паведамленняў пакуль што няма",
-    "@noMessagesYet": {},
     "changedTheRoomAliases": "{username} змяніў псеўданімы пакою",
     "@changedTheRoomAliases": {
         "type": "String",
@@ -456,15 +396,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "yourChatBackupHasBeenSetUp": "Рэзервовае капіраванне чатаў было наладжана.",
-    "@yourChatBackupHasBeenSetUp": {},
     "chatBackup": "Рэзервовае капіраванне чатаў",
     "@chatBackup": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "chatBackupDescription": "Вашы паведамленні абаронены ключом аднаўлення. Калі ласка, пераканайцеся ў тым, што вы яго не згубіце.",
-    "@chatBackupDescription": {
         "type": "String",
         "placeholders": {}
     },
@@ -484,16 +417,13 @@
         "placeholders": {}
     },
     "clearArchive": "Ачысціць архіў",
-    "@clearArchive": {},
     "close": "Закрыць",
     "@close": {
         "type": "String",
         "placeholders": {}
     },
     "commandHint_markasdm": "Пазначыць як пакой асабоных паведамленняў для дадання Matrix ID",
-    "@commandHint_markasdm": {},
     "commandHint_markasgroup": "Пазначыць як групу",
-    "@commandHint_markasgroup": {},
     "commandHint_ban": "Заблакіраваць карыстальніка у гэтым пакое",
     "@commandHint_ban": {
         "type": "String",
@@ -648,8 +578,7 @@
         }
     },
     "checkList": "Кантрольны спіс",
-    "@checkList": {},
-    "countParticipants": "{count} удзельніка(-ў)",
+    "countParticipants": "{count, plural, =1{1 удзельнік} other{{count} удзельнікаў}}",
     "@countParticipants": {
         "type": "String",
         "placeholders": {
@@ -682,7 +611,6 @@
         }
     },
     "createGroup": "Стварыць групу",
-    "@createGroup": {},
     "createNewSpace": "Новая прастора",
     "@createNewSpace": {
         "type": "String",
@@ -735,23 +663,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "device": "Прылада",
-    "@device": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "deviceId": "ID прылады",
-    "@deviceId": {
-        "type": "String",
-        "placeholders": {}
-    },
     "devices": "Прылады",
     "@devices": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "directChats": "Асобныя чаты",
-    "@directChats": {
         "type": "String",
         "placeholders": {}
     },
@@ -776,7 +689,6 @@
         "placeholders": {}
     },
     "chatPermissions": "Дазволы чату",
-    "@chatPermissions": {},
     "editDisplayname": "Змяніць адлюстроўваемае імя",
     "@editDisplayname": {
         "type": "String",
@@ -807,28 +719,11 @@
         "type": "String",
         "placeholders": {}
     },
-    "emotePacks": "Наборы эмодзі для пакою",
-    "@emotePacks": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "emoteSettings": "Налады эмодзі",
-    "@emoteSettings": {
-        "type": "String",
-        "placeholders": {}
-    },
     "globalChatId": "ID габальнага чату",
-    "@globalChatId": {},
     "accessAndVisibility": "Даступнасць і бачнасць",
-    "@accessAndVisibility": {},
     "accessAndVisibilityDescription": "Каму дазволена далучацца да гэтага чату і як ён можа быць знойдзены.",
-    "@accessAndVisibilityDescription": {},
-    "calls": "Выклікі",
-    "@calls": {},
     "customEmojisAndStickers": "Карыстальніцкія эмодзі і стыкеры",
-    "@customEmojisAndStickers": {},
     "customEmojisAndStickersBody": "Дадаць ці падзяліцца карыстальніцкімі эмодзі ці стыкерамі, што могуць быць ужыты ў любым чаце.",
-    "@customEmojisAndStickersBody": {},
     "emoteShortcode": "Скарачэнне эмодзі",
     "@emoteShortcode": {
         "type": "String",
@@ -878,15 +773,11 @@
             }
         }
     },
-    "enableMultiAccounts": "(БЭТА) Уключыць некалькі ўліковых запісаў на гэтай прыладзе",
-    "@enableMultiAccounts": {},
     "enterAnEmailAddress": "Увядзіце электроную пошту (email)",
     "@enterAnEmailAddress": {
         "type": "String",
         "placeholders": {}
     },
-    "homeserver": "Дамашні сервер",
-    "@homeserver": {},
     "errorObtainingLocation": "Памылка атрымання месцазнаходжання: {error}",
     "@errorObtainingLocation": {
         "type": "String",
@@ -895,26 +786,6 @@
                 "type": "String"
             }
         }
-    },
-    "everythingReady": "Усё гатова!",
-    "@everythingReady": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "extremeOffensive": "Занадта абражальны",
-    "@extremeOffensive": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "fileName": "Назва файла",
-    "@fileName": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "fluffychat": "FluffyChat",
-    "@fluffychat": {
-        "type": "String",
-        "placeholders": {}
     },
     "fontSize": "Памер шрыфту",
     "@fontSize": {
@@ -942,14 +813,7 @@
         "placeholders": {}
     },
     "chatDescription": "Апісанне чату",
-    "@chatDescription": {},
     "chatDescriptionHasBeenChanged": "Апісанне чату зменена",
-    "@chatDescriptionHasBeenChanged": {},
-    "groupIsPublic": "Група публічная",
-    "@groupIsPublic": {
-        "type": "String",
-        "placeholders": {}
-    },
     "groups": "Групы",
     "@groups": {
         "type": "String",
@@ -991,35 +855,13 @@
         "type": "String",
         "placeholders": {}
     },
-    "hideRedactedEvents": "Схаваць адрэдагаваныя падзеі",
-    "@hideRedactedEvents": {
-        "type": "String",
-        "placeholders": {}
-    },
     "hideRedactedMessages": "Схаваць адрэдагаваныя паведамленні",
-    "@hideRedactedMessages": {},
     "hideRedactedMessagesBody": "Калі хтосьці рэдагуе паведамленне, яно будзе схавана ў чаце.",
-    "@hideRedactedMessagesBody": {},
     "hideInvalidOrUnknownMessageFormats": "Хаваць памылковыя ці невядомыя фарматы паведамленняў",
-    "@hideInvalidOrUnknownMessageFormats": {},
-    "howOffensiveIsThisContent": "Наколькі абражальны гэты кантэнт?",
-    "@howOffensiveIsThisContent": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "id": "ID",
-    "@id": {
-        "type": "String",
-        "placeholders": {}
-    },
     "block": "Заблакіраваць",
-    "@block": {},
     "blockedUsers": "Заблакіраваныя карыстальнікі",
-    "@blockedUsers": {},
     "blockListDescription": "Вы можаце заблакіраваць карыстальнікаў, якія вам перашкаджаюць. Вы не атрымаеце ад іх ні паведамленняў, ні запрашэнняў.",
-    "@blockListDescription": {},
     "blockUsername": "Ігнараваць імя карыстальніка",
-    "@blockUsername": {},
     "iHaveClickedOnLink": "Я перайшоў па спасылцы",
     "@iHaveClickedOnLink": {
         "type": "String",
@@ -1027,11 +869,6 @@
     },
     "incorrectPassphraseOrKey": "Няслушныя фраза-пароль ці ключ аднаўлення",
     "@incorrectPassphraseOrKey": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "inoffensive": "Безабідны",
-    "@inoffensive": {
         "type": "String",
         "placeholders": {}
     },
@@ -1050,20 +887,15 @@
         }
     },
     "noChatDescriptionYet": "Апісанне чату яшчэ няма.",
-    "@noChatDescriptionYet": {},
     "tryAgain": "Паспрабуйце зноў",
-    "@tryAgain": {},
     "invalidServerName": "Недапушчальная назва сервера",
-    "@invalidServerName": {},
     "invited": "Запрошаны",
     "@invited": {
         "type": "String",
         "placeholders": {}
     },
     "redactMessageDescription": "Гэта паведамленне будзе адрэдагавана для усіх карыстальнікаў. Вы не зможаце яго адмяніць.",
-    "@redactMessageDescription": {},
     "optionalRedactReason": "(Неабавязкова) Прычына рэдагавання паведамлення...",
-    "@optionalRedactReason": {},
     "invitedUser": "📩 {username} запрасіў(-ла) {targetName}",
     "@invitedUser": {
         "type": "String",
@@ -1093,7 +925,7 @@
             }
         }
     },
-    "isTyping": "піша…",
+    "isTyping": "піша",
     "@isTyping": {
         "type": "String",
         "placeholders": {}
@@ -1175,11 +1007,8 @@
         }
     },
     "dehydrate": "Экспарт сеансу і ачыстка прылады",
-    "@dehydrate": {},
     "dehydrateWarning": "Гэта дзеянне не можа быць адменена. Пераканайцеся, што вы бяспечна захавалі файл рэзервовай копіі.",
-    "@dehydrateWarning": {},
     "hydrate": "Аднавіць з рэзервовай копіі",
-    "@hydrate": {},
     "loadingPleaseWait": "Загрузка... Калі ласка, пачакайце.",
     "@loadingPleaseWait": {
         "type": "String",
@@ -1230,7 +1059,6 @@
         "placeholders": {}
     },
     "messagesStyle": "Паведамленні:",
-    "@messagesStyle": {},
     "moderator": "Мадэратар",
     "@moderator": {
         "type": "String",
@@ -1238,11 +1066,6 @@
     },
     "muteChat": "Заглушыць чат",
     "@muteChat": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "needPantalaimonWarning": "Пераканайцеся, калі ласка, што вы выкарыстоўваеце Pantalaimon для end-to-end шыфравання.",
-    "@needPantalaimonWarning": {
         "type": "String",
         "placeholders": {}
     },
@@ -1304,14 +1127,7 @@
         }
     },
     "shareInviteLink": "Падзяліцца запрашальнай спасылкай",
-    "@shareInviteLink": {},
     "scanQrCode": "Сканіраваць QR-код",
-    "@scanQrCode": {},
-    "none": "Нічога",
-    "@none": {
-        "type": "String",
-        "placeholders": {}
-    },
     "noPasswordRecoveryDescription": "Вы яшчэ не дадалі метад аднаўлення пароля.",
     "@noPasswordRecoveryDescription": {
         "type": "String",
@@ -1333,7 +1149,6 @@
         "placeholders": {}
     },
     "setChatDescription": "Задаць апісанне чату",
-    "@setChatDescription": {},
     "setStatus": "Задаць статус",
     "@setStatus": {
         "type": "String",
@@ -1363,16 +1178,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "showPassword": "Паказаць пароль",
-    "@showPassword": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "presencesToggle": "Паказваць паведасленні статусаў іншых карыстальнікаў",
-    "@presencesToggle": {
-        "type": "String",
-        "placeholders": {}
-    },
     "skip": "Прапусціць",
     "@skip": {
         "type": "String",
@@ -1380,11 +1185,6 @@
     },
     "sourceCode": "Зыходны код",
     "@sourceCode": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "spaceIsPublic": "Прастора публічна",
-    "@spaceIsPublic": {
         "type": "String",
         "placeholders": {}
     },
@@ -1446,12 +1246,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "title": "FluffyChat",
-    "@title": {
-        "description": "Title for the application",
-        "type": "String",
-        "placeholders": {}
-    },
     "visibleForEveryone": "Бачна ўсім",
     "@visibleForEveryone": {
         "type": "String",
@@ -1502,11 +1296,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "wipeChatBackup": "Ачысціць рэзервовую копію чата, каб стварыць новы ключ аднаўлення?",
-    "@wipeChatBackup": {
-        "type": "String",
-        "placeholders": {}
-    },
     "withTheseAddressesRecoveryDescription": "З гэтымі адрасамі, вы сожаце аднавіць свой пароль.",
     "@withTheseAddressesRecoveryDescription": {
         "type": "String",
@@ -1532,40 +1321,18 @@
         "type": "String",
         "placeholders": {}
     },
-    "youHaveBeenBannedFromThisChat": "Вы былі заблакіраваны ў гэтым чаце",
-    "@youHaveBeenBannedFromThisChat": {
-        "type": "String",
-        "placeholders": {}
-    },
     "yourPublicKey": "Ваш публічны ключ",
     "@yourPublicKey": {
         "type": "String",
         "placeholders": {}
     },
     "messageInfo": "Інфармацыя пра паведамленне",
-    "@messageInfo": {},
     "time": "Час",
-    "@time": {},
-    "messageType": "Тып паведамлення",
-    "@messageType": {},
     "sender": "Адпраўшчык",
-    "@sender": {},
     "openGallery": "Адкрыць галерэю",
-    "@openGallery": {},
     "removeFromSpace": "Выдаліць з прасторы",
-    "@removeFromSpace": {},
-    "start": "Пачаць",
-    "@start": {},
-    "pleaseEnterRecoveryKeyDescription": "Каб разблакіраваць вашы мінулыя паведамленні, калі ласка, увядзіце ключ аднаўлення, што быў згенерыраваны ў мінулай сесіі. Ключ аднаўлення гэта НЕ ваш пароль.",
-    "@pleaseEnterRecoveryKeyDescription": {},
-    "openChat": "Адкрыць чат",
-    "@openChat": {},
-    "markAsRead": "Адзначыць як прачытанае",
-    "@markAsRead": {},
+    "markAsRead": "Прачытаць",
     "reportUser": "Паскардзіцца на карыстальніка",
-    "@reportUser": {},
-    "dismiss": "Адхіліць",
-    "@dismiss": {},
     "reactedWith": "{sender} рэагуе з {reaction}",
     "@reactedWith": {
         "type": "String",
@@ -1579,29 +1346,13 @@
         }
     },
     "pinMessage": "Прымацаваць да пакою",
-    "@pinMessage": {},
     "confirmEventUnpin": "Вы ўпэўнены ў тым, што хаціце назаўсёды адмацаваць гэту падзею?",
-    "@confirmEventUnpin": {},
     "emojis": "Эмодзі",
-    "@emojis": {},
-    "placeCall": "Здзейсніць выклік",
-    "@placeCall": {},
-    "voiceCall": "Галасавы выклік",
-    "@voiceCall": {},
     "unsupportedAndroidVersion": "Непадтрымліваемая версія Android",
-    "@unsupportedAndroidVersion": {},
     "unsupportedAndroidVersionLong": "Гэта функцыя патрабуе навейшай версіі Android. Калі ласка, праверце наяўнасць абнаўленняў ці падтрымку Linage OS.",
-    "@unsupportedAndroidVersionLong": {},
-    "videoCallsBetaWarning": "Звярніце ўвагу, што відэа выклікі знаходзяцца ў бэце. Яны могуць працаваць некарэктна ці не на ўсіх платформах.",
-    "@videoCallsBetaWarning": {},
-    "experimentalVideoCalls": "Эксперыментальныя відэа выклікі",
-    "@experimentalVideoCalls": {},
     "youRejectedTheInvitation": "Вы скасавалі запрашэнне",
-    "@youRejectedTheInvitation": {},
     "youJoinedTheChat": "Вы далучыліся да чату",
-    "@youJoinedTheChat": {},
     "youAcceptedTheInvitation": "👍 Вы прынялі запрашэнне",
-    "@youAcceptedTheInvitation": {},
     "youBannedUser": "Вы заблакіравалі {user}",
     "@youBannedUser": {
         "placeholders": {
@@ -1620,14 +1371,6 @@
     },
     "youInvitedBy": "📩 Вы былі запрошаны карыстальнікам {user}",
     "@youInvitedBy": {
-        "placeholders": {
-            "user": {
-                "type": "String"
-            }
-        }
-    },
-    "invitedBy": "📩 Запрошаны(-а) {user}",
-    "@invitedBy": {
         "placeholders": {
             "user": {
                 "type": "String"
@@ -1675,25 +1418,12 @@
         }
     },
     "usersMustKnock": "Карыстальнікі абавязаны пагрукацца",
-    "@usersMustKnock": {},
     "noOneCanJoin": "Ніхто не можа далучыцца",
-    "@noOneCanJoin": {},
     "knock": "Пагрукацца",
-    "@knock": {},
     "users": "Карыстальнікі",
-    "@users": {},
-    "unlockOldMessages": "Адкрыць старыя паведамленні",
-    "@unlockOldMessages": {},
-    "storeInSecureStorageDescription": "Захаваць код аднаўлення ў бяспечным месцы на прыладзе.",
-    "@storeInSecureStorageDescription": {},
-    "saveKeyManuallyDescription": "Захаваць гэты ключ самастойна, выклікам сістэмнага акна Падзяліцца ці праз буфер.",
-    "@saveKeyManuallyDescription": {},
     "storeInAndroidKeystore": "Захаваць у Android KeyStore",
-    "@storeInAndroidKeystore": {},
     "storeInAppleKeyChain": "Захаваць у Apple KeyChain",
-    "@storeInAppleKeyChain": {},
     "storeSecurlyOnThisDevice": "Захаваць на гэтай прыладзе",
-    "@storeSecurlyOnThisDevice": {},
     "countFiles": "{count} файлаў",
     "@countFiles": {
         "placeholders": {
@@ -1703,29 +1433,11 @@
         }
     },
     "user": "Карыстальнік",
-    "@user": {},
     "custom": "Карыстальніцкае",
-    "@custom": {},
-    "foregroundServiceRunning": "Гэта паведамленне з'явіцца, калі асноўныя службы запрацуюць.",
-    "@foregroundServiceRunning": {},
-    "screenSharingTitle": "падзяліцца экранам",
-    "@screenSharingTitle": {},
-    "screenSharingDetail": "Вы дзеліцеся экранам у FluffyChat",
-    "@screenSharingDetail": {},
     "whyIsThisMessageEncrypted": "Чаму гэта паведамленне нельга прачытаць?",
-    "@whyIsThisMessageEncrypted": {},
     "noKeyForThisMessage": "Гэта можа здарыцца з-за таго, што паведамленне было даслана да таго, як вы увайшлі ў уліковы запіс на гэтай прыладзе.\n\nТаксама верагодна, што адпраўшчык заблакіраваў вашу прыладу ці ў вас хібы з інтэрнэтам.\n\nВы можаце чытаць гэта паведамленне з іншага сеансу? Тад дашліце паведамленне адтуль! Перайдзіце ў Налады > Прылады і пераканайцеся ў тым, што вашы прылады верыфікавалі адна адну. Калі вы адкрыеце пакой наступны раз і абодве сэсіі будуць запушчаны, ключы павінны сінхранізавацца аўтаматычна.\n\nВы не хаціце згубіць клбчы, калі будзеце выходзіць ці змяняць прылады? Пераканайцеся ў тым, што вы уключылі рэзервовае капіраванне чатаў у наладах.",
-    "@noKeyForThisMessage": {},
-    "newGroup": "Новая група",
-    "@newGroup": {},
     "newSpace": "Новая прастора",
-    "@newSpace": {},
-    "allSpaces": "Усе прасторы",
-    "@allSpaces": {},
-    "hidePresences": "Хаваць спіс статусаў?",
-    "@hidePresences": {},
     "doNotShowAgain": "Не паказваць зноў",
-    "@doNotShowAgain": {},
     "wasDirectChatDisplayName": "Пусты чат (быў {oldDisplayName})",
     "@wasDirectChatDisplayName": {
         "type": "String",
@@ -1736,21 +1448,12 @@
         }
     },
     "newSpaceDescription": "Прасторы дазваляюць аб'ядноўваць вашы чаты і ствараць агульныя ці асобныя супольнасці.",
-    "@newSpaceDescription": {},
     "encryptThisChat": "Шыфраваць гэты чат",
-    "@encryptThisChat": {},
     "disableEncryptionWarning": "У мэтах бяспекі, вы не можаце адклбчауь шыфраванне ў гэтым чаце, дзе яно было ўключана.",
-    "@disableEncryptionWarning": {},
     "sorryThatsNotPossible": "Прабачце... Гэта немагчыма",
-    "@sorryThatsNotPossible": {},
-    "deviceKeys": "Ключы прылад:",
-    "@deviceKeys": {},
     "reopenChat": "Адкрыць чат зноў",
-    "@reopenChat": {},
     "noBackupWarning": "Увага! Без уключэння рэзервовага капіравання чатаў, вы страціце доступ да вашых зашыфраваных паведамленняў. Настойліва рэкамендуецца уключыць фукнцыю да таго, як выйсці.",
-    "@noBackupWarning": {},
     "noOtherDevicesFound": "Іншыя прылады не знойдзены",
-    "@noOtherDevicesFound": {},
     "fileIsTooBigForServer": "Немагчыма даслаць! Сервер падтрымлівае файлы да {max}.",
     "@fileIsTooBigForServer": {
         "type": "String",
@@ -1770,55 +1473,30 @@
         }
     },
     "jumpToLastReadMessage": "Перайсці да апошняга паведамлення",
-    "@jumpToLastReadMessage": {},
     "readUpToHere": "Чытаць тут",
-    "@readUpToHere": {},
     "jump": "Перайсці",
-    "@jump": {},
     "openLinkInBrowser": "Адкрыць спасылку ў браўзеры",
-    "@openLinkInBrowser": {},
     "reportErrorDescription": "😭 О не, штосьці пайшло не так. Калі жадаеце, можаце падаць справаздачу аб памылке распрауоўшчыкам.",
-    "@reportErrorDescription": {},
     "report": "паскардзіцца",
-    "@report": {},
     "manageAccount": "Кіраванне ўліковым запісам",
-    "@manageAccount": {},
     "noContactInformationProvided": "Сервер не мае ніякай вернай кантактнай інфармацыі",
-    "@noContactInformationProvided": {},
     "contactServerAdmin": "Звязацца з адміністратарам сервера",
-    "@contactServerAdmin": {},
     "contactServerSecurity": "Звязацца з сервернай бяспекай",
-    "@contactServerSecurity": {},
     "supportPage": "Падтрымка",
-    "@supportPage": {},
     "serverInformation": "Серверная інфармацыя:",
-    "@serverInformation": {},
     "name": "Імя",
-    "@name": {},
     "version": "Версія",
-    "@version": {},
     "website": "Сайт",
-    "@website": {},
     "compress": "Сцісканне",
-    "@compress": {},
     "boldText": "Цёмны",
-    "@boldText": {},
     "italicText": "Курсіў",
-    "@italicText": {},
     "strikeThrough": "Перакрэслены",
-    "@strikeThrough": {},
     "pleaseFillOut": "Калі ласка, запоўніце",
-    "@pleaseFillOut": {},
     "invalidUrl": "Няслушны url",
-    "@invalidUrl": {},
     "addLink": "Дадаць спасылку",
-    "@addLink": {},
     "unableToJoinChat": "Немагчыма далучыцца да чату. Магчыма, іншы бок ужо скончыў размову.",
-    "@unableToJoinChat": {},
     "previous": "Мінулы",
-    "@previous": {},
     "otherPartyNotLoggedIn": "Іншы бок зараз не увайшоў, таму не можа атрымліваць паведамленні!",
-    "@otherPartyNotLoggedIn": {},
     "appWantsToUseForLogin": "Выкарыстоўваць '{server}' для ўвахода",
     "@appWantsToUseForLogin": {
         "type": "String",
@@ -1829,75 +1507,40 @@
         }
     },
     "appWantsToUseForLoginDescription": "Тым самым, вы дазваляеце праграме і сайту дзяліцца інфармацыяй пра вас.",
-    "@appWantsToUseForLoginDescription": {},
     "open": "Адкрыць",
-    "@open": {},
     "waitingForServer": "Чаканне сервера...",
-    "@waitingForServer": {},
     "newChatRequest": "📩 Запыт новага чату",
-    "@newChatRequest": {},
     "contentNotificationSettings": "Налады паведамленняў кантэнту",
-    "@contentNotificationSettings": {},
     "generalNotificationSettings": "Агульныя налады паведамленняў",
-    "@generalNotificationSettings": {},
     "roomNotificationSettings": "Налады паведамленняў пакою",
-    "@roomNotificationSettings": {},
     "userSpecificNotificationSettings": "Налады паведамленняў карыстальніка",
-    "@userSpecificNotificationSettings": {},
     "otherNotificationSettings": "Іншыя налады паведамленняў",
-    "@otherNotificationSettings": {},
     "notificationRuleContainsUserName": "Змяшчае імя карыстальніка",
-    "@notificationRuleContainsUserName": {},
     "notificationRuleContainsUserNameDescription": "Паведамляе пра тое, што паведамленне мае імя карыстальніка.",
-    "@notificationRuleContainsUserNameDescription": {},
     "notificationRuleMaster": "Заглушыць усе паведамленні",
-    "@notificationRuleMaster": {},
     "notificationRuleMasterDescription": "Перазапісвае ўсе іншыя правілы і адключае паведамленні.",
-    "@notificationRuleMasterDescription": {},
     "notificationRuleSuppressNotices": "Адключыць аўтаматычныя паведамленні",
-    "@notificationRuleSuppressNotices": {},
     "notificationRuleSuppressNoticesDescription": "Адключыць паведамленні ад аўтаматызаваных кліентаў, накшталт ботаў.",
-    "@notificationRuleSuppressNoticesDescription": {},
     "notificationRuleInviteForMe": "Запрашэнне мяне",
-    "@notificationRuleInviteForMe": {},
     "notificationRuleInviteForMeDescription": "Паведамляе карыстальніка, калі яго запрашаюць у пакой.",
-    "@notificationRuleInviteForMeDescription": {},
     "allDevices": "Усе прылады",
-    "@allDevices": {},
-    "crossVerifiedDevicesIfEnabled": "З перакрыжаваным спраўджваннем прылад, калі ўключана",
-    "@crossVerifiedDevicesIfEnabled": {},
+    "crossVerifiedDevicesIfEnabled": "Перакрыжавана спраўджаныя прылады, калі ўключаны",
     "crossVerifiedDevices": "Перакрыжавана спраўджаныя прылады",
-    "@crossVerifiedDevices": {},
     "verifiedDevicesOnly": "Толькі спраўджаныя прылады",
-    "@verifiedDevicesOnly": {},
     "takeAPhoto": "Зрабіць здымак",
-    "@takeAPhoto": {},
     "recordAVideo": "Запісаць відэа",
-    "@recordAVideo": {},
     "optionalMessage": "(Апцыянальна) паведамленне...",
-    "@optionalMessage": {},
     "notSupportedOnThisDevice": "Не падтрымліваецца на гэтай прыладзе",
-    "@notSupportedOnThisDevice": {},
     "enterNewChat": "Увядзіце новы чат",
-    "@enterNewChat": {},
     "approve": "Пацвердзіць",
-    "@approve": {},
     "youHaveKnocked": "Вы былі выгнаны",
-    "@youHaveKnocked": {},
     "pleaseWaitUntilInvited": "Калі ласка, пачакайце, пакуль хтосьці з пакою вас не запрасіць.",
-    "@pleaseWaitUntilInvited": {},
     "commandHint_logout": "Выйсці з бягуяай прылады",
-    "@commandHint_logout": {},
     "commandHint_logoutall": "Выйсці на ўсіх актыўных прыладах",
-    "@commandHint_logoutall": {},
     "displayNavigationRail": "Паказваць навігацыйны след на тэлефоне",
-    "@displayNavigationRail": {},
     "customReaction": "Карыстальніцкая рэакцыя",
-    "@customReaction": {},
     "moreEvents": "Больш падзей",
-    "@moreEvents": {},
     "declineInvitation": "Скасаваць запрашэнне",
-    "@declineInvitation": {},
     "numUsersTyping": "{count} карыстальнікаў пішуць…",
     "@numUsersTyping": {
         "type": "String",
@@ -1912,23 +1555,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "offensive": "Абражальна",
-    "@offensive": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "offline": "Не ў сетцы",
-    "@offline": {
-        "type": "String",
-        "placeholders": {}
-    },
     "ok": "Ок",
     "@ok": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "online": "У сетцы",
-    "@online": {
         "type": "String",
         "placeholders": {}
     },
@@ -1958,26 +1586,17 @@
         "placeholders": {}
     },
     "oneClientLoggedOut": "Адзін з вашых кліентаў выйшаў",
-    "@oneClientLoggedOut": {},
     "addAccount": "Дадаць уліковы запіс",
-    "@addAccount": {},
     "editBundlesForAccount": "Змяніць пакеты для гэтага ўліковага запісу",
-    "@editBundlesForAccount": {},
     "addToBundle": "Дадаць у пакет",
-    "@addToBundle": {},
     "removeFromBundle": "Выдаліць з пакета",
-    "@removeFromBundle": {},
     "bundleName": "Назва пакета",
-    "@bundleName": {},
     "openInMaps": "Адкрыць на картах",
     "@openInMaps": {
         "type": "String",
         "placeholders": {}
     },
     "link": "Спасылка",
-    "@link": {},
-    "serverRequiresEmail": "Гэты сервер павінен спраўдзіць ваш email для рэгістрацыі.",
-    "@serverRequiresEmail": {},
     "or": "Ці",
     "@or": {
         "type": "String",
@@ -2008,17 +1627,9 @@
         "type": "String",
         "placeholders": {}
     },
-    "overview": "Агляд",
-    "@overview": {},
     "passwordRecoverySettings": "Налады скіду пароля",
-    "@passwordRecoverySettings": {},
     "passwordRecovery": "Аднаўленне пароля",
     "@passwordRecovery": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "pickImage": "Абраць выяву",
-    "@pickImage": {
         "type": "String",
         "placeholders": {}
     },
@@ -2027,15 +1638,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "play": "Прайграць {fileName}",
-    "@play": {
-        "type": "String",
-        "placeholders": {
-            "fileName": {
-                "type": "String"
-            }
-        }
-    },
     "pleaseChooseAPasscode": "Калі ласка, выберыце код доступу",
     "@pleaseChooseAPasscode": {
         "type": "String",
@@ -2043,11 +1645,6 @@
     },
     "pleaseClickOnLink": "Калі ласка, націсніце на спасылку ў лісце на email, каб працягнуць.",
     "@pleaseClickOnLink": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "pleaseEnter4Digits": "Калі ласка, увядзіце 4 лічбы ці пакіньце пустым, каб адключыць код-пароль.",
-    "@pleaseEnter4Digits": {
         "type": "String",
         "placeholders": {}
     },
@@ -2081,18 +1678,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pushRules": "Правілы пушэй",
-    "@pushRules": {
-        "type": "String",
-        "placeholders": {}
-    },
     "reason": "Прычына",
     "@reason": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "recording": "Запіс",
-    "@recording": {
         "type": "String",
         "placeholders": {}
     },
@@ -2105,8 +1692,6 @@
             }
         }
     },
-    "directChat": "Асобны чат",
-    "@directChat": {},
     "redactedByBecause": "Адрэдагавана {username}, прычына: \"{reason}\"",
     "@redactedByBecause": {
         "type": "String",
@@ -2133,11 +1718,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "register": "Зарэгістравацца",
-    "@register": {
-        "type": "String",
-        "placeholders": {}
-    },
     "reject": "Адмовіць",
     "@reject": {
         "type": "String",
@@ -2156,15 +1736,6 @@
     "@removeAllOtherDevices": {
         "type": "String",
         "placeholders": {}
-    },
-    "removedBy": "Выдалена {username}",
-    "@removedBy": {
-        "type": "String",
-        "placeholders": {
-            "username": {
-                "type": "String"
-            }
-        }
     },
     "unbanFromChat": "Разблакіраваць у чаце",
     "@unbanFromChat": {
@@ -2188,11 +1759,6 @@
     },
     "reportMessage": "Паведаміць пра паведамленне",
     "@reportMessage": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "requestPermission": "Запрасіць дазвол",
-    "@requestPermission": {
         "type": "String",
         "placeholders": {}
     },
@@ -2221,10 +1787,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "recoveryKey": "Ключ аднаўлення",
-    "@recoveryKey": {},
-    "recoveryKeyLost": "Ключ абнаўлення страчаны?",
-    "@recoveryKeyLost": {},
     "send": "Даслаць",
     "@send": {
         "type": "String",
@@ -2337,18 +1899,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "transferFromAnotherDevice": "Перанесці з іншай прылады",
-    "@transferFromAnotherDevice": {
-        "type": "String",
-        "placeholders": {}
-    },
     "tryToSendAgain": "Паспрабуйце даслаць зноў",
     "@tryToSendAgain": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "unavailable": "Недаступна",
-    "@unavailable": {
         "type": "String",
         "placeholders": {}
     },
@@ -2366,11 +1918,6 @@
     },
     "unblockDevice": "Разблакіраваць прыладу",
     "@unblockDevice": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "unknownDevice": "Невядомая прылада",
-    "@unknownDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -2440,11 +1987,6 @@
             }
         }
     },
-    "username": "Імя карыстальніка",
-    "@username": {
-        "type": "String",
-        "placeholders": {}
-    },
     "userSentUnknownEvent": "{username} даслаў падзею {type}",
     "@userSentUnknownEvent": {
         "type": "String",
@@ -2458,14 +2000,8 @@
         }
     },
     "unverified": "Не спраўджана",
-    "@unverified": {},
     "verified": "Спраўджана",
     "@verified": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "verify": "Спраўдзіць",
-    "@verify": {
         "type": "String",
         "placeholders": {}
     },
@@ -2484,25 +2020,13 @@
         "type": "String",
         "placeholders": {}
     },
-    "videoCall": "Відэа выклік",
-    "@videoCall": {
-        "type": "String",
-        "placeholders": {}
-    },
     "verifyOtherUserDescription": "Калі вы спраўдзілі іншага карыстальніка, вы можаце быць упэўненым з кім вы сапраўды перапісваецеся.💪\n\nКалі вы пачнеце спраўджванне, вы і іншы карыстальнік, убачыце ўсплывальнае акно ў праграме. У ім вы ўбачыце некалькі эмодзі ці лічб, якія вы павінны параўнаць адзін з адным.\n\nЛепшы метад зрабіць гэта - пачаць відэа выклік. 👭",
-    "@verifyOtherUserDescription": {},
     "pleaseEnterANumber": "Калі ласка, увядзіце лічбу большую за 0",
-    "@pleaseEnterANumber": {},
     "verifyOtherDeviceDescription": "Калі вы спраўдзіце другую прыладу, яны абмяняюцца ключамі, якія ўзмоцняць вашу бяспеку. 💪 Калі вы пачнеце спраўджванне, у праграмах прылад з'явіцца ўсплывальнае паведамленне. Потым, вы ўбачыце некалькі эмодзі ці лічбаў, якія вы павінны параўнаць паміж сабой. Прасцей за ўсё гэта зрабіць, маючы дзве прылады побач. 🤳",
-    "@verifyOtherDeviceDescription": {},
     "verifyOtherUser": "🔐 Спраўдзіць іншага карыстальніка",
-    "@verifyOtherUser": {},
     "verifyOtherDevice": "🔐 Спраўдзіць іншую прыладу",
-    "@verifyOtherDevice": {},
     "changeTheCanonicalRoomAlias": "Змяніць публічны адрас чату",
-    "@changeTheCanonicalRoomAlias": {},
     "wrongRecoveryKey": "Прабачце... гэта не выглядае як ключ аднаўлення.",
-    "@wrongRecoveryKey": {},
     "restoreSessionBody": "Праграма спрабуе аднавіць вашу сесію з рэзервовай копіі. Калі ласка, паведаміце пра памылку распрацоўшчыкам па спасылцы {url}. Паведамленне памылкі: {error}",
     "@restoreSessionBody": {
         "type": "String",
@@ -2516,7 +2040,6 @@
         }
     },
     "longPressToRecordVoiceMessage": "Доўга цісніце, каб запісаць галасавое паведамленне.",
-    "@longPressToRecordVoiceMessage": {},
     "visibilityOfTheChatHistory": "Бачнасць гісторыі чату",
     "@visibilityOfTheChatHistory": {
         "type": "String",
@@ -2528,13 +2051,9 @@
         "placeholders": {}
     },
     "setColorTheme": "Каляровая схема:",
-    "@setColorTheme": {},
     "invite": "Запрасіць",
-    "@invite": {},
     "inviteGroupChat": "📨 Запрашэнне ў групавы чат",
-    "@inviteGroupChat": {},
     "invalidInput": "Недапушчальны ўвод!",
-    "@invalidInput": {},
     "wrongPinEntered": "Няверны пін-код! Паспрабуйце праз {seconds} секунд...",
     "@wrongPinEntered": {
         "type": "String",
@@ -2545,29 +2064,17 @@
         }
     },
     "archiveRoomDescription": "Чат перамясціцца ў архіў. Іншыя карыстальнікі будуць бачыць гэта так, быццам вы выйшлі з чату.",
-    "@archiveRoomDescription": {},
     "roomUpgradeDescription": "Чат будзе пераствораны з новай версіяй пакою. Усе ўдзельнікі будуць паведамлены пра неабходнасць перайсці ў новы чат. Вы можаце даведацца пра версіі пакояў тут: https://spec.matrix.org/latest/rooms/",
-    "@roomUpgradeDescription": {},
     "removeDevicesDescription": "Вы выйдзеце з гэтай прылады і больш не будзеце атрымліваць паведамленні.",
-    "@removeDevicesDescription": {},
     "sendTypingNotificationsDescription": "Іншыя ўдзельнікі чату могуць бачыць, калі вы пішаце новае паведамленне.",
-    "@sendTypingNotificationsDescription": {},
     "continueText": "Працягнуць",
-    "@continueText": {},
     "banUserDescription": "Карыстальнік будзе заблакіраваны з чату і больш не зможа ўвайсці, пакуль вы яго не разблакіруеце.",
-    "@banUserDescription": {},
     "unbanUserDescription": "Карыстальнік зможа зноў далучыцца да чату.",
-    "@unbanUserDescription": {},
     "kickUserDescription": "Карыстальнік будзе выгнаны, але не заблакіраваны. У публічных чатах, ён зможа далучыцца зноў у любы час.",
-    "@kickUserDescription": {},
     "makeAdminDescription": "Калі вы зробіце карыстальніка адміністратарам, вы не зможаце адмяніць гэта дзеянне, бо ён будзе мець такія ж правы, як і вы.",
-    "@makeAdminDescription": {},
     "pushNotificationsNotAvailable": "Пуш-паведамленні недаступны",
-    "@pushNotificationsNotAvailable": {},
     "learnMore": "Даведацца больш",
-    "@learnMore": {},
     "yourGlobalUserIdIs": "Ваш глабальны ID-карыстальніка: ",
-    "@yourGlobalUserIdIs": {},
     "noUsersFoundWithQuery": "На жаль, мы не змаглі знайсці карыстальніка з імём \"{query}\". Калі ласка, праверце наяўнасць памылак.",
     "@noUsersFoundWithQuery": {
         "type": "String",
@@ -2578,9 +2085,6 @@
         }
     },
     "knocking": "Грукацца",
-    "@knocking": {},
-    "knockRestricted": "Грук абмежаваны",
-    "@knockRestricted": {},
     "spaceMemberOfCanKnock": "Удзельнікі прасторы з {spaces} могуць грукацца",
     "@spaceMemberOfCanKnock": {
         "type": "String",
@@ -2600,51 +2104,25 @@
         }
     },
     "searchChatsRooms": "Пошук #чатаў, @карыстальнікаў...",
-    "@searchChatsRooms": {},
     "nothingFound": "Нічога не знойдзена...",
-    "@nothingFound": {},
     "groupName": "Назва групы",
-    "@groupName": {},
-    "createGroupAndInviteUsers": "Стварыць групу і запрасіць карыстальнікаў",
-    "@createGroupAndInviteUsers": {},
-    "groupCanBeFoundViaSearch": "Група можа быць знойдзена праз пошук",
-    "@groupCanBeFoundViaSearch": {},
     "commandHint_sendraw": "Даслаць толькі json",
-    "@commandHint_sendraw": {},
     "databaseMigrationTitle": "База даных аптымізавана",
-    "@databaseMigrationTitle": {},
     "databaseMigrationBody": "Калі ласка, пачакайце. Гэта можа заняць некаторы час.",
-    "@databaseMigrationBody": {},
     "leaveEmptyToClearStatus": "Пакіньце пустым, каб ачысціць свой статус.",
-    "@leaveEmptyToClearStatus": {},
     "select": "Выбраць",
-    "@select": {},
     "searchForUsers": "Пошук @карыстальнікаў...",
-    "@searchForUsers": {},
     "pleaseEnterYourCurrentPassword": "Калі ласка, увядзіце свой бягучы пароль",
-    "@pleaseEnterYourCurrentPassword": {},
     "newPassword": "Новы пароль",
-    "@newPassword": {},
     "pleaseChooseAStrongPassword": "Калі ласка, падбярыце больш надзейны пароль",
-    "@pleaseChooseAStrongPassword": {},
     "passwordsDoNotMatch": "Паролі не супадаюць",
-    "@passwordsDoNotMatch": {},
     "passwordIsWrong": "Вы ўвялі няверны пароль",
-    "@passwordIsWrong": {},
     "publicChatAddresses": "Публічныя адрасы чату",
-    "@publicChatAddresses": {},
     "createNewAddress": "Стварыць новы адрас",
-    "@createNewAddress": {},
     "joinSpace": "Далучыцца да прасторы",
-    "@joinSpace": {},
     "publicSpaces": "Публічныя прасторы",
-    "@publicSpaces": {},
-    "addChatOrSubSpace": "Дадаць чат ці пад-прастору",
-    "@addChatOrSubSpace": {},
     "thisDevice": "Гэта прылада:",
-    "@thisDevice": {},
     "initAppError": "Адбылася памылка пры ініцыялізацыі праграмы",
-    "@initAppError": {},
     "searchIn": "Пошук у чаце \"{chat}\"...",
     "@searchIn": {
         "type": "String",
@@ -2655,11 +2133,8 @@
         }
     },
     "searchMore": "Шукаць яшчэ...",
-    "@searchMore": {},
     "gallery": "Галерэя",
-    "@gallery": {},
     "files": "Файлы",
-    "@files": {},
     "sessionLostBody": "Ваш сеанс страчаны. Калі ласка, паведаміце пра гэта распрацоўшчыкам: {url}. Паведамленне памылкі: {error}",
     "@sessionLostBody": {
         "type": "String",
@@ -2673,13 +2148,9 @@
         }
     },
     "sendReadReceipts": "Дасылаць адзнаку аб чытанні",
-    "@sendReadReceipts": {},
     "sendReadReceiptsDescription": "Іншыя карыстальнікі чатаў будуць бачыць, калі вы прачыталі паведамленні.",
-    "@sendReadReceiptsDescription": {},
     "formattedMessages": "Фармаціраваныя паведамленні",
-    "@formattedMessages": {},
     "formattedMessagesDescription": "Адлюстроўваць пашыраныя паведамленні разметкай markdown.",
-    "@formattedMessagesDescription": {},
     "acceptedKeyVerification": "{sender} прыняў(-ла) спраўджванне ключэй",
     "@acceptedKeyVerification": {
         "type": "String",
@@ -2734,18 +2205,11 @@
             }
         }
     },
-    "transparent": "Празрысты",
-    "@transparent": {},
     "incomingMessages": "Уваходныя паведамленні",
-    "@incomingMessages": {},
     "stickers": "Стыкеры",
-    "@stickers": {},
     "discover": "Даследаваць",
-    "@discover": {},
     "commandHint_ignore": "Ігнараваць дадзены matrix ID",
-    "@commandHint_ignore": {},
     "commandHint_unignore": "Перастаць ігнараваць дадзены matrix ID",
-    "@commandHint_unignore": {},
     "unreadChatsInApp": "{appname}: {unread} непрачытаных чатаў",
     "@unreadChatsInApp": {
         "type": "String",
@@ -2759,21 +2223,12 @@
         }
     },
     "noDatabaseEncryption": "Шыфраванне базы даных не падтрымліваецца гэтай платформай",
-    "@noDatabaseEncryption": {},
     "thereAreCountUsersBlocked": "На гэты момант, {count} карыстальнікаў заблакіравана.",
     "@thereAreCountUsersBlocked": {
         "type": "String",
         "count": {}
     },
-    "restricted": "Абмежавана",
-    "@restricted": {},
-    "goToSpace": "Перайсці да прасторы: {space}",
-    "@goToSpace": {
-        "type": "String",
-        "space": {}
-    },
     "markAsUnread": "Адзначыць як непрачытанае",
-    "@markAsUnread": {},
     "userLevel": "{level} - Карыстальнік",
     "@userLevel": {
         "type": "String",
@@ -2802,19 +2257,12 @@
         }
     },
     "changeGeneralChatSettings": "Змяніць агульныя налады чату",
-    "@changeGeneralChatSettings": {},
     "inviteOtherUsers": "Запрасіць іншых карыстальнікаў у гэты чат",
-    "@inviteOtherUsers": {},
     "changeTheChatPermissions": "Змяніць дазволы чату",
-    "@changeTheChatPermissions": {},
     "changeTheVisibilityOfChatHistory": "Змяніць бачнасць гісторыі чату",
-    "@changeTheVisibilityOfChatHistory": {},
     "sendRoomNotifications": "Дасылаць паведамленні @room",
-    "@sendRoomNotifications": {},
     "changeTheDescriptionOfTheGroup": "Змяніць апісанне чату",
-    "@changeTheDescriptionOfTheGroup": {},
     "chatPermissionsDescription": "Задаць узровень дазволаў, які неабходны для некаторых дзеянняў у чаце. Узроўні 0, 50 і 100 звычайна адлюстроўваюць карыстальнікаў, мадэратараў і адміністратараў, але любая градацыя магчыма.",
-    "@chatPermissionsDescription": {},
     "updateInstalled": "🎉 Абнаўленне {version} усталявана!",
     "@updateInstalled": {
         "type": "String",
@@ -2825,120 +2273,47 @@
         }
     },
     "changelog": "Спіс змен",
-    "@changelog": {},
     "sendCanceled": "Адпраўка скасавана",
-    "@sendCanceled": {},
     "loginWithMatrixId": "Увайсці з Matrix-ID",
-    "@loginWithMatrixId": {},
     "doesNotSeemToBeAValidHomeserver": "Гэта не выглядае як дамашні сервер. Няслушны URL?",
-    "@doesNotSeemToBeAValidHomeserver": {},
     "calculatingFileSize": "Вылічэнне памеру файла...",
-    "@calculatingFileSize": {},
-    "prepareSendingAttachment": "Падрыхтоўка адпраўкі прыкладання...",
-    "@prepareSendingAttachment": {},
-    "sendingAttachment": "Адпраўка прыкладання...",
-    "@sendingAttachment": {},
-    "generatingVideoThumbnail": "Стварэнне вокладкі відэа...",
-    "@generatingVideoThumbnail": {},
-    "compressVideo": "Сцісканне відэа...",
-    "@compressVideo": {},
-    "sendingAttachmentCountOfCount": "Адпраўляецца прыкладанне {index} з {length}...",
-    "@sendingAttachmentCountOfCount": {
-        "type": "integer",
-        "placeholders": {
-            "index": {
-                "type": "int"
-            },
-            "length": {
-                "type": "int"
-            }
-        }
-    },
-    "serverLimitReached": "Дасягнуты серверны ліміт! Пачакайце {seconds} секунд...",
-    "@serverLimitReached": {
-        "type": "integer",
-        "placeholders": {
-            "seconds": {
-                "type": "int"
-            }
-        }
-    },
     "oneOfYourDevicesIsNotVerified": "Адна з вашых прылад не спраўджана",
-    "@oneOfYourDevicesIsNotVerified": {},
     "noticeChatBackupDeviceVerification": "Заўвага: Калі вы падключыце ўсе свае прылады да рэзервовага капіравання, яны аўтаматычна спраўдзяцца.",
-    "@noticeChatBackupDeviceVerification": {},
-    "welcomeText": "Вітаначкі 👋 Гэта FluffyChat. Вы можаце ўвайсці на любы дамашні сервер, што сумяшчальны з https://matrix.org, а потым паразмаўляць з кім-небудзь. Гэта вялізная дэцэнтралізаваная сетка абмену паведамленнямі!",
-    "@welcomeText": {},
     "blur": "Размыццё:",
-    "@blur": {},
     "opacity": "Празрыстасць:",
-    "@opacity": {},
     "setWallpaper": "Задаць шпалеры",
-    "@setWallpaper": {},
     "notificationRuleMemberEvent": "Падзеі ўдзельніцтва",
-    "@notificationRuleMemberEvent": {},
     "notificationRuleMemberEventDescription": "Спыніць усе паведамленні пра ўдзельніцтва.",
-    "@notificationRuleMemberEventDescription": {},
     "notificationRuleIsUserMention": "Згадванні карыстальніка",
-    "@notificationRuleIsUserMention": {},
     "notificationRuleIsUserMentionDescription": "Паведамляе, калі карыстальніка згадалі ў паведамленні.",
-    "@notificationRuleIsUserMentionDescription": {},
     "notificationRuleContainsDisplayName": "Мае адлюстроўваемае імя",
-    "@notificationRuleContainsDisplayName": {},
     "notificationRuleContainsDisplayNameDescription": "Паведамляе, калі паведамленне мае іх адлюстроўваемае імя.",
-    "@notificationRuleContainsDisplayNameDescription": {},
     "notificationRuleIsRoomMention": "Згадванні пакою",
-    "@notificationRuleIsRoomMention": {},
     "notificationRuleIsRoomMentionDescription": "Паведамляе карыстальніка, калі згадваюць пакой.",
-    "@notificationRuleIsRoomMentionDescription": {},
     "notificationRuleRoomnotif": "Паведамленні пакою",
-    "@notificationRuleRoomnotif": {},
     "notificationRuleRoomnotifDescription": "Паведамляе пра згадванні '@room'.",
-    "@notificationRuleRoomnotifDescription": {},
     "notificationRuleTombstone": "Помнік",
-    "@notificationRuleTombstone": {},
     "notificationRuleTombstoneDescription": "Паведамляе пра дэактывацыю пакою.",
-    "@notificationRuleTombstoneDescription": {},
     "notificationRuleReaction": "Рэакцыя",
-    "@notificationRuleReaction": {},
     "notificationRuleReactionDescription": "Адключыць усе паведамленні пра рэакцыі.",
-    "@notificationRuleReactionDescription": {},
     "notificationRuleRoomServerAcl": "ACL сервера пакою",
-    "@notificationRuleRoomServerAcl": {},
     "notificationRuleRoomServerAclDescription": "Адключыць паведамленні пра серверныя спісы кантролю пакою (ACL).",
-    "@notificationRuleRoomServerAclDescription": {},
     "notificationRuleSuppressEdits": "Заглушыць змены",
-    "@notificationRuleSuppressEdits": {},
     "notificationRuleSuppressEditsDescription": "Заглушыць паведамленні пра адрэдагаваныя паведамленні.",
-    "@notificationRuleSuppressEditsDescription": {},
     "notificationRuleCall": "Выклік",
-    "@notificationRuleCall": {},
     "notificationRuleCallDescription": "Паведамляе пра выклікі.",
-    "@notificationRuleCallDescription": {},
     "notificationRuleEncryptedRoomOneToOne": "Шыфраваны пакой One-to-One",
-    "@notificationRuleEncryptedRoomOneToOne": {},
     "notificationRuleEncryptedRoomOneToOneDescription": "Паведамляе пра паведамленні ў шыфраваных one-to-one пакоях.",
-    "@notificationRuleEncryptedRoomOneToOneDescription": {},
     "notificationRuleRoomOneToOne": "Пакой One-to-One",
-    "@notificationRuleRoomOneToOne": {},
     "notificationRuleRoomOneToOneDescription": "Паведамляе пра паведамленні ў пакоях one-to-one.",
-    "@notificationRuleRoomOneToOneDescription": {},
     "notificationRuleMessage": "Паведамленне",
-    "@notificationRuleMessage": {},
     "notificationRuleMessageDescription": "Паведамляе пра звычайныя паведамленні.",
-    "@notificationRuleMessageDescription": {},
     "notificationRuleEncrypted": "Зашыфравана",
-    "@notificationRuleEncrypted": {},
     "notificationRuleEncryptedDescription": "Паведамляе пра паведамленні ў зашыфраваных пакоях.",
-    "@notificationRuleEncryptedDescription": {},
     "notificationRuleJitsi": "Jitsi",
-    "@notificationRuleJitsi": {},
     "notificationRuleJitsiDescription": "Паведамляе пра падзеі віджэту Jitsi.",
-    "@notificationRuleJitsiDescription": {},
     "notificationRuleServerAcl": "Заглушыць серверныя падзеі ACL",
-    "@notificationRuleServerAcl": {},
     "notificationRuleServerAclDescription": "Заглушыць паведамленні пра серверныя падзеі ACL.",
-    "@notificationRuleServerAclDescription": {},
     "unknownPushRule": "Невядомае правіла пуша '{rule}'",
     "@unknownPushRule": {
         "type": "String",
@@ -2961,19 +2336,12 @@
         }
     },
     "deletePushRuleCanNotBeUndone": "Калі вы выдаліце гэтыя налады паведамленняў, гэта не можа быць адменена.",
-    "@deletePushRuleCanNotBeUndone": {},
     "more": "Больш",
-    "@more": {},
     "shareKeysWith": "Падзяліцца ключамі з...",
-    "@shareKeysWith": {},
     "shareKeysWithDescription": "Якім прыладам вы давяраеце настолькі, каб яны маглі чытаць вашыя зашыфраваныя паведамленні?",
-    "@shareKeysWithDescription": {},
     "pause": "Паўза",
-    "@pause": {},
     "resume": "Працягнуць",
-    "@resume": {},
     "removeFromSpaceDescription": "Гэты чат будзе выдалены з прасторы, але з'явіцца ў вашым спісе чатаў.",
-    "@removeFromSpaceDescription": {},
     "countChats": "{chats} чатаў",
     "@countChats": {
         "type": "String",
@@ -2992,33 +2360,14 @@
             }
         }
     },
-    "startedAPoll": "{username} пачаў апытанне.",
-    "@startedAPoll": {
-        "type": "String",
-        "placeholders": {
-            "username": {
-                "type": "String"
-            }
-        }
-    },
-    "poll": "Апытанне",
-    "@poll": {},
     "startPoll": "Пачаць апытанне",
-    "@startPoll": {},
     "endPoll": "Скончыць апытанне",
-    "@endPoll": {},
     "answersVisible": "Адказы бачны",
-    "@answersVisible": {},
     "pollQuestion": "Пытанне апытання",
-    "@pollQuestion": {},
     "answerOption": "Варыянт адказу",
-    "@answerOption": {},
     "addAnswerOption": "Дадаць варыянт адказу",
-    "@addAnswerOption": {},
     "allowMultipleAnswers": "Дазволіць некалькі адказаў",
-    "@allowMultipleAnswers": {},
     "pollHasBeenEnded": "Апытанне было скончана",
-    "@pollHasBeenEnded": {},
     "countVotes": "{count, plural, =1{Адзін голас} other{{count} галасы(-оў)}}",
     "@countVotes": {
         "type": "int",
@@ -3029,9 +2378,7 @@
         }
     },
     "answersWillBeVisibleWhenPollHasEnded": "Вынікі будуць бачны, калі апытанне скончыцца",
-    "@answersWillBeVisibleWhenPollHasEnded": {},
     "replyInThread": "Адказаць у гутарку",
-    "@replyInThread": {},
     "countReplies": "{count, plural, =1{Адзін адказ} other{{count} адказа(-ў)}}",
     "@countReplies": {
         "type": "int",
@@ -3042,31 +2389,411 @@
         }
     },
     "thread": "Гутарка",
-    "@thread": {},
     "backToMainChat": "Вярнуцца ў галоўны чат",
-    "@backToMainChat": {},
     "saveChanges": "Захаваць змены",
-    "@saveChanges": {},
     "createSticker": "Стварыць стыкер ці эмадзі",
-    "@createSticker": {},
     "useAsSticker": "Ужыць як стыкер",
-    "@useAsSticker": {},
     "useAsEmoji": "Ужыць як эмадзі",
-    "@useAsEmoji": {},
     "stickerPackNameAlreadyExists": "Назва набору стыкераў ужо існуе",
-    "@stickerPackNameAlreadyExists": {},
     "newStickerPack": "Новы набор стыкераў",
-    "@newStickerPack": {},
     "stickerPackName": "Назва набору стыкераў",
-    "@stickerPackName": {},
     "attribution": "Атрыбуцыя",
-    "@attribution": {},
     "skipChatBackup": "Прапусціць рэзервовае капіраванне чатаў",
-    "@skipChatBackup": {},
     "skipChatBackupWarning": "Вы ўпэўнены? Без наладжвання рэзервовага капіравання чатаў, вы можаце згубіць доступ да ўсіх вашых чатаў, калі вы зменіце прыладу.",
-    "@skipChatBackupWarning": {},
-    "loadingMessages": "Загрузка паведамленняў",
-    "@loadingMessages": {},
-    "setupChatBackup": "Наладзіць рэзервовае капіраванне чатаў",
-    "@setupChatBackup": {}
+    "changedTheChatDescription": "{username} змяніў апісанне чата",
+    "changedTheChatName": "{username} змяніў назву чата",
+    "noMoreResultsFound": "Нічога не знойдзена",
+    "chatSearchedUntil": "Пошук у чаце да {time}",
+    "@chatSearchedUntil": {
+        "type": "String",
+        "placeholders": {
+            "time": {
+                "type": "String"
+            }
+        }
+    },
+    "federationBaseUrl": "Асноўны URL федэрацыі",
+    "clientWellKnownInformation": "Client-Well-Known інфармацыя:",
+    "baseUrl": "Базавы URL",
+    "identityServer": "Сервер профілей:",
+    "versionWithNumber": "Версія: {version}",
+    "@versionWithNumber": {
+        "type": "String",
+        "placeholders": {
+            "version": {
+                "type": "String"
+            }
+        }
+    },
+    "logs": "Логі",
+    "advancedConfigs": "Пашыраныя налады",
+    "advancedConfigurations": "Пашыраная канфігурацыя",
+    "signIn": "Увайсці",
+    "createNewAccount": "Стварыць новы ўліковы запіс",
+    "signUpGreeting": "FluffyChat дэцэнтралізаваны! Выберыце свой сервер, дзе вы хаціце стварыць уліковы запіс і прайягвайце!",
+    "signInGreeting": "Вы ўжо маеце ўліковы запіс у Matrix? З вяртаннем! Выберыце свой хатні сервер і аўтарызуйцеся.",
+    "theProcessWasCanceled": "Працэс быў скасаваны.",
+    "searchOrEnterHomeserverAddress": "Пашукайце ці ўвядзіце адрас хатняга сервера",
+    "matrixId": "Matrix ID",
+    "setPowerLevel": "Прызначыць узровень магчымасцей",
+    "makeModerator": "Прызначыць мадэратарам",
+    "makeAdmin": "Прызначыць адміністратарам",
+    "removeModeratorRights": "Адабраць правы мадэратара",
+    "removeAdminRights": "Прыбраць адміністратарскія правы",
+    "powerLevel": "Узровень дазволаў",
+    "setPowerLevelDescription": "Узровень дазволаў вызначае, што ўдзельнік можа рабіць у пакое і звычайна знаходзіцца паміж 0 і 100.",
+    "owner": "Уладальнік",
+    "mute": "Сцішыць",
+    "@mute": {
+        "description": "This should be a very short string because there is not much space in the button!"
+    },
+    "createNewChat": "Стварыць новы чат",
+    "reset": "Скінуць",
+    "supportFluffyChat": "Падтрымаць FluffyChat",
+    "support": "Падтрымаць",
+    "setLowPriority": "Прызначыць нізкі прыярытэт",
+    "unsetLowPriority": "Скасаваць нізкі прыярытэт",
+    "playSoundOnNotification": "Прайграваць гук апавяшчэння",
+    "addTag": "Дадаць тэг",
+    "removeTag": "Выдаліць тэг",
+    "tagName": "Назва тэга",
+    "createNewTag": "Стварыць новы тэг",
+    "serverRespondedWithError": "Сервер адказаў паведамленнем памылкі: {error}",
+    "@serverRespondedWithError": {
+        "placeholders": {
+            "error": {
+                "type": "String"
+            }
+        }
+    },
+    "editImage": "Змяніць выяву",
+    "@editImage": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "rotateLeft": "Павярнуць улева",
+    "@rotateLeft": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "rotateRight": "Павярнуць управа",
+    "@rotateRight": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "mirror": "Адлюстраваць",
+    "@mirror": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "save": "Захаваць",
+    "@save": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "draw": "Маляваць",
+    "@draw": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "undo": "Адмяніць",
+    "@undo": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "clear": "Ачысціць",
+    "@clear": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "eraser": "Сцірка",
+    "@eraser": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "crop": "Абрэзаць",
+    "@crop": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "accountsAndSettings": "Уліковыя запісы і налады",
+    "@accountsAndSettings": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "discardEdits": "У вас ёсць незахаваныя змены. Скасаваць змены?",
+    "@discardEdits": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "sendingFilesDoNotExit": "Адпраўка {count} файлаў... Калі ласка, не выходзьце!",
+    "@sendingFilesDoNotExit": {
+        "type": "String",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "compressingVideo": "Сцісканне відэа...",
+    "showMore": "Паказаць больш",
+    "showLess": "Паказаць меньш",
+    "hideRoomsInSpaces": "Схаваць пакоі, што знаходзяцца ў прасторы",
+    "possibleByYou": "Гэты рэліз стаў магчымым толькі дзякуючы вашай падтрымцы. FluffyChat застаецца бясплатным, з адкрытым зыходным кодам і цалкам пад кіраўніцтвам супольнасці.",
+    "showThumbnailsInTimeline": "Паказваць мініяцюры выяў і відэа",
+    "appSubtitle": "Бяспечныя чаты [matrix]",
+    "appDescription": "Перапісвайцеся зашыфравана і дэцэнтралізавана праз сетку [matrix], што лёгкадаступная ўсюды і для ўсіх.",
+    "interactiveVerification": "Інтэрактыўная верыфікацыя",
+    "interactiveVerificationDescription": "Калі вы знаходзіцеся побач з суразмоўцам ці перапісваецеся з дапамогай іншага надзейнага канала сувязі, вы можаце верыфіцыраваць вашыя прылады, параўнаўшы ключы шыфравання ці эмодзі.",
+    "countUnverifiedDevices": "У гэтым чаце {count} прылад неверыфіцыраваны.",
+    "@countUnverifiedDevices": {
+        "type": "int",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "encryptedMessage": "Зашыфраванае паведамленне",
+    "unencryptedMessage": "Незашыфраванае паведамленне",
+    "messageCanOnlyBeReadByUser": "Ваша паведамленне зашыфравана скразным метадам і можа быць прачытана толькі гэтым карыстальнікам:",
+    "messageCanOnlyBeReadByUsers": "Ваша паведамленне зашыфравана скразным метадам і можа быць прачытана толькі гэтым карыстальнікамі:",
+    "publicKey": "Публічны ключ: {key}",
+    "@publicKey": {
+        "type": "String",
+        "placeholders": {
+            "key": {
+                "type": "String"
+            }
+        }
+    },
+    "deviceIdentityKey": "Ключ ідэнтыфікацыі прылады",
+    "restoreBootstrapEmptyDevicesDescription": "Калі ласка, увядзіце фразу-пароль ці код аднаўлення, каб верыфіцыраваць гэту прыладу і атрымаць доступ да зашыфраваных паведамленняў.",
+    "@restoreBootstrapEmptyDevicesDescription": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "restoreBootstrapDevicesDescription": "Калі ласка, выберыце іншую прыладу, каб верыфіцыраваць гэту сесію:",
+    "@restoreBootstrapDevicesDescription": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "resetAccount": "Скінуць уліковы запіс",
+    "@resetAccount": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "restoreCryptoIdentity": "Аднавіць крыпта-ідэнтычнасць",
+    "@restoreCryptoIdentity": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "resetCryptoIdentity": "Скінуць крыпта-ідэнтычнасць",
+    "@resetCryptoIdentity": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "setUpCryptoIdentity": "Наладзіць крыпта-ідэнтычнасць",
+    "@setUpCryptoIdentity": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "waitingForKeys": "Чаканне ключэй... Калі ласка, трымайце іншую прыладу актыўнай.",
+    "@waitingForKeys": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "noKeysTransmitted": "Ключы не пераданы. Калі ласка, паспрабуйце зноў.",
+    "@noKeysTransmitted": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "unlock": "Разблакіраваць",
+    "@unlock": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "openFile": "Адкрыць файл",
+    "@openFile": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "resetAccountWarning": "Калі вы скідваеце ваш уліковы запіс, то вы згубіце доступ да вашых старых паведамленняў назаўсёды. Усе вашыя прылады зноў спатрэбяцца ў верыфікацыі. Калі ласка, рабіце гэта толькі калі ў вас няма прылад для верыфікацыі сесіі і вы згубілі сваю кодавую фразу ці фразу-пароль!",
+    "@resetAccountWarning": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "newPassphraseDescription": "FluffyChat выкарыстоўвае скразное шыфраванне. Каб не згубіць вашыя паведамленні, выберыце моцную фразу-пароль для абароны вашай крыпта-ідэнтычнасці і лёгкага аднаўлення рэзервовай копіі.",
+    "@newPassphraseDescription": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "newPassphrase": "Новая фраза-пароль",
+    "@newPassphrase": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "repeatPassphrase": "Паўтарыце фразу-пароль",
+    "@repeatPassphrase": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "passphrasesMatch": "Фразы-паролі супадаюць",
+    "@passphrasesMatch": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "passphraseLengthRequirement": "Хаця б 12 сімвалаў.",
+    "@passphraseLengthRequirement": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "passphraseUpperAndLowerCaseRequirement": "Утрымлівае вялікія і маленькія літары.",
+    "@passphraseUpperAndLowerCaseRequirement": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "passphraseSpecialCharactersRequirement": "Утрымлівае спецыяльныя сімвалы.",
+    "@passphraseSpecialCharactersRequirement": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "passphraseNumberRequirement": "Утрымлівае хаця б 1 лічбу.",
+    "@passphraseNumberRequirement": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "storeRecoveryKeyDescription": "Калі ласка, запішыце дзесьці ключ аднаўлення, каб мець магчымасць аднавіць усе зашыфраваныя паведамленні і крыпта-ідэнтычнасць.",
+    "@storeRecoveryKeyDescription": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "saveAsFile": "Захаваць як файл",
+    "@saveAsFile": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "youAreReadyToStart": "Вы гатовы пачаць!",
+    "noUserKeyFound": "Ключ карыстальніка не знойдзены",
+    "@noUserKeyFound": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "knownSince": "Вядомы з: {date}",
+    "@knownSince": {
+        "type": "String",
+        "placeholders": {
+            "date": {
+                "type": "String"
+            }
+        }
+    },
+    "unsignedDevice": "Непацверджаная прылада",
+    "@unsignedDevice": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "signedDevice": "Пацверджаная прылада",
+    "@signedDevice": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "noCurve25519KeyFound": "Ключ curve25519 не знойдзены",
+    "@noCurve25519KeyFound": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "messageNotDecryptable": "Паведамленне немагчыма расшыфраваць",
+    "today": "Сёння",
+    "sending": "Дасылаецца",
+    "generatingThumbnail": "Генерацыя мініяцюры",
+    "encrypting": "Шыфраванне",
+    "uploading": "Загрузка",
+    "edited": "(зменена)",
+    "couldNotBeSent": "Немагчыма даслаць",
+    "yesterday": "Учора",
+    "resetRecoveryKey": "Скінуць ключ аднаўлення",
+    "pleaseEnter6Digits": "Калі ласка, увядзіце 6 лічбаў, каб уключыць код праграмы.",
+    "disableAppLock": "Адключыць код праграмы",
+    "disableAppLockAreYouSure": "Вы ўпэўнены, што хаціце адключыць код праграмы?",
+    "enableBiometrics": "Уключыць біяметрычную аўтарызацыю",
+    "disableBiometrics": "Адключыць біяметрычную аўтарызацыю",
+    "biometricsDescription": "З дапамогай біяметрычнай аўтарызацыяй, вы можаце разблакіраваць праграму вашым тварам ці адбіткам пальца. Магчымасці адрозніваюцца ў залежнасці ад прылады.",
+    "useAppLock": "Выкарыстоўваць код праграмы",
+    "unlockWithBiometrics": "Разблакіраваць з дапамогай біяметрычнай аўтарызацыі",
+    "resetPin": "Скінуць пін-код",
+    "forwardCountMessages": "Пераслаць {count, plural, =1{адно паведамленне} other{{count} паведамленняў}}?",
+    "@forwardCountMessages": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "loadingMessages": "Загрузка паведамленняў...",
+    "buildDoesNotSupportFirebase": "Гэтая зборка не падтрымлівае firebase cloud messaging.",
+    "unableToRegisterDeviceForFirebase": "Немагчыма зарэгістраваць прыладу для firebase cloud messaging.",
+    "unifiedPushDistributors": "Дыстрыб'ютары Unified Push:",
+    "doubleTapToReact": "Двайны націск для рэакцыі",
+    "doubleTapToReactDescription": "Двайны націск на паведамленне, каб адрэагаваць замест выбару тэксту",
+    "doubleTapReaction": "Рэакцыя пры двайным ціску",
+    "shareCrashReports": "Падзяліцца паведамленнем пра памылку",
+    "shareCrashReportsDescription": "Аўтаматычна дасылаць распрацоўшчыкам паведамленні пра памылкі?",
+    "countActiveCallMembers": "{count} актыўных удзельнікаў выкліку",
+    "@countActiveCallMembers": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "enterCall": "Увайсці ў выклік",
+    "videoCallsBetaWarning": "Відэа выклікі знаходзяцца ў бэце. Яны могуць працаваць некарэктна ці не на ўсіх платформах. Мы будзем рады водгукам.",
+    "noDevicesFound": "Прылад не знойдзена",
+    "incomingCall": "Уваходны выклік",
+    "videoCall": "Відэа выклік",
+    "voiceCall": "Галасавы выклік",
+    "missedCall": "Прапушчаны выклік",
+    "callBack": "Ператэлефанаваць",
+    "hangUp": "Скінуць выклік",
+    "waitingForParticipant": "Чаканне ўдзельніка...",
+    "decline": "Адмяніць",
+    "startCall": "Пачаць выклік",
+    "selectCamera": "Выбраць камеру",
+    "selectMicrophone": "Выбраць мікрафон",
+    "selectSpeaker": "Выбраць дынамік",
+    "toggleMicrophone": "Уключыць мікрафон",
+    "toggleCamera": "Уключыць камеру",
+    "startScreensharing": "Пачаць трансліраваць экран",
+    "stopScreensharing": "Спыніць трансляцыю экрана",
+    "raiseHand": "Падняць руку",
+    "stopRaiseHand": "Апусціць руку",
+    "preferSpeaker": "Пажаданы дынамік",
+    "unexpectedErrorOccurded": "На жаль, апынулася нечаканая памылка: {msg}",
+    "@unexpectedErrorOccurded": {
+        "placeholders": {
+            "msg": {
+                "type": "String"
+            }
+        }
+    },
+    "incomingCallFrom": "Уваходны выклік ад {user}",
+    "@incomingCallFrom": {
+        "placeholders": {
+            "user": {
+                "type": "String"
+            }
+        }
+    },
+    "updateAvailable": "Абнаўленне да {version} даступна",
+    "@updateAvailable": {
+        "type": "String",
+        "placeholders": {
+            "version": {
+                "type": "String"
+            }
+        }
+    },
+    "download": "Спампаваць",
+    "sharedLocation": "Агульныя геаметкі"
 }

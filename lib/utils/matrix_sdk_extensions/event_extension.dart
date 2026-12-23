@@ -1,13 +1,15 @@
-import 'dart:developer';
-
-import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+// SPDX-FileCopyrightText: 2019-Present Christian Kußowski
+// SPDX-FileCopyrightText: 2019-Present Contributors to FluffyChat
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
 
 import 'package:async/async.dart' as async;
-import 'package:matrix/matrix.dart';
-
 import 'package:fluffychat/utils/size_string.dart';
 import 'package:fluffychat/widgets/future_loading_dialog.dart';
+import 'package:flutter/foundation.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:matrix/matrix.dart';
+
 import 'matrix_file_extension.dart';
 
 extension LocalizedBody on Event {
@@ -28,13 +30,14 @@ extension LocalizedBody on Event {
 
   Future<void> saveFile(BuildContext context) async {
     final matrixFile = await _getFile(context);
+    if (!context.mounted) return;
 
     matrixFile.result?.save(context);
   }
 
   Future<void> shareFile(BuildContext context) async {
     final matrixFile = await _getFile(context);
-    inspect(matrixFile);
+    if (!context.mounted) return;
 
     matrixFile.result?.share(context);
   }

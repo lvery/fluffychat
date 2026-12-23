@@ -53,11 +53,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "allChats": "Todas as conversas",
-    "@allChats": {
-        "type": "String",
-        "placeholders": {}
-    },
     "answeredTheCall": "{senderName} atendeu à chamada",
     "@answeredTheCall": {
         "type": "String",
@@ -184,30 +179,6 @@
         "type": "String",
         "placeholders": {
             "username": {
-                "type": "String"
-            }
-        }
-    },
-    "changedTheChatDescriptionTo": "{username} alterou a descrição da conversa para: '{description}'",
-    "@changedTheChatDescriptionTo": {
-        "type": "String",
-        "placeholders": {
-            "username": {
-                "type": "String"
-            },
-            "description": {
-                "type": "String"
-            }
-        }
-    },
-    "changedTheChatNameTo": "{username} alterou o nome da conversa para: '{chatname}'",
-    "@changedTheChatNameTo": {
-        "type": "String",
-        "placeholders": {
-            "username": {
-                "type": "String"
-            },
-            "chatname": {
                 "type": "String"
             }
         }
@@ -360,11 +331,6 @@
     },
     "chatBackup": "Backup de conversas",
     "@chatBackup": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "chatBackupDescription": "Suas mensagens são protegidas com sua chave de recuperação. Evite perdê-la.",
-    "@chatBackupDescription": {
         "type": "String",
         "placeholders": {}
     },
@@ -597,23 +563,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "device": "Dispositivo",
-    "@device": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "deviceId": "ID do dispositivo",
-    "@deviceId": {
-        "type": "String",
-        "placeholders": {}
-    },
     "devices": "Dispositivos",
     "@devices": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "directChats": "Conversas diretas",
-    "@directChats": {
         "type": "String",
         "placeholders": {}
     },
@@ -659,16 +610,6 @@
     },
     "emoteInvalid": "Código emoji inválido!",
     "@emoteInvalid": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "emotePacks": "Pacote de emoji para a sala",
-    "@emotePacks": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "emoteSettings": "Configuração dos Emoji",
-    "@emoteSettings": {
         "type": "String",
         "placeholders": {}
     },
@@ -735,26 +676,6 @@
             }
         }
     },
-    "everythingReady": "Tudo pronto!",
-    "@everythingReady": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "extremeOffensive": "Extremamente ofensivo",
-    "@extremeOffensive": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "fileName": "Nome do arquivo",
-    "@fileName": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "fluffychat": "FluffyChat",
-    "@fluffychat": {
-        "type": "String",
-        "placeholders": {}
-    },
     "fontSize": "Tamanho da fonte",
     "@fontSize": {
         "type": "String",
@@ -777,11 +698,6 @@
     },
     "group": "Grupo",
     "@group": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "groupIsPublic": "O grupo é público",
-    "@groupIsPublic": {
         "type": "String",
         "placeholders": {}
     },
@@ -826,23 +742,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "hideRedactedEvents": "Ocultar eventos removidos",
-    "@hideRedactedEvents": {
-        "type": "String",
-        "placeholders": {}
-    },
     "hideUnknownEvents": "Ocultar eventos desconhecidos",
     "@hideUnknownEvents": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "howOffensiveIsThisContent": "O quão ofensivo é este conteúdo?",
-    "@howOffensiveIsThisContent": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "id": "ID",
-    "@id": {
         "type": "String",
         "placeholders": {}
     },
@@ -863,11 +764,6 @@
     },
     "incorrectPassphraseOrKey": "Frase secreta ou chave de recuperação incorreta",
     "@incorrectPassphraseOrKey": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "inoffensive": "Inofensivo",
-    "@inoffensive": {
         "type": "String",
         "placeholders": {}
     },
@@ -1059,11 +955,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "needPantalaimonWarning": "Esteja ciente que você precisa do Pantalaimon para usar a criptografia de ponta a ponta.",
-    "@needPantalaimonWarning": {
-        "type": "String",
-        "placeholders": {}
-    },
     "newChat": "Nova conversa",
     "@newChat": {
         "type": "String",
@@ -1121,11 +1012,6 @@
             }
         }
     },
-    "none": "Nenhum",
-    "@none": {
-        "type": "String",
-        "placeholders": {}
-    },
     "noPasswordRecoveryDescription": "Você ainda não adicionou uma forma de recuperar sua senha.",
     "@noPasswordRecoveryDescription": {
         "type": "String",
@@ -1160,23 +1046,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "offensive": "Ofensivo",
-    "@offensive": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "offline": "Desconectado",
-    "@offline": {
-        "type": "String",
-        "placeholders": {}
-    },
     "ok": "Ok",
     "@ok": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "online": "Disponível",
-    "@online": {
         "type": "String",
         "placeholders": {}
     },
@@ -1245,24 +1116,10 @@
         "type": "String",
         "placeholders": {}
     },
-    "pickImage": "Selecione uma imagem",
-    "@pickImage": {
-        "type": "String",
-        "placeholders": {}
-    },
     "pin": "Fixar",
     "@pin": {
         "type": "String",
         "placeholders": {}
-    },
-    "play": "Tocar {fileName}",
-    "@play": {
-        "type": "String",
-        "placeholders": {
-            "fileName": {
-                "type": "String"
-            }
-        }
     },
     "pleaseChooseAPasscode": "Escolha um código",
     "@pleaseChooseAPasscode": {
@@ -1271,11 +1128,6 @@
     },
     "pleaseClickOnLink": "Clique no link do e-mail para prosseguir.",
     "@pleaseClickOnLink": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "pleaseEnter4Digits": "Digite 4 dígitos ou deixe em branco para desativar o bloqueio do app.",
-    "@pleaseEnter4Digits": {
         "type": "String",
         "placeholders": {}
     },
@@ -1309,18 +1161,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pushRules": "Regras de push",
-    "@pushRules": {
-        "type": "String",
-        "placeholders": {}
-    },
     "reason": "Motivo",
     "@reason": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "recording": "Gravação",
-    "@recording": {
         "type": "String",
         "placeholders": {}
     },
@@ -1335,11 +1177,6 @@
     },
     "redactMessage": "Apagar mensagem",
     "@redactMessage": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "register": "Cadastrar-se",
-    "@register": {
         "type": "String",
         "placeholders": {}
     },
@@ -1367,15 +1204,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "removedBy": "Removido por {username}",
-    "@removedBy": {
-        "type": "String",
-        "placeholders": {
-            "username": {
-                "type": "String"
-            }
-        }
-    },
     "unbanFromChat": "Desbanir da conversa",
     "@unbanFromChat": {
         "type": "String",
@@ -1398,11 +1226,6 @@
     },
     "reportMessage": "Denunciar mensagem",
     "@reportMessage": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "requestPermission": "Solicitar permissão",
-    "@requestPermission": {
         "type": "String",
         "placeholders": {}
     },
@@ -1558,11 +1381,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "showPassword": "Mostrar senha",
-    "@showPassword": {
-        "type": "String",
-        "placeholders": {}
-    },
     "skip": "Pular",
     "@skip": {
         "type": "String",
@@ -1570,11 +1388,6 @@
     },
     "sourceCode": "Código-fonte",
     "@sourceCode": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "spaceIsPublic": "O espaço é público",
-    "@spaceIsPublic": {
         "type": "String",
         "placeholders": {}
     },
@@ -1627,29 +1440,13 @@
         "type": "String",
         "placeholders": {}
     },
-    "title": "FluffyChat",
-    "@title": {
-        "description": "Title for the application",
-        "type": "String",
-        "placeholders": {}
-    },
     "tooManyRequestsWarning": "Demasiadas requisições. Por favor, tente novamente mais tarde!",
     "@tooManyRequestsWarning": {
         "type": "String",
         "placeholders": {}
     },
-    "transferFromAnotherDevice": "Transferir de outro dispositivo",
-    "@transferFromAnotherDevice": {
-        "type": "String",
-        "placeholders": {}
-    },
     "tryToSendAgain": "Tentar enviar novamente",
     "@tryToSendAgain": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "unavailable": "Indisponível",
-    "@unavailable": {
         "type": "String",
         "placeholders": {}
     },
@@ -1667,11 +1464,6 @@
     },
     "unblockDevice": "Desbloquear dispositivo",
     "@unblockDevice": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "unknownDevice": "Dispositivo desconhecido",
-    "@unknownDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -1741,11 +1533,6 @@
             }
         }
     },
-    "username": "Nome de usuário",
-    "@username": {
-        "type": "String",
-        "placeholders": {}
-    },
     "userSentUnknownEvent": "{username} enviou um evento de {type}",
     "@userSentUnknownEvent": {
         "type": "String",
@@ -1763,11 +1550,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "verify": "Verificar",
-    "@verify": {
-        "type": "String",
-        "placeholders": {}
-    },
     "verifyStart": "Iniciar verificação",
     "@verifyStart": {
         "type": "String",
@@ -1780,11 +1562,6 @@
     },
     "verifyTitle": "Verificando outra conta",
     "@verifyTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "videoCall": "Chamada de vídeo",
-    "@videoCall": {
         "type": "String",
         "placeholders": {}
     },
@@ -1848,11 +1625,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "wipeChatBackup": "Apagar o backup de conversas para criar uma nova chave de recuperação?",
-    "@wipeChatBackup": {
-        "type": "String",
-        "placeholders": {}
-    },
     "withTheseAddressesRecoveryDescription": "Você pode recuperar a sua senha com estes endereços.",
     "@withTheseAddressesRecoveryDescription": {
         "type": "String",
@@ -1878,11 +1650,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "youHaveBeenBannedFromThisChat": "Você foi banido desta conversa",
-    "@youHaveBeenBannedFromThisChat": {
-        "type": "String",
-        "placeholders": {}
-    },
     "yourPublicKey": "Sua chave pública",
     "@yourPublicKey": {
         "type": "String",
@@ -1891,18 +1658,14 @@
     "oneClientLoggedOut": "Um dos seus clientes foi desconectado",
     "addAccount": "Adicionar conta",
     "unverified": "Não verificado",
-    "yourChatBackupHasBeenSetUp": "Seu backup de conversas foi configurado.",
     "editBundlesForAccount": "Editar coleções para esta conta",
-    "serverRequiresEmail": "Este servidor precisa validar seu e-mail para efetuar o cadastro.",
     "messageInfo": "Informações da mensagem",
     "sender": "Remetente",
     "removeFromSpace": "Remover do espaço",
     "link": "Link",
-    "start": "Iniciar",
     "repeatPassword": "Repita a senha",
     "addToSpace": "Adicionar ao espaço",
     "sendOnEnter": "Enviar ao pressionar enter",
-    "homeserver": "Servidor",
     "commandHint_clearcache": "Limpar dados temporários",
     "@commandHint_clearcache": {
         "type": "String",
@@ -1927,16 +1690,11 @@
     "addToBundle": "Adicionar à coleção",
     "removeFromBundle": "Remover desta coleção",
     "bundleName": "Nome da coleção",
-    "enableMultiAccounts": "(BETA) Ativar múltiplas contas neste dispositivo",
     "time": "Horário",
-    "messageType": "Tipo da mensagem",
     "openGallery": "Abrir galeria",
     "markAsRead": "Marcar como lido",
-    "dismiss": "Descartar",
-    "openChat": "Abrir conversa",
     "reportUser": "Denunciar usuário",
     "emojis": "Emojis",
-    "placeCall": "Chamar",
     "reactedWith": "{sender} reagiu com {reaction}",
     "@reactedWith": {
         "type": "String",
@@ -1951,11 +1709,8 @@
     },
     "confirmEventUnpin": "Tem certeza que quer desafixar o evento permanentemente?",
     "pinMessage": "Fixar na sala",
-    "voiceCall": "Chamada de voz",
     "unsupportedAndroidVersion": "Versão Android sem suporte",
     "unsupportedAndroidVersionLong": "Esta funcionalidade requer uma versão mais nova do Android. Verifique se há atualizações ou suporte ao LineageOS.",
-    "videoCallsBetaWarning": "Observe que chamadas de vídeo estão atualmente em teste. Podem não funcionar como esperado ou sequer funcionar em algumas plataformas.",
-    "experimentalVideoCalls": "Vídeo chamadas experimentais",
     "youRejectedTheInvitation": "Você rejeitou o convite",
     "youBannedUser": "Você baniu {user}",
     "@youBannedUser": {
@@ -2024,7 +1779,6 @@
             }
         }
     },
-    "pleaseEnterRecoveryKeyDescription": "Para desbloquear as suas mensagens antigas, digite a sua chave de recuperação gerada numa sessão prévia. Sua chave de recuperação NÃO é sua senha.",
     "users": "Usuários",
     "confirmMatrixId": "Confirme seu ID Matrix para apagar sua conta.",
     "supposedMxid": "Isto deveria ser {mxid}",
@@ -2036,8 +1790,6 @@
             }
         }
     },
-    "recoveryKey": "Chave de recuperação",
-    "recoveryKeyLost": "Perdeu a chave de recuperação?",
     "commandHint_cuddle": "Enviar um afago",
     "commandHint_hug": "Enviar um abraço",
     "commandHint_googly": "Enviar olhos arregalados",
@@ -2062,17 +1814,12 @@
     "commandHint_markasdm": "Marcar como sala de mensagens diretas para o ID Matrix fornecido",
     "commandHint_markasgroup": "Marcar como grupo",
     "hydrate": "Restaurar a partir de um arquivo de backup",
-    "storeInSecureStorageDescription": "Guardar a chave de recuperação no armazenamento seguro deste dispositivo.",
-    "saveKeyManuallyDescription": "Salvar esta chave manualmente via compartilhamento do sistema ou área de transferência.",
     "storeInAndroidKeystore": "Guardar no cofre do Android (KeyStore)",
     "storeInAppleKeyChain": "Guardar no chaveiro da Apple",
     "storeSecurlyOnThisDevice": "Guardar de modo seguro neste dispositivo",
     "user": "Usuário",
     "custom": "Personalizado",
-    "foregroundServiceRunning": "Esta notificação aparece quando o serviço de primeiro plano está sendo executado.",
-    "newGroup": "Novo grupo",
     "newSpace": "Novo espaço",
-    "allSpaces": "Todos os espaços",
     "countFiles": "{count} arquivos",
     "@countFiles": {
         "placeholders": {
@@ -2082,12 +1829,9 @@
         }
     },
     "doNotShowAgain": "Não mostrar novamente",
-    "unlockOldMessages": "Desbloquear mensagens antigas",
     "dehydrate": "Exportar sessão e apagar dispositivo",
     "dehydrateWarning": "Esta ação não pode ser desfeita. Certifique-se de que o arquivo de backup está guardado e seguro.",
     "whyIsThisMessageEncrypted": "Por que não consigo ler esta mensagem?",
-    "screenSharingTitle": "compartilhamento de tela",
-    "screenSharingDetail": "Você está compartilhando sua tela no FluffyChat",
     "noKeyForThisMessage": "Isto pode ocorrer caso a mensagem tenha sido enviada antes de você ter se conectado à sua conta com este dispositivo.\n\nTambém é possível que o remetente tenha bloqueado o seu dispositivo ou ocorreu algum problema com a conexão.\n\nVocê consegue ler as mensagens em outra sessão? Então, pode transferir as mensagens de lá! Vá em Configurações > Dispositivos e confira se os dispositivos verificaram um ao outro. Quando abrir a sala da próxima vez e ambas as sessões estiverem abertas, as chaves serão transmitidas automaticamente.\n\nNão gostaria de perder suas chaves ao desconectar ou trocar de dispositivos? Certifique-se que o backup de conversas esteja ativado nas configurações.",
     "notAnImage": "Não é um arquivo de imagem.",
     "importNow": "Importar agora",
@@ -2161,7 +1905,6 @@
     },
     "openLinkInBrowser": "Abrir link no navegador",
     "disableEncryptionWarning": "Por razões de segurança, não é possível desativar a criptografada uma vez ativada.",
-    "directChat": "Conversa direta",
     "wrongPinEntered": "PIN incorreto! Tente novamente em {seconds} segundos...",
     "@wrongPinEntered": {
         "type": "String",
@@ -2189,7 +1932,6 @@
     "jump": "Pular",
     "sorryThatsNotPossible": "Desculpe... isto não é possível",
     "shareInviteLink": "Compartilhar link de convite",
-    "deviceKeys": "Chaves de dispositivo:",
     "emoteKeyboardNoRecents": "Emojis recentes aparecem aqui...",
     "@emoteKeyboardNoRecents": {
         "type": "String",
@@ -2200,13 +1942,11 @@
     "kickUserDescription": "O usuário foi expulso da conversa, mas não banido. Em conversas públicas, o usuário pode entrar novamente a qualquer momento.",
     "invite": "Convidar",
     "blockListDescription": "Você pode bloquear usuários que estejam te perturbando. Você não receberá mensagens ou convites de usuários na sua lista pessoal de bloqueios.",
-    "createGroupAndInviteUsers": "Criar um grupo e convidar pessoas",
     "thisDevice": "Este dispositivo:",
     "publicSpaces": "Espaços públicos",
     "blockedUsers": "Usuários bloqueados",
     "passwordIsWrong": "A senha digitada está incorreta",
     "pleaseEnterYourCurrentPassword": "Digite sua senha atual",
-    "groupCanBeFoundViaSearch": "Grupos podem ser encontrados por pesquisa",
     "noUsersFoundWithQuery": "Infelizmente, não foi encontrado usuário com \"{query}\". Verifique se digitou corretamente.",
     "@noUsersFoundWithQuery": {
         "type": "String",
@@ -2226,7 +1966,6 @@
     "select": "Selecionar",
     "pleaseChooseAStrongPassword": "Escolha uma senha forte",
     "blockUsername": "Ignorar nome de usuário",
-    "addChatOrSubSpace": "Adicionar conversa ou subespaço",
     "groupName": "Nome do grupo",
     "leaveEmptyToClearStatus": "Deixe em branco para limpar seu estado.",
     "joinSpace": "Entrar no espaço",
@@ -2255,7 +1994,6 @@
             }
         }
     },
-    "transparent": "Transparente",
     "initAppError": "Ocorreu um erro enquanto o app era iniciado",
     "restoreSessionBody": "O app tentará agora restaurar sua sessão a partir do backup. Relate isto ao desenvolvedor em {url}. A mensagem de erro é: {error}",
     "@restoreSessionBody": {
@@ -2272,14 +2010,8 @@
     "sendReadReceipts": "Enviar recibos de leitura",
     "sendTypingNotificationsDescription": "Outros participantes nesta conversa podem ver quando você está digitando uma nova mensagem.",
     "formattedMessages": "Mensagens formatadas",
-    "presencesToggle": "Mostrar as mensagens de estado de outros usuários",
-    "@presencesToggle": {
-        "type": "String",
-        "placeholders": {}
-    },
     "commandHint_ignore": "Ignorar o ID Matrix especificado",
     "commandHint_unignore": "Parar de ignorar o ID Matrix especificado",
-    "hidePresences": "Ocultar lista de estado?",
     "sessionLostBody": "Sua sessão foi desconectada. Relate este ao desenvolvedor em {url}. A mensagem de erro é: {error}",
     "@sessionLostBody": {
         "type": "String",
@@ -2348,13 +2080,11 @@
     },
     "appLockDescription": "Bloquear o app com um código PIN quando não estiver usando",
     "accessAndVisibilityDescription": "Quem pode entrar nesta conversa e como a conversa pode ser descoberta.",
-    "calls": "Chamadas",
     "customEmojisAndStickers": "Emojis e stickers customizados",
     "customEmojisAndStickersBody": "Adicionar ou compartilhar emojis ou stickers customizados que podem ser usados em qualquer conversa.",
     "hideRedactedMessages": "Ocultar mensagens apagadas",
     "hideRedactedMessagesBody": "Se alguém apagar uma mensagem, esta mensagem não será mais visível na conversa.",
     "hideInvalidOrUnknownMessageFormats": "Ocultar formatos de mensagem inválidos ou desconhecidos",
-    "overview": "Visão geral",
     "usersMustKnock": "Usuários devem bater na porta",
     "noOneCanJoin": "Ninguém pode entrar",
     "knocking": "Batendo na porta",
@@ -2388,19 +2118,12 @@
             }
         }
     },
-    "restricted": "Restrito",
-    "knockRestricted": "Bater na porta restrito",
     "searchMore": "Pesquisar mais...",
     "gallery": "Galeria",
     "files": "Arquivos",
     "more": "Mais",
     "deletePushRuleCanNotBeUndone": "Se você apagar esta configuração de notificação, isso não poderá ser desfeito.",
-    "alwaysUse24HourFormat": "true",
-    "@alwaysUse24HourFormat": {
-        "description": "Set to true to always display time of day in 24 hour format."
-    },
     "shareKeysWith": "Compartilhar chaves com...",
-    "ignoreUser": "Ignorar usuário",
     "contentNotificationSettings": "Configurações de notificações de conteúdo",
     "generalNotificationSettings": "Configurações de notificações gerais",
     "notificationRuleContainsUserNameDescription": "Notifica o usuário quando a mensagem contém o seu nome de usuário.",
@@ -2455,14 +2178,6 @@
             }
         }
     },
-    "invitedBy": "📩 Convidado por {user}",
-    "@invitedBy": {
-        "placeholders": {
-            "user": {
-                "type": "String"
-            }
-        }
-    },
     "markAsUnread": "Marcar como não lido",
     "updateInstalled": "🎉 Atualização da versão {version} instalada!",
     "@updateInstalled": {
@@ -2476,8 +2191,6 @@
     "changelog": "Registro de mudanças",
     "sendCanceled": "Envio cancelado",
     "unableToJoinChat": "Não foi possível entrar na conversa. Talvez a outra pessoa já fechou a conversa.",
-    "prepareSendingAttachment": "Preparando o envio do anexo...",
-    "sendingAttachment": "Enviando o anexo...",
     "noticeChatBackupDeviceVerification": "Observação: Quando você conecta todos os seus dispositivos ao backup de conversas, eles são verificados automaticamente.",
     "continueText": "Continuar",
     "blur": "Borrar:",
@@ -2546,25 +2259,9 @@
             }
         }
     },
-    "goToSpace": "Ir ao espaço: {space}",
-    "@goToSpace": {
-        "type": "String",
-        "space": {}
-    },
     "loginWithMatrixId": "Conectar com ID Matrix",
     "calculatingFileSize": "Calculando o tamanho do arquivo...",
-    "compressVideo": "Comprimindo o vídeo...",
-    "generatingVideoThumbnail": "Gerando a miniatura do vídeo...",
     "oneOfYourDevicesIsNotVerified": "Um dos seus dispositivos não está verificado",
-    "serverLimitReached": "Limite do servidor alcançado! Esperando {seconds} segundos...",
-    "@serverLimitReached": {
-        "type": "integer",
-        "placeholders": {
-            "seconds": {
-                "type": "int"
-            }
-        }
-    },
     "manageAccount": "Gerenciar conta",
     "newChatRequest": "📩 Nova solicitação de conversa",
     "userLevel": "{level} - Usuário",
@@ -2585,19 +2282,6 @@
     "waitingForServer": "Aguardando o servidor...",
     "notificationRuleEncryptedDescription": "Notifica o usuário de mensagens em salas criptografadas.",
     "sendRoomNotifications": "Enviar notificações de @room",
-    "sendingAttachmentCountOfCount": "Enviando o {index}° anexo de {length}...",
-    "@sendingAttachmentCountOfCount": {
-        "type": "integer",
-        "placeholders": {
-            "index": {
-                "type": "int"
-            },
-            "length": {
-                "type": "int"
-            }
-        }
-    },
-    "welcomeText": "Olá! 👋 Este é o FluffyChat. Você pode se conectar com qualquer servidor que é compatível com o https://matrix.org. E então conversar com qualquer um. É uma rede gigante e descentralizada de conversa!",
     "notificationRuleRoomServerAclDescription": "Omite notificações de listas de controle de acesso de servidor de uma sala (ACL).",
     "notificationRuleIsUserMentionDescription": "Notifica o usuário quando é mencionado diretamente em uma mensagem.",
     "notificationRuleSuppressEdits": "Omitir edições",
@@ -2622,7 +2306,6 @@
     "noMoreChatsFound": "Mais nenhuma conversa foi encontrada...",
     "noChatsFoundHere": "Nenhuma conversa encontrada aqui ainda. Inicie uma nova conversa com alguém usando o botão abaixo. ⤵️",
     "space": "Espaço",
-    "spaces": "Espaços",
     "moderatorLevel": "{level} - Moderador",
     "@moderatorLevel": {
         "type": "String",
@@ -2689,16 +2372,6 @@
             }
         }
     },
-    "startedAPoll": "{username} iniciou uma enquete.",
-    "@startedAPoll": {
-        "type": "String",
-        "placeholders": {
-            "username": {
-                "type": "String"
-            }
-        }
-    },
-    "poll": "Enquete",
     "startPoll": "Abrir enquete",
     "endPoll": "Fechar enquete",
     "answersVisible": "Respostas visíveis",
@@ -2739,8 +2412,6 @@
     "attribution": "Créditos",
     "skipChatBackup": "Pular backup de conversas",
     "skipChatBackupWarning": "Tem certeza? Se não ativar o backup de conversas, você pode perder o acesso às suas mensagens se trocar de dispositivo.",
-    "loadingMessages": "Carregando mensagens",
-    "setupChatBackup": "Configurar backup de conversas",
     "changedTheChatDescription": "{username} alterou a descrição da conversa",
     "changedTheChatName": "{username} alterou o nome da conversa",
     "versionWithNumber": "Versão: {version}",
@@ -2752,6 +2423,15 @@
             }
         }
     },
-    "advancedConfigs": "",
-    "theProcessWasCanceled": ""
+    "@mute": {
+        "description": "This should be a very short string because there is not much space in the button!"
+    },
+    "@chatSearchedUntil": {
+        "type": "String",
+        "placeholders": {
+            "time": {
+                "type": "String"
+            }
+        }
+    }
 }

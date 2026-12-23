@@ -2,7 +2,6 @@
     "@@locale": "kab",
     "repeatPassword": "Ales awal n uɛeddi",
     "notAnImage": "Mačči d afaylu n tugna.",
-    "ignoreUser": "Zgel aseqdac",
     "remove": "Kkes",
     "@remove": {
         "type": "String",
@@ -82,11 +81,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "allChats": "Meṛṛa idiwenniyen",
-    "@allChats": {
-        "type": "String",
-        "placeholders": {}
-    },
     "commandHint_roomupgrade": "Sali aswir n txxamt-agi ɣer lqem n texxamt i d-yettunefken",
     "answeredTheCall": "{senderName} yerra-d i usiwel",
     "@answeredTheCall": {
@@ -142,7 +136,6 @@
             }
         }
     },
-    "spaces": "Tallunin",
     "banFromChat": "Gdel seg adiwenni",
     "@banFromChat": {
         "type": "String",
@@ -204,31 +197,7 @@
         }
     },
     "changedTheChatDescription": "{username} yesnifel aglam n udiwenni",
-    "changedTheChatDescriptionTo": "{username} yesnifel aglam n udiwenni ɣer: '{description}'",
-    "@changedTheChatDescriptionTo": {
-        "type": "String",
-        "placeholders": {
-            "username": {
-                "type": "String"
-            },
-            "description": {
-                "type": "String"
-            }
-        }
-    },
     "changedTheChatName": "{username} yesnifel isem n udiwenni",
-    "changedTheChatNameTo": "{username} yesnifel isem n udiwenni ɣer: '{chatname}'",
-    "@changedTheChatNameTo": {
-        "type": "String",
-        "placeholders": {
-            "username": {
-                "type": "String"
-            },
-            "chatname": {
-                "type": "String"
-            }
-        }
-    },
     "changedTheChatPermissions": "{username} yesnifel tisirag n udiwenni",
     "@changedTheChatPermissions": {
         "type": "String",
@@ -255,14 +224,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "yourChatBackupHasBeenSetUp": "Aḥraz n udiwenni-ik·im yettusbadu.",
     "chatBackup": "Aḥraz n udiwenni",
     "@chatBackup": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "chatBackupDescription": "Iznan-ik·im d iɣelsanen s tsarut n tririt. Ɣur-k·m ad k·em-truḥ.",
-    "@chatBackupDescription": {
         "type": "String",
         "placeholders": {}
     },
@@ -411,23 +374,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "device": "Ibenk",
-    "@device": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "deviceId": "Asulay n yibenk",
-    "@deviceId": {
-        "type": "String",
-        "placeholders": {}
-    },
     "devices": "Ibenkan",
     "@devices": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "directChats": "Idiwenniyen Usriden",
-    "@directChats": {
         "type": "String",
         "placeholders": {}
     },
@@ -481,7 +429,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "homeserver": "Aqeddac agejdan",
     "errorObtainingLocation": "Tuccḍa deg wawway n yideg: {error}",
     "@errorObtainingLocation": {
         "type": "String",
@@ -490,21 +437,6 @@
                 "type": "String"
             }
         }
-    },
-    "everythingReady": "Kullec ihegga!",
-    "@everythingReady": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "fileName": "Isem n ufaylu",
-    "@fileName": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "fluffychat": "FluffyChat",
-    "@fluffychat": {
-        "type": "String",
-        "placeholders": {}
     },
     "fontSize": "Tiddi n tsefsit",
     "@fontSize": {
@@ -533,11 +465,6 @@
     },
     "chatDescription": "Aglam n udiwenni",
     "chatDescriptionHasBeenChanged": "Aglam n udiwenni yettwabeddel",
-    "groupIsPublic": "Agraw d azayez",
-    "@groupIsPublic": {
-        "type": "String",
-        "placeholders": {}
-    },
     "groups": "Igrawen",
     "@groups": {
         "type": "String",
@@ -750,20 +677,9 @@
         "type": "String",
         "placeholders": {}
     },
-    "emotePacks": "Ikemmusen n uzamul uḥulfu i texxamt",
-    "@emotePacks": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "emoteSettings": "Iɣewwaṛen n uzamul uḥulfu",
-    "@emoteSettings": {
-        "type": "String",
-        "placeholders": {}
-    },
     "globalChatId": "Asulay n udiwenni amatu",
     "accessAndVisibility": "Addaf d twalit",
     "accessAndVisibilityDescription": "Anwa i yesɛan turagt ad yernu ɣer udiwenni-agi u amek adiwenni yezmer ad yettwaf.",
-    "calls": "Isawalen",
     "customEmojisAndStickers": "Imujiten yugnen akked tcṛeṭ n tesfift",
     "customEmojisAndStickersBody": "Rnu neɣ bḍu imujiten yugnen neɣ tcṛeṭ n tesfift i zemren ad ttwasqedcen deg yal adiwenni.",
     "emptyChat": "Adiwenni d ilem",
@@ -821,11 +737,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "needPantalaimonWarning": "Ttxil-k·m ẓeṛ belli tesriḍ Palaimon akken ad tesqedceḍ awgelhen seg yixef ɣer yixef.",
-    "@needPantalaimonWarning": {
-        "type": "String",
-        "placeholders": {}
-    },
     "newChat": "Adiwenni Amaynut",
     "@newChat": {
         "type": "String",
@@ -879,11 +790,6 @@
         }
     },
     "shareInviteLink": "Bḍu aseɣwen n tinubga",
-    "none": "Ulac",
-    "@none": {
-        "type": "String",
-        "placeholders": {}
-    },
     "noPasswordRecoveryDescription": "Mazal ur terniḍ ara tarrayt akken ad terreḍ awal-ik·im n uɛeddi.",
     "@noPasswordRecoveryDescription": {
         "type": "String",
@@ -918,18 +824,12 @@
         "type": "String",
         "placeholders": {}
     },
-    "offensive": "Tanṭagt",
-    "@offensive": {
-        "type": "String",
-        "placeholders": {}
-    },
     "editRoomAliases": "Ẓreg tizeẓla n taxxamt",
     "@editRoomAliases": {
         "type": "String",
         "placeholders": {}
     },
     "link": "Aseɣwen",
-    "serverRequiresEmail": "Aqeddac-agi ilaq ad isentem tansa imayl i ujerred.",
     "or": "Neɣ",
     "@or": {
         "type": "String",
@@ -960,26 +860,11 @@
         "type": "String",
         "placeholders": {}
     },
-    "overview": "Taskant",
     "passwordRecoverySettings": "Iɣewwaṛen n tririt n wawal n uɛeddi",
     "passwordRecovery": "Tiririt n wawal n uɛeddi",
     "@passwordRecovery": {
         "type": "String",
         "placeholders": {}
-    },
-    "pickImage": "Fren tugna",
-    "@pickImage": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "play": "Ɣeṛ {fileName}",
-    "@play": {
-        "type": "String",
-        "placeholders": {
-            "fileName": {
-                "type": "String"
-            }
-        }
     },
     "pleaseChooseAPasscode": "Ttxil-k·m fren tangalt n uɛeddi",
     "@pleaseChooseAPasscode": {
@@ -1033,11 +918,6 @@
             }
         }
     },
-    "username": "Isem n useqdac",
-    "@username": {
-        "type": "String",
-        "placeholders": {}
-    },
     "userSentUnknownEvent": "{username} yuzen-d tadyant {type}",
     "@userSentUnknownEvent": {
         "type": "String",
@@ -1056,11 +936,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "verify": "Selken",
-    "@verify": {
-        "type": "String",
-        "placeholders": {}
-    },
     "verifyStart": "Bdu Aselken",
     "@verifyStart": {
         "type": "String",
@@ -1073,11 +948,6 @@
     },
     "verifyTitle": "Aselken n imiḍanen nniḍen",
     "@verifyTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "videoCall": "Asiwel s tvidyut",
-    "@videoCall": {
         "type": "String",
         "placeholders": {}
     },
@@ -1141,11 +1011,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "wipeChatBackup": "Sfeḍ aḥraz-ik·im n udiwenni akken ad d-tesnulfuḍ tasarut tamaynut n tririt?",
-    "@wipeChatBackup": {
-        "type": "String",
-        "placeholders": {}
-    },
     "withTheseAddressesRecoveryDescription": "S tansiwin-agi i tzemreḍ ad terreḍ awal-ik·im n uɛeddi.",
     "@withTheseAddressesRecoveryDescription": {
         "type": "String",
@@ -1171,11 +1036,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "youHaveBeenBannedFromThisChat": "Tettwagedleḍ seg udiwenni-agi",
-    "@youHaveBeenBannedFromThisChat": {
-        "type": "String",
-        "placeholders": {}
-    },
     "yourPublicKey": "Tasarut-ik·im tazayezt",
     "@yourPublicKey": {
         "type": "String",
@@ -1183,15 +1043,11 @@
     },
     "messageInfo": "Talɣut n yizen",
     "time": "Akud",
-    "messageType": "Anaw n yizen",
     "sender": "Amazan",
     "openGallery": "Ldi timidelt",
     "removeFromSpace": "Kkes seg tallunt",
-    "start": "Senker",
-    "openChat": "Ldi Adiwenni",
     "markAsRead": "Creḍ amzun yettwaɣṛa",
     "reportUser": "Cetki aseqdac",
-    "dismiss": "Agi",
     "reactedWith": "{sender} err-d s {reaction}",
     "@reactedWith": {
         "type": "String",
@@ -1207,21 +1063,10 @@
     "pinMessage": "Senteḍ ɣer texxamt",
     "confirmEventUnpin": "Tebɣiḍ ad tekkseḍ s wudem imezgi asenṭed n tadyant-nni?",
     "emojis": "Imujiten",
-    "placeCall": "Sɛeddi Asiwel",
-    "voiceCall": "Asiwel n taɣect",
     "removeAllOtherDevices": "Kkes akk ibenkan-nniḍen",
     "@removeAllOtherDevices": {
         "type": "String",
         "placeholders": {}
-    },
-    "removedBy": "Yettwakkes sɣur {username}",
-    "@removedBy": {
-        "type": "String",
-        "placeholders": {
-            "username": {
-                "type": "String"
-            }
-        }
     },
     "unbanFromChat": "Kkes agdal seg udiwenni",
     "@unbanFromChat": {
@@ -1263,11 +1108,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "inoffensive": "Ur yettḍurru ara",
-    "@inoffensive": {
-        "type": "String",
-        "placeholders": {}
-    },
     "inviteContact": "Snubg anermis",
     "@inviteContact": {
         "type": "String",
@@ -1300,11 +1140,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "id": "Asulay",
-    "@id": {
-        "type": "String",
-        "placeholders": {}
-    },
     "block": "Iḥder",
     "blockedUsers": "Iseqdacen yettusweḥlen",
     "blockUsername": "Zgel isem n useqdac",
@@ -1324,18 +1159,8 @@
         "placeholders": {}
     },
     "scanQrCode": "Semḍen tangalt QR",
-    "offline": "Aruqqin",
-    "@offline": {
-        "type": "String",
-        "placeholders": {}
-    },
     "ok": "iH",
     "@ok": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "online": "Deg uẓeṭṭa",
-    "@online": {
         "type": "String",
         "placeholders": {}
     },
@@ -1392,16 +1217,6 @@
             }
         }
     },
-    "startedAPoll": "{username}yessenker tafrent.",
-    "@startedAPoll": {
-        "type": "String",
-        "placeholders": {
-            "username": {
-                "type": "String"
-            }
-        }
-    },
-    "poll": "Tafrent",
     "startPoll": "Senker tafrent",
     "endPoll": "Eg taggara n tafrent",
     "answersVisible": "Tiririyin yettbanen",
@@ -1435,15 +1250,6 @@
     "pleaseFillOut": "Ttxil-k·m, ččar",
     "invalidUrl": "url armeɣtu",
     "addLink": "Rnu aseɣwen",
-    "serverLimitReached": "Talast n uqeddac tewweḍ! Araǧu n {seconds} n tasinin…",
-    "@serverLimitReached": {
-        "type": "integer",
-        "placeholders": {
-            "seconds": {
-                "type": "int"
-            }
-        }
-    },
     "unableToJoinChat": "Ur yezmir ara ad yernu ɣer udiwenni. Ahat aseqdac n udiwenni-agi imdel-it yakan.",
     "previous": "Uzwir",
     "otherPartyNotLoggedIn": "Aḥric nniḍen ur yeqqin ara akka tura, ihi ur yezmir ara ad d-yeṭṭef iznan!",
@@ -1522,14 +1328,6 @@
             }
         }
     },
-    "invitedBy": "📩 Tettwaɛerḍeɣ sɣur {user}",
-    "@invitedBy": {
-        "placeholders": {
-            "user": {
-                "type": "String"
-            }
-        }
-    },
     "youInvitedUser": "📩 Tɛerḍeḍ-d {user}",
     "@youInvitedUser": {
         "placeholders": {
@@ -1573,9 +1371,6 @@
     "usersMustKnock": "Iseqdacen yessefk ad sṭebṭben",
     "noOneCanJoin": "Yiwen ur yezmir ad d-yernu",
     "users": "Iseqdacen",
-    "unlockOldMessages": "Kkes asekkeṛ i yiznan iqbuṛen",
-    "storeInSecureStorageDescription": "Ḥrez tasarut n tririt deg usekles aɣelsan n yibenk-a.",
-    "saveKeyManuallyDescription": "Sekles tasarut-agi s ufus deg udiwenni n beṭṭu n unagraw neɣ ɣef tecfawit.",
     "storeInAndroidKeystore": "Sekles deg Android KeyStore",
     "storeInAppleKeyChain": "Sekles deg uzrar n tsura n Apple",
     "storeSecurlyOnThisDevice": "Ḥrez s wudem aɣelsan ɣef yibenk-a",
@@ -1589,11 +1384,7 @@
     },
     "user": "Aseqdac",
     "custom": "Yugnen",
-    "foregroundServiceRunning": "Alɣu-agi yettban-d ticki ameẓlu n uɣawas amezwaru iteddu.",
-    "screenSharingTitle": "beṭṭu n ugdil",
-    "screenSharingDetail": "Tbeṭṭuḍ agdil-ik·im deg FluffyChat",
     "whyIsThisMessageEncrypted": "Acuɣer izen-agi ur yettwaɣri ara?",
-    "recoveryKeyLost": "Tasarut n tririt teɛreq?",
     "send": "Azen",
     "@send": {
         "type": "String",
@@ -1805,29 +1596,13 @@
         "type": "String",
         "placeholders": {}
     },
-    "title": "FluffyChat",
-    "@title": {
-        "description": "Title for the application",
-        "type": "String",
-        "placeholders": {}
-    },
     "tooManyRequestsWarning": "Deqs n tuttriwin. Ttxil-k·m, ɛreḍ tikelt nniḍen ticki!",
     "@tooManyRequestsWarning": {
         "type": "String",
         "placeholders": {}
     },
-    "transferFromAnotherDevice": "Asiweḍ seg yibenk nniḍen",
-    "@transferFromAnotherDevice": {
-        "type": "String",
-        "placeholders": {}
-    },
     "tryToSendAgain": "Ɛreḍ ad tazneḍ tikkelt nniḍen",
     "@tryToSendAgain": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "unavailable": "Ur yewjid ara",
-    "@unavailable": {
         "type": "String",
         "placeholders": {}
     },
@@ -1848,11 +1623,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "unknownDevice": "Ibenk arussin",
-    "@unknownDevice": {
-        "type": "String",
-        "placeholders": {}
-    },
     "skip": "Zgel",
     "@skip": {
         "type": "String",
@@ -1860,11 +1630,6 @@
     },
     "sourceCode": "Tangalt taɣbalutt",
     "@sourceCode": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "spaceIsPublic": "Tallunt d tazayezt",
-    "@spaceIsPublic": {
         "type": "String",
         "placeholders": {}
     },
@@ -1882,11 +1647,7 @@
             }
         }
     },
-    "pleaseEnterRecoveryKeyDescription": "Akken ad tekkseḍ asekkeṛ i yiznan-ik·im iqburen, ttxil-k·m sekcem tasarut n tririt i d-yenulfan di tɣimit tuzwirt. Tasarut-ik·im n tririt UR TELLI ARA d awal-ik·im n uɛeddi.",
-    "experimentalVideoCalls": "Isawalen uvidya s wudem armitan",
-    "newGroup": "Agraw amaynut",
     "newSpace": "Tallunt tamaynut",
-    "allSpaces": "Akk tallunin",
     "verifiedDevicesOnly": "Ibenkan yettwasneqden kan",
     "optionalMessage": "(D afrayan) izen…",
     "notSupportedOnThisDevice": "Ur itteddu ara deg yibenk-agi",
@@ -1906,8 +1667,6 @@
     "stickerPackName": "Isem ukemmus n tcṛeṭ n tesfift",
     "skipChatBackup": "Zgel aḥraz n udiwenni",
     "skipChatBackupWarning": "tetḥeqqeḍ? S war armad n weḥraz n udiwenni, tzemreḍ ad tesruḥeḍ anekcum ɣer yiznan-ik·im ma tbeddeleḍ ibenk-ik·im.",
-    "loadingMessages": "Asali n yiznan",
-    "setupChatBackup": "Sbadu aḥraz n udiwenni",
     "noMoreResultsFound": "Ulac ugar n igmaḍ yettwafen",
     "clientWellKnownInformation": "Talɣut yettwasnen ɣef umsaɣ:",
     "advancedConfigs": "Tawila leqqayen",
@@ -1931,16 +1690,6 @@
     },
     "reason": "Taɣẓint",
     "@reason": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "recording": "Asekles",
-    "@recording": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "register": "Jerred",
-    "@register": {
         "type": "String",
         "placeholders": {}
     },
@@ -1979,7 +1728,6 @@
     "select": "Fren",
     "gallery": "Timidelt",
     "files": "Ifuyla",
-    "transparent": "Afrawan",
     "discover": "Snirem",
     "changelog": "Aɣmis n ibeddilen",
     "notificationRuleCall": "Asiwel",
@@ -1988,7 +1736,6 @@
     "notificationRuleJitsi": "Jitsi",
     "more": "Ugar",
     "logs": "Iɣmisen",
-    "join": "Ttekki",
     "owner": "Amli",
     "changePassword": "Asnifel n wawal n uɛeddi",
     "@changePassword": {
@@ -2001,14 +1748,8 @@
         "description": "Usage hint for the command /send"
     },
     "addAccount": "Rnu amiḍan",
-    "directChat": "Adiwenni usrid",
     "redactMessage": "Kkes izen",
     "@redactMessage": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "requestPermission": "Suter tasiregt",
-    "@requestPermission": {
         "type": "String",
         "placeholders": {}
     },
@@ -2017,7 +1758,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "recoveryKey": "Tasarut n tririt",
     "setStatus": "Sbadu addad",
     "@setStatus": {
         "type": "String",
@@ -2028,12 +1768,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "showPassword": "Sken-d awal n uɛeddi",
-    "@showPassword": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "deviceKeys": "Tisura n yibenk:",
     "learnMore": "Issin ugar",
     "groupName": "Isem n ugraw",
     "newPassword": "Awal n uɛeddi amaynut",
@@ -2094,12 +1828,6 @@
             }
         }
     },
-    "enableMultiAccounts": "(armitan) Rmed aget n yimiḍanen deg yibenk-agi",
-    "pleaseEnter4Digits": "Ttxil-k·m sekcem 4 n wuṭṭunen neɣ eǧǧ-it d ilem akken ad tsenseḍ asekkeṛ n usnas.",
-    "@pleaseEnter4Digits": {
-        "type": "String",
-        "placeholders": {}
-    },
     "pleaseEnterYourPin": "Ttxil-k·m sekcem tangalt-ik·im pin",
     "@pleaseEnterYourPin": {
         "type": "String",
@@ -2154,20 +1882,6 @@
             }
         }
     },
-    "compressVideo": "Asekkussem n tvidyut...",
-    "sendingAttachmentCountOfCount": "Tuzna umedday {index} n {length}…",
-    "@sendingAttachmentCountOfCount": {
-        "type": "integer",
-        "placeholders": {
-            "index": {
-                "type": "int"
-            },
-            "length": {
-                "type": "int"
-            }
-        }
-    },
-    "welcomeText": "Azul Azul 👋 Wa d FluffyChat. Tzemreḍ ad tkecmeḍ ɣer uqeddac agejdan, yellan yemsaḍa akked https://matrix.org. Dɣa meslay d win tebɣiḍ, d aẓeṭṭa n udiwenni araslemmas amuqṛan!",
     "notificationRuleRoomnotif": "Alɣu n texxamt",
     "notificationRuleRoomnotifDescription": "Azen alɣu i useqdec mi ara yelli yizen yegber '@room'.",
     "notificationRuleTombstoneDescription": "Azen alɣu i useqdec ɣef yiznan n usens n texxamt.",
@@ -2177,5 +1891,436 @@
     "notificationRuleSuppressEditsDescription": "Kkes ilɣa i yeznan yettwaẓergen.",
     "notificationRuleCallDescription": "Azen alɣu i useqdac ɣef isawalen.",
     "notificationRuleEncryptedRoomOneToOne": "Taxxamt yettwawgelhen s wudem n yiwen ɣer yiwen",
-    "notificationRuleRoomOneToOne": "Taxxamt s wudem n yiwen ɣer yiwen"
+    "notificationRuleRoomOneToOne": "Taxxamt s wudem n yiwen ɣer yiwen",
+    "userLevel": "{level} - Aseqdac",
+    "@userLevel": {
+        "type": "String",
+        "placeholders": {
+            "level": {
+                "type": "int"
+            }
+        }
+    },
+    "@hugContent": {
+        "type": "String",
+        "placeholders": {
+            "senderName": {
+                "type": "String"
+            }
+        }
+    },
+    "@emoteShortcode": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "@completedKeyVerification": {
+        "type": "String",
+        "placeholders": {
+            "sender": {
+                "type": "String"
+            }
+        }
+    },
+    "@changeTheNameOfTheGroup": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "@goToSpace": {
+        "type": "String",
+        "space": {}
+    },
+    "@changeTheme": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "@isReadyForKeyVerification": {
+        "type": "String",
+        "placeholders": {
+            "sender": {
+                "type": "String"
+            }
+        }
+    },
+    "@countReplies": {
+        "type": "int",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "@changedTheGuestAccessRules": {
+        "type": "String",
+        "placeholders": {
+            "username": {
+                "type": "String"
+            }
+        }
+    },
+    "passwordIsWrong": "Ur iṣeḥḥa ara wawal-ik n uɛeddi i d-teskecmeḍ",
+    "@changedTheGuestAccessRulesTo": {
+        "type": "String",
+        "placeholders": {
+            "username": {
+                "type": "String"
+            },
+            "rules": {
+                "type": "String"
+            }
+        }
+    },
+    "@updateInstalled": {
+        "type": "String",
+        "placeholders": {
+            "version": {
+                "type": "String"
+            }
+        }
+    },
+    "createNewChat": "Snulfu-d adiwenni amaynut",
+    "@noUsersFoundWithQuery": {
+        "type": "String",
+        "placeholders": {
+            "query": {
+                "type": "String"
+            }
+        }
+    },
+    "@sentVoiceMessage": {
+        "type": "String",
+        "placeholders": {
+            "sender": {
+                "type": "String"
+            },
+            "duration": {
+                "type": "String"
+            }
+        }
+    },
+    "@redactedBy": {
+        "type": "String",
+        "placeholders": {
+            "username": {
+                "type": "String"
+            }
+        }
+    },
+    "@redactedAnEvent": {
+        "type": "String",
+        "placeholders": {
+            "username": {
+                "type": "String"
+            }
+        }
+    },
+    "@autoplayImages": {
+        "type": "String",
+        "placeholder": {}
+    },
+    "@compareEmojiMatch": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "tagName": "Isem n tebzimt",
+    "@startedKeyVerification": {
+        "type": "String",
+        "placeholders": {
+            "sender": {
+                "type": "String"
+            }
+        }
+    },
+    "@changedTheRoomAliases": {
+        "type": "String",
+        "placeholders": {
+            "username": {
+                "type": "String"
+            }
+        }
+    },
+    "@changedTheHistoryVisibilityTo": {
+        "type": "String",
+        "placeholders": {
+            "username": {
+                "type": "String"
+            },
+            "rules": {
+                "type": "String"
+            }
+        }
+    },
+    "@changedTheJoinRulesTo": {
+        "type": "String",
+        "placeholders": {
+            "username": {
+                "type": "String"
+            },
+            "joinRules": {
+                "type": "String"
+            }
+        }
+    },
+    "@moderator": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "@channelCorruptedDecryptError": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "@guestsCanJoin": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "@hasWithdrawnTheInvitationFor": {
+        "type": "String",
+        "placeholders": {
+            "username": {
+                "type": "String"
+            },
+            "targetName": {
+                "type": "String"
+            }
+        }
+    },
+    "@mute": {
+        "description": "This should be a very short string because there is not much space in the button!"
+    },
+    "@commandInvalid": {
+        "type": "String"
+    },
+    "@changedTheRoomInvitationLink": {
+        "type": "String",
+        "placeholders": {
+            "username": {
+                "type": "String"
+            }
+        }
+    },
+    "@commandHint_plain": {
+        "type": "String",
+        "description": "Usage hint for the command /plain"
+    },
+    "@guestsAreForbidden": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "@redactedByBecause": {
+        "type": "String",
+        "placeholders": {
+            "username": {
+                "type": "String"
+            },
+            "reason": {
+                "type": "String"
+            }
+        }
+    },
+    "addTag": "Rnu tabzimt",
+    "@changedTheProfileAvatar": {
+        "type": "String",
+        "placeholders": {
+            "username": {
+                "type": "String"
+            }
+        }
+    },
+    "@spaceMemberOfCanKnock": {
+        "type": "String",
+        "placeholders": {
+            "spaces": {
+                "type": "String"
+            }
+        }
+    },
+    "@commandMissing": {
+        "type": "String",
+        "placeholders": {
+            "command": {
+                "type": "String"
+            }
+        },
+        "description": "State that {command} is not a valid /command."
+    },
+    "@compareNumbersMatch": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "@googlyEyesContent": {
+        "type": "String",
+        "placeholders": {
+            "senderName": {
+                "type": "String"
+            }
+        }
+    },
+    "@chatSearchedUntil": {
+        "type": "String",
+        "placeholders": {
+            "time": {
+                "type": "String"
+            }
+        }
+    },
+    "@sessionLostBody": {
+        "type": "String",
+        "placeholders": {
+            "url": {
+                "type": "String"
+            },
+            "error": {
+                "type": "String"
+            }
+        }
+    },
+    "@thereAreCountUsersBlocked": {
+        "type": "String",
+        "count": {}
+    },
+    "@commandHint_react": {
+        "type": "String",
+        "description": "Usage hint for the command /react"
+    },
+    "@changedTheHistoryVisibility": {
+        "type": "String",
+        "placeholders": {
+            "username": {
+                "type": "String"
+            }
+        }
+    },
+    "pleaseChooseAStrongPassword": "Ttxil, fren awal n uɛeddi iǧehden, ma ulac aɣilif",
+    "@commandHint_unban": {
+        "type": "String",
+        "description": "Usage hint for the command /unban"
+    },
+    "@wasDirectChatDisplayName": {
+        "type": "String",
+        "placeholders": {
+            "oldDisplayName": {
+                "type": "String"
+            }
+        }
+    },
+    "@unknownPushRule": {
+        "type": "String",
+        "placeholders": {
+            "rule": {
+                "type": "String"
+            }
+        }
+    },
+    "@changedTheJoinRules": {
+        "type": "String",
+        "placeholders": {
+            "username": {
+                "type": "String"
+            }
+        }
+    },
+    "@cuddleContent": {
+        "type": "String",
+        "placeholders": {
+            "senderName": {
+                "type": "String"
+            }
+        }
+    },
+    "@noGoogleServicesWarning": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "@acceptedKeyVerification": {
+        "type": "String",
+        "placeholders": {
+            "sender": {
+                "type": "String"
+            }
+        }
+    },
+    "@changeTheHomeserver": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "@chatCanBeDiscoveredViaSearchOnServer": {
+        "type": "String",
+        "placeholders": {
+            "server": {
+                "type": "String"
+            }
+        }
+    },
+    "@canceledKeyVerification": {
+        "type": "String",
+        "placeholders": {
+            "sender": {
+                "type": "String"
+            }
+        }
+    },
+    "@restoreSessionBody": {
+        "type": "String",
+        "placeholders": {
+            "url": {
+                "type": "String"
+            },
+            "error": {
+                "type": "String"
+            }
+        }
+    },
+    "@unreadChatsInApp": {
+        "type": "String",
+        "placeholders": {
+            "appname": {
+                "type": "String"
+            },
+            "unread": {
+                "type": "String"
+            }
+        }
+    },
+    "removeTag": "Kkes tabzimt",
+    "@countVotes": {
+        "type": "int",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "@moderatorLevel": {
+        "type": "String",
+        "placeholders": {
+            "level": {
+                "type": "int"
+            }
+        }
+    },
+    "@changeYourAvatar": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "@pin": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "@requestedKeyVerification": {
+        "type": "String",
+        "placeholders": {
+            "sender": {
+                "type": "String"
+            }
+        }
+    },
+    "showMore": "Sken-d ugar",
+    "publicKey": "Tasarut tazayazt: {key}",
+    "@publicKey": {
+        "type": "String",
+        "placeholders": {
+            "key": {
+                "type": "String"
+            }
+        }
+    }
 }

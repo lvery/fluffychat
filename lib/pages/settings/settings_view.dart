@@ -1,16 +1,21 @@
-import 'package:flutter/material.dart';
+// SPDX-FileCopyrightText: 2019-Present Christian Kußowski
+// SPDX-FileCopyrightText: 2019-Present Contributors to FluffyChat
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
 
-import 'package:go_router/go_router.dart';
-import 'package:matrix/matrix.dart';
-import 'package:url_launcher/url_launcher.dart';
-import 'package:url_launcher/url_launcher_string.dart';
-
+import 'package:async/async.dart';
 import 'package:fluffychat/config/setting_keys.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/utils/fluffy_share.dart';
 import 'package:fluffychat/utils/platform_infos.dart';
 import 'package:fluffychat/widgets/avatar.dart';
 import 'package:fluffychat/widgets/matrix.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:matrix/matrix.dart' hide Result;
+import 'package:url_launcher/url_launcher.dart';
+import 'package:url_launcher/url_launcher_string.dart';
+
 import '../../widgets/mxc_image_viewer.dart';
 import 'settings.dart';
 
@@ -47,81 +52,134 @@ class SettingsView extends StatelessWidget {
                     Matrix.of(context).client.userID ?? L10n.of(context).user;
                 final displayname =
                     profile?.displayName ?? mxid.localpart ?? mxid;
-                return Row(
+                final avatarActions = [
+                  if (PlatformInfos.isMobile) AvatarAction.camera,
+                  AvatarAction.file,
+                  if (avatar != null) AvatarAction.remove,
+                ];
+                final avatarButtonStyle = IconButton.styleFrom(
+                  backgroundColor: theme.colorScheme.primaryContainer,
+                  foregroundColor: theme.colorScheme.onPrimaryContainer,
+                  shadowColor: theme.colorScheme.shadow,
+                  elevation: 2,
+                );
+                return Column(
+                  crossAxisAlignment: .center,
+                  mainAxisSize: .min,
                   children: [
-                    Padding(
-                      padding: const EdgeInsets.all(32.0),
-                      child: Stack(
-                        children: [
-                          Avatar(
-                            mxContent: avatar,
-                            name: displayname,
-                            size: Avatar.defaultSize * 2.5,
-                            onTap: avatar != null
-                                ? () => showDialog(
-                                    context: context,
-                                    builder: (_) => MxcImageViewer(avatar),
+                    Stack(
+                      children: [
+                        Avatar(
+                          mxContent: avatar,
+                          name: displayname,
+                          size: Avatar.defaultSize * 2.5,
+                          animated: true,
+                          onTap: avatar != null
+                              ? () => showDialog(
+                                  context: context,
+                                  builder: (_) => MxcImageViewer(avatar),
+                                )
+                              : null,
+                        ),
+                        if (profile != null)
+                          Positioned(
+                            bottom: 0,
+                            right: 0,
+                            child: avatarActions.length == 1
+                                ? IconButton(
+                                    style: avatarButtonStyle,
+                                    tooltip: L10n.of(context).changeYourAvatar,
+                                    onPressed: () => controller.setAvatarAction(
+                                      avatarActions.single,
+                                    ),
+                                    icon: const Icon(Icons.camera_alt_outlined),
                                   )
-                                : null,
+                                : PopupMenuButton<AvatarAction>(
+                                    style: avatarButtonStyle,
+                                    tooltip: L10n.of(context).changeYourAvatar,
+                                    onSelected: controller.setAvatarAction,
+                                    icon: const Icon(Icons.camera_alt_outlined),
+                                    itemBuilder: (context) => [
+                                      for (final action in avatarActions)
+                                        PopupMenuItem(
+                                          value: action,
+                                          child: Row(
+                                            mainAxisSize: .min,
+                                            spacing: 12,
+                                            children: [
+                                              Icon(switch (action) {
+                                                AvatarAction.camera =>
+                                                  Icons.camera_alt_outlined,
+                                                AvatarAction.file =>
+                                                  Icons.photo_outlined,
+                                                AvatarAction.remove =>
+                                                  Icons.delete_outlined,
+                                              }),
+                                              Text(switch (action) {
+                                                AvatarAction.camera => L10n.of(
+                                                  context,
+                                                ).openCamera,
+                                                AvatarAction.file => L10n.of(
+                                                  context,
+                                                ).openGallery,
+                                                AvatarAction.remove => L10n.of(
+                                                  context,
+                                                ).removeYourAvatar,
+                                              }),
+                                            ],
+                                          ),
+                                        ),
+                                    ],
+                                  ),
                           ),
-                          if (profile != null)
-                            Positioned(
-                              bottom: 0,
-                              right: 0,
-                              child: FloatingActionButton.small(
-                                elevation: 2,
-                                onPressed: controller.setAvatarAction,
-                                heroTag: null,
-                                child: const Icon(Icons.camera_alt_outlined),
-                              ),
-                            ),
-                        ],
+                      ],
+                    ),
+                    const SizedBox(height: 8),
+                    TextButton.icon(
+                      onPressed: controller.setDisplaynameAction,
+                      icon: const Icon(Icons.edit_outlined, size: 16),
+                      style: TextButton.styleFrom(
+                        foregroundColor: theme.colorScheme.onSurface,
+                        iconColor: theme.colorScheme.onSurface,
+                      ),
+                      label: Text(
+                        displayname,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(fontSize: 18),
                       ),
                     ),
-                    Expanded(
-                      child: Column(
-                        mainAxisAlignment: .center,
-                        crossAxisAlignment: .start,
-                        children: [
-                          TextButton.icon(
-                            onPressed: controller.setDisplaynameAction,
-                            icon: const Icon(Icons.edit_outlined, size: 16),
-                            style: TextButton.styleFrom(
-                              foregroundColor: theme.colorScheme.onSurface,
-                              iconColor: theme.colorScheme.onSurface,
-                            ),
-                            label: Text(
-                              displayname,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(fontSize: 18),
-                            ),
-                          ),
-                          TextButton.icon(
-                            onPressed: () => FluffyShare.share(mxid, context),
-                            icon: const Icon(Icons.copy_outlined, size: 14),
-                            style: TextButton.styleFrom(
-                              foregroundColor: theme.colorScheme.secondary,
-                              iconColor: theme.colorScheme.secondary,
-                            ),
-                            label: Text(
-                              mxid,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              //    style: const TextStyle(fontSize: 12),
-                            ),
-                          ),
-                        ],
+                    TextButton(
+                      onPressed: () => FluffyShare.share(mxid, context),
+                      style: TextButton.styleFrom(
+                        foregroundColor: theme.colorScheme.secondary,
+                        iconColor: theme.colorScheme.secondary,
+                      ),
+                      child: Text(
+                        mxid,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                       ),
                     ),
+                    const SizedBox(height: 8),
                   ],
                 );
               },
             ),
+            SwitchListTile.adaptive(
+              controlAffinity: ListTileControlAffinity.trailing,
+              value: controller.cryptoIdentityConnected == true,
+              secondary: const Icon(Icons.backup_outlined),
+              title: Text(L10n.of(context).chatBackup),
+              onChanged: controller.firstRunBootstrapAction,
+              contentPadding: EdgeInsets.only(left: 16, right: 8),
+            ),
             FutureBuilder(
-              future: Matrix.of(context).client.getAuthMetadata(),
+              future: Result.capture(
+                Matrix.of(context).client.getAuthMetadata(),
+              ).then((result) => result.asValue?.value),
               builder: (context, snapshot) {
-                final accountManageUrl = snapshot.data?.issuer;
+                final accountManageUrl = snapshot.data?.accountManagementUri;
                 if (accountManageUrl == null) {
                   return const SizedBox.shrink();
                 }
@@ -136,15 +194,6 @@ class SettingsView extends StatelessWidget {
                 );
               },
             ),
-            Divider(color: theme.dividerColor),
-            SwitchListTile.adaptive(
-              controlAffinity: ListTileControlAffinity.trailing,
-              value: controller.cryptoIdentityConnected == true,
-              secondary: const Icon(Icons.backup_outlined),
-              title: Text(L10n.of(context).chatBackup),
-              onChanged: controller.firstRunBootstrapAction,
-            ),
-            Divider(color: theme.dividerColor),
             ListTile(
               leading: const Icon(Icons.format_paint_outlined),
               title: Text(L10n.of(context).changeTheme),

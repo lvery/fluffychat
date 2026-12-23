@@ -1,12 +1,16 @@
-import 'package:flutter/material.dart';
-
-import 'package:matrix/matrix.dart';
+// SPDX-FileCopyrightText: 2019-Present Christian Kußowski
+// SPDX-FileCopyrightText: 2019-Present Contributors to FluffyChat
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
 
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pages/chat_permissions_settings/chat_permissions_settings.dart';
 import 'package:fluffychat/pages/chat_permissions_settings/permission_list_tile.dart';
+import 'package:fluffychat/utils/matrix_live_kit_calls/matrix_live_kit_call_member.dart';
 import 'package:fluffychat/widgets/layouts/max_width_body.dart';
 import 'package:fluffychat/widgets/matrix.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:matrix/matrix.dart';
 
 class ChatPermissionsSettingsView extends StatelessWidget {
   final ChatPermissionsSettingsController controller;
@@ -29,7 +33,7 @@ class ChatPermissionsSettingsView extends StatelessWidget {
             final roomId = controller.roomId;
             final room = roomId == null
                 ? null
-                : Matrix.of(context).client.getRoomById(roomId);
+                : Matrix.of(context).client.getRoomById(RoomId(roomId));
             if (room == null) {
               return Center(child: Text(L10n.of(context).noRoomsFound));
             }
@@ -41,6 +45,8 @@ class ChatPermissionsSettingsView extends StatelessWidget {
             final eventsPowerLevels = Map<String, int?>.from(
               powerLevelsContent.tryGetMap<String, int?>('events') ?? {},
             )..removeWhere((k, v) => v is! int);
+            eventsPowerLevels[MatrixRtcCallMember.eventType] ??=
+                powerLevelsContent['state_default'] as int? ?? 50;
             return Column(
               children: [
                 ListTile(

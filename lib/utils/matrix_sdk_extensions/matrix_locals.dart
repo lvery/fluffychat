@@ -1,6 +1,10 @@
-import 'package:matrix/matrix.dart';
+// SPDX-FileCopyrightText: 2019-Present Christian Kußowski
+// SPDX-FileCopyrightText: 2019-Present Contributors to FluffyChat
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
 
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:matrix/matrix.dart';
 
 /// This is a temporary helper class until there is a proper solution to this with the new system
 class MatrixLocals extends MatrixLocalizations {
@@ -175,9 +179,6 @@ class MatrixLocals extends MatrixLocalizations {
   String kickedAndBanned(String senderName, String targetName) {
     return l10n.kickedAndBanned(senderName, targetName);
   }
-
-  @override
-  String get needPantalaimonWarning => l10n.oopsSomethingWentWrong;
 
   @override
   String get noPermission => l10n.noKeyForThisMessage;
@@ -367,8 +368,12 @@ class MatrixLocals extends MatrixLocalizations {
   String get refreshingLastEvent => l10n.loadingPleaseWait;
 
   @override
-  String startedAPoll(String senderName) => '$senderName started a poll';
+  String startedAPoll(String senderName) => l10n.startedAPoll(senderName);
 
   @override
   String get pollHasBeenEnded => l10n.pollHasBeenEnded;
+
+  @override
+  String incomingCallFrom(String senderName) =>
+      l10n.incomingCallFrom(senderName);
 }

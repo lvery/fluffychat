@@ -1,14 +1,17 @@
+// SPDX-FileCopyrightText: 2019-Present Christian Kußowski
+// SPDX-FileCopyrightText: 2019-Present Contributors to FluffyChat
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 import 'dart:convert';
-
-import 'package:flutter/material.dart';
-
-import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/utils/adaptive_bottom_sheet.dart';
 import 'package:fluffychat/utils/date_time_extension.dart';
 import 'package:fluffychat/widgets/avatar.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:matrix/matrix.dart';
 
 extension EventInfoDialogExtension on Event {
   void showInfoDialog(BuildContext context) => showAdaptiveBottomSheet(
@@ -79,7 +82,8 @@ class EventInfoDialog extends StatelessWidget {
               ),
             ),
           ),
-          if (originalSource != null) ...[
+          if (event.messageType != MessageTypes.BadEncrypted &&
+              originalSource != null) ...[
             ListTile(title: Text('${L10n.of(context).encrypted}:')),
             Padding(
               padding: const EdgeInsets.all(12.0),

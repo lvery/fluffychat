@@ -1,13 +1,17 @@
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-
-import 'package:matrix/matrix.dart';
+// SPDX-FileCopyrightText: 2019-Present Christian Kußowski
+// SPDX-FileCopyrightText: 2019-Present Contributors to FluffyChat
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
 
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/pages/image_viewer/image_viewer_view.dart';
 import 'package:fluffychat/utils/platform_infos.dart';
 import 'package:fluffychat/utils/show_scaffold_dialog.dart';
 import 'package:fluffychat/widgets/share_scaffold_dialog.dart';
+import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:matrix/matrix.dart';
+
 import '../../utils/matrix_sdk_extensions/event_extension.dart';
 
 class ImageViewer extends StatefulWidget {
@@ -58,10 +62,10 @@ class ImageViewerController extends State<ImageViewer> {
 
   void onKeyEvent(KeyEvent event) {
     switch (event.logicalKey) {
-      case LogicalKeyboardKey.arrowUp:
+      case LogicalKeyboardKey.arrowLeft:
         if (canGoBack) prevImage();
         break;
-      case LogicalKeyboardKey.arrowDown:
+      case LogicalKeyboardKey.arrowRight:
         if (canGoNext) nextImage();
         break;
     }
@@ -96,8 +100,11 @@ class ImageViewerController extends State<ImageViewer> {
   /// Forward this image to another room.
   void forwardAction() => showScaffoldDialog(
     context: context,
-    builder: (context) =>
-        ShareScaffoldDialog(items: [ContentShareItem(currentEvent.content)]),
+    builder: (context) => ShareScaffoldDialog(
+      items: [
+        ContentShareItem(currentEvent.content.copy()..remove('m.relates_to')),
+      ],
+    ),
   );
 
   /// Save this file with a system call.
@@ -116,6 +123,13 @@ class ImageViewerController extends State<ImageViewer> {
         Navigator.of(context, rootNavigator: false).pop();
       }
     }
+  }
+
+  @override
+  void dispose() {
+    focusNode.dispose();
+    pageController.dispose();
+    super.dispose();
   }
 
   @override

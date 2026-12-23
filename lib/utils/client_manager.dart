@@ -1,22 +1,25 @@
-import 'dart:io';
-
-import 'package:flutter/foundation.dart';
+// SPDX-FileCopyrightText: 2019-Present Christian Kußowski
+// SPDX-FileCopyrightText: 2019-Present Contributors to FluffyChat
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
 
 import 'package:collection/collection.dart';
-import 'package:desktop_notifications/desktop_notifications.dart';
-import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:flutter_vodozemac/flutter_vodozemac.dart' as vod;
-import 'package:matrix/encryption/utils/key_verification.dart';
-import 'package:matrix/matrix.dart';
-import 'package:shared_preferences/shared_preferences.dart';
-import 'package:universal_html/html.dart' as html;
-
+import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/config/setting_keys.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/utils/custom_http_client.dart';
 import 'package:fluffychat/utils/custom_image_resizer.dart';
 import 'package:fluffychat/utils/init_with_restore.dart';
+import 'package:fluffychat/utils/matrix_live_kit_calls/matrix_live_kit_call_member.dart';
+import 'package:fluffychat/utils/notifications/notification_background_handler.dart';
 import 'package:fluffychat/utils/platform_infos.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:flutter_vodozemac/flutter_vodozemac.dart' as vod;
+import 'package:matrix/encryption/utils/key_verification.dart';
+import 'package:matrix/matrix.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
 import 'matrix_sdk_extensions/flutter_matrix_dart_sdk_database/builder.dart';
 
 abstract class ClientManager {
@@ -35,7 +38,7 @@ abstract class ClientManager {
       await store.remove(clientNamespace);
     }
     if (clientNames.isEmpty) {
-      clientNames.add(PlatformInfos.clientName);
+      clientNames.add(PlatformInfos.appDisplayName);
       await store.setStringList(clientNamespace, clientNames.toList());
     }
     final clients = await Future.wait(
@@ -101,7 +104,10 @@ abstract class ClientManager {
         )
       : NativeImplementationsIsolate(
           compute,
-          vodozemacInit: () => vod.init(wasmPath: './assets/assets/vodozemac/'),
+          vodozemacInit: () => vod.init(
+            wasmPath:
+                './assets/assets/vodozemac/${AppConfig.vodozemacVersion}/',
+          ),
         );
 
   static Future<Client> createClient(
@@ -122,11 +128,13 @@ abstract class ClientManager {
       importantStateEvents: <String>{
         // To make room emotes work
         'im.ponies.room_emotes',
+        // To display call state in chat list
+        MatrixRtcCallMember.eventType,
       },
       customImageResizer: PlatformInfos.supportsCustomImageResizer
           ? customImageResizer
           : null,
-      logLevel: kReleaseMode ? Level.warning : Level.verbose,
+      logLevel: Level.verbose,
       database: await flutterMatrixSdkDatabaseBuilder(clientName),
       supportedLoginTypes: {
         AuthenticationTypes.password,
@@ -140,38 +148,39 @@ abstract class ClientManager {
             (share) => share.name == shareKeysWith,
           ) ??
           ShareKeysWith.all,
-      onSoftLogout: enableSoftLogout
-          ? (client) => client.refreshAccessToken()
-          : null,
+      onSoftLogout: enableSoftLogout ? (c) => c.refreshAccessToken() : null,
       sendTimelineEventTimeout: Duration(
         seconds: AppSettings.sendTimelineEventTimeout.value,
       ),
     );
   }
 
-  static Future<void> sendInitNotification(String title, String body) async {
-    if (kIsWeb) {
-      html.Notification(title, body: body);
-      return;
-    }
-    if (Platform.isLinux) {
-      await NotificationsClient().notify(
-        title,
-        body: body,
+  static WindowsInitializationSettings get windowsNotificationSettings =>
+      WindowsInitializationSettings(
         appName: AppSettings.applicationName.value,
-        hints: [NotificationHint.soundName('message-new-instant')],
+        appUserModelId: AppConfig.appId,
+        guid: AppConfig.windowsNotificationGuid,
       );
-      return;
-    }
 
+  static Future<void> sendInitNotification(String title, String body) async {
     final flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
 
     await flutterLocalNotificationsPlugin.initialize(
-      settings: const InitializationSettings(
-        android: AndroidInitializationSettings('notifications_icon'),
-        iOS: DarwinInitializationSettings(),
+      settings: InitializationSettings(
+        android: const AndroidInitializationSettings('notifications_icon'),
+        iOS: const DarwinInitializationSettings(),
+        linux: LinuxInitializationSettings(
+          defaultActionName: FluffyChatNotificationActions.open.name,
+        ),
+        windows: windowsNotificationSettings,
+        macOS: const DarwinInitializationSettings(),
       ),
     );
+
+    if (kIsWeb &&
+        WebFlutterLocalNotificationsPlugin().permissionStatus != .granted) {
+      return;
+    }
 
     await flutterLocalNotificationsPlugin.show(
       id: 0,

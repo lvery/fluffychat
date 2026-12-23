@@ -1,22 +1,29 @@
+// SPDX-FileCopyrightText: 2019-Present Christian Kußowski
+// SPDX-FileCopyrightText: 2019-Present Contributors to FluffyChat
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 import 'dart:convert';
 
-import 'package:flutter/foundation.dart';
-
 import 'package:async/async.dart';
+import 'package:fluffychat/utils/platform_infos.dart';
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
+import 'package:managed_configurations/managed_configurations.dart';
 import 'package:matrix/matrix_api_lite/utils/logs.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:fluffychat/utils/platform_infos.dart';
-
 enum AppSettings<T> {
   textMessageMaxLength<int>('textMessageMaxLength', 16384),
+
+  /// Max lines for unselected HTML/text bubbles; 0 = unlimited (no fade).
+  messagePreviewMaxLines<int>('chat.fluffy.message_preview_max_lines', 50),
   audioRecordingNumChannels<int>('audioRecordingNumChannels', 1),
   audioRecordingAutoGain<bool>('audioRecordingAutoGain', true),
   audioRecordingEchoCancel<bool>('audioRecordingEchoCancel', false),
   audioRecordingNoiseSuppress<bool>('audioRecordingNoiseSuppress', true),
   audioRecordingBitRate<int>('audioRecordingBitRate', 64000),
-  audioRecordingSamplingRate<int>('audioRecordingSamplingRate', 44100),
+  audioRecordingSamplingRate<int>('audioRecordingSamplingRate', 48000),
   showNoGoogle<bool>('chat.fluffy.show_no_google', false),
   unifiedPushRegistered<bool>('chat.fluffy.unifiedpush.registered', false),
   unifiedPushEndpoint<String>('chat.fluffy.unifiedpush.endpoint', ''),
@@ -37,9 +44,7 @@ enum AppSettings<T> {
   sendPublicReadReceipts<bool>('chat.fluffy.send_public_read_receipts', true),
   swipeRightToLeftToReply<bool>('chat.fluffy.swipeRightToLeftToReply', true),
   sendOnEnter<bool>('chat.fluffy.send_on_enter', false),
-  showPresences<bool>('chat.fluffy.show_presences', true),
   displayNavigationRail<bool>('chat.fluffy.display_navigation_rail', false),
-  experimentalVoip<bool>('chat.fluffy.experimental_voip', false),
   shareKeysWith<String>('chat.fluffy.share_keys_with_2', 'all'),
   noEncryptionWarningShown<bool>(
     'chat.fluffy.no_encryption_warning_shown',
@@ -52,8 +57,8 @@ enum AppSettings<T> {
   // colorSchemeSeed stored as ARGB int
   colorSchemeSeedInt<int>('chat.fluffy.color_scheme_seed', 0xFF5625BA),
   emojiSuggestionLocale<String>('emoji_suggestion_locale', ''),
-  enableSoftLogout<bool>('chat.fluffy.enable_soft_logout', false),
-  enableMatrixNativeOIDC<bool>('chat.fluffy.enable_matrix_native_oidc', false),
+  enableSoftLogout<bool>('chat.fluffy.enable_soft_logout', true),
+  enableMatrixNativeOIDC<bool>('chat.fluffy.enable_matrix_native_oidc', true),
   presetHomeserver<String>('chat.fluffy.preset_homeserver', ''),
   welcomeText<String>('chat.fluffy.welcome_text', ''),
   website<String>('chat.fluffy.website_url', 'https://fluffychat.im'),
@@ -63,23 +68,44 @@ enum AppSettings<T> {
   ),
   privacyPolicy<String>(
     'chat.fluffy.privacy_policy_url',
-    'https://fluffychat.im/en/privacy',
+    'https://fluffychat.im/privacy',
   ),
-  tos<String>('chat.fluffy.tos_url', 'https://fluffychat.im/en/tos'),
+  tos<String>('chat.fluffy.tos_url', 'https://fluffychat.im/tos'),
   sendTimelineEventTimeout<int>('chat.fluffy.send_timeline_event_timeout', 15),
-  lastSeenSupportBanner<int>('chat.fluffy.last_seen_support_banner', 0),
-  supportBannerOptOut<bool>('chat.fluffy.support_banner_opt_out', false);
+  webNotificationSound<bool>('chat.fluffy.web_notification_sound', true),
+  chatFilter<String>('chat.fluffy.chat_filter', 'allChats'),
+  hideRoomsInSpaces<bool>('chat.fluffy.hideRoomsInSpaces', false),
+  showThumbnailsInTimeline<bool>('chat.fluffy.showThumbnailsInTimeline', true),
+  doubleTapToReact<bool>('chat.fluffy.double_tap_to_react', false),
+  doubleTapReaction<String>('chat.fluffy.double_tap_reaction', '❤️'),
+  benchmarksInLogs<bool>('chat.fluffy.benchmarks_in_logs', false),
+  autoSendErrorReports<bool?>('chat.fluffy.auto_send_eror_reports', null),
+  knownErrorHashes<List<String>>('chat.fluffy.known_crash_hashes', []),
+  checkForUpdates<bool>('chat.fluffy.check_for_updates', true),
+  lastUpdateCheckDate<String>('chat.fluffy.last_update_check_date', ''),
+  fallbackLiveKitInstance<String>('chat.fluffy.fallback_live_kit_instance', ''),
+  roomCreationMaxInvite<int>('chat.fluffy.room_creation_max_invite', 10);
 
   final String key;
-  final T defaultValue;
+  final T _defaultValue;
 
-  const AppSettings(this.key, this.defaultValue);
+  const AppSettings(this.key, this._defaultValue);
 
   static SharedPreferences get store => _store!;
   static SharedPreferences? _store;
 
+  static Map<String, Object?>? _platformConfiguration;
+
+  T get defaultValue {
+    final platformConfig = _platformConfiguration?[name];
+    if (platformConfig is T) return platformConfig;
+    return _defaultValue;
+  }
+
   static Future<void> reset({bool loadWebConfigFile = true}) async {
-    await AppSettings._store!.clear();
+    for (final setting in AppSettings.values) {
+      await AppSettings.store.remove(setting.key);
+    }
     await init(loadWebConfigFile: loadWebConfigFile);
   }
 
@@ -104,30 +130,24 @@ enum AppSettings<T> {
     if (store.getBool(AppSettings.sendOnEnter.key) == null) {
       await store.setBool(AppSettings.sendOnEnter.key, !PlatformInfos.isMobile);
     }
-    if (kIsWeb && loadWebConfigFile) {
+    if (store.getBool(AppSettings.doubleTapToReact.key) == null) {
+      await store.setBool(
+        AppSettings.doubleTapToReact.key,
+        PlatformInfos.isMobile,
+      );
+    }
+
+    // Load configuration from config.json file or MDM:
+    if (PlatformInfos.isMobile) {
+      _platformConfiguration =
+          await ManagedConfigurations().getManagedConfigurations;
+    } else if (kIsWeb && loadWebConfigFile) {
       try {
         final configJsonString = utf8.decode(
           (await http.get(Uri.parse('config.json'))).bodyBytes,
         );
-        final configJson =
+        _platformConfiguration =
             json.decode(configJsonString) as Map<String, Object?>;
-        for (final setting in AppSettings.values) {
-          if (store.get(setting.key) != null) continue;
-          final configValue = configJson[setting.name];
-          if (configValue == null) continue;
-          if (configValue is bool) {
-            await store.setBool(setting.key, configValue);
-          }
-          if (configValue is String) {
-            await store.setString(setting.key, configValue);
-          }
-          if (configValue is int) {
-            await store.setInt(setting.key, configValue);
-          }
-          if (configValue is double) {
-            await store.setDouble(setting.key, configValue);
-          }
-        }
       } on FormatException catch (_) {
         Logs().v('[ConfigLoader] config.json not found');
       } catch (e) {
@@ -137,6 +157,23 @@ enum AppSettings<T> {
 
     return store;
   }
+}
+
+extension AppSettingsBoolNExtension on AppSettings<bool?> {
+  bool? get value {
+    final value = Result(() => AppSettings.store.getBool(key));
+    final error = value.asError;
+    if (error != null) {
+      Logs().e(
+        'Unable to fetch $key from storage. Removing entry...',
+        error.error,
+        error.stackTrace,
+      );
+    }
+    return value.asValue?.value;
+  }
+
+  Future<void> setItem(bool value) => AppSettings.store.setBool(key, value);
 }
 
 extension AppSettingsBoolExtension on AppSettings<bool> {
@@ -205,4 +242,22 @@ extension AppSettingsDoubleExtension on AppSettings<double> {
   }
 
   Future<void> setItem(double value) => AppSettings.store.setDouble(key, value);
+}
+
+extension AppSettingsStringListExtension on AppSettings<List<String>> {
+  List<String> get value {
+    final value = Result(() => AppSettings.store.getStringList(key));
+    final error = value.asError;
+    if (error != null) {
+      Logs().e(
+        'Unable to fetch $key from storage. Removing entry...',
+        error.error,
+        error.stackTrace,
+      );
+    }
+    return value.asValue?.value ?? defaultValue;
+  }
+
+  Future<void> setItem(List<String> value) =>
+      AppSettings.store.setStringList(key, value);
 }

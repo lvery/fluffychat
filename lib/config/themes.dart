@@ -1,8 +1,12 @@
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+// SPDX-FileCopyrightText: 2019-Present Christian Kußowski
+// SPDX-FileCopyrightText: 2019-Present Contributors to FluffyChat
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
 
+import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/config/setting_keys.dart';
-import 'app_config.dart';
+import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 
 abstract class FluffyThemes {
   static const double columnWidth = 380.0;
@@ -44,22 +48,22 @@ abstract class FluffyThemes {
     final colorScheme = ColorScheme.fromSeed(
       brightness: brightness,
       seedColor: seed ?? Color(AppSettings.colorSchemeSeedInt.value),
+      dynamicSchemeVariant: DynamicSchemeVariant.rainbow,
     );
     final isColumnMode = FluffyThemes.isColumnMode(context);
+    final dividerColor = brightness == Brightness.dark
+        ? colorScheme.surfaceContainerHighest
+        : colorScheme.surfaceContainer;
     return ThemeData(
       visualDensity: VisualDensity.standard,
       useMaterial3: true,
       brightness: brightness,
       colorScheme: colorScheme,
-      dividerColor: brightness == Brightness.dark
-          ? colorScheme.surfaceContainerHighest
-          : colorScheme.surfaceContainer,
+      dividerColor: dividerColor,
+
       popupMenuTheme: PopupMenuThemeData(
-        color: colorScheme.surfaceContainerLow,
-        iconColor: colorScheme.onSurface,
-        textStyle: TextStyle(color: colorScheme.onSurface),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppConfig.borderRadius / 2),
+          borderRadius: BorderRadius.circular(AppConfig.borderRadius),
         ),
       ),
       segmentedButtonTheme: SegmentedButtonThemeData(
@@ -88,9 +92,6 @@ abstract class FluffyThemes {
       ),
       appBarTheme: AppBarTheme(
         toolbarHeight: isColumnMode ? 72 : 56,
-        shadowColor: isColumnMode
-            ? colorScheme.surfaceContainer.withAlpha(128)
-            : null,
         surfaceTintColor: isColumnMode ? colorScheme.surface : null,
         backgroundColor: isColumnMode ? colorScheme.surface : null,
         actionsPadding: isColumnMode
@@ -115,8 +116,7 @@ abstract class FluffyThemes {
       ),
       progressIndicatorTheme: ProgressIndicatorThemeData(
         strokeCap: StrokeCap.round,
-        color: colorScheme.primary,
-        refreshBackgroundColor: colorScheme.primaryContainer,
+        circularTrackColor: colorScheme.primaryContainer,
       ),
       snackBarTheme: isColumnMode
           ? const SnackBarThemeData(

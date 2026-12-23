@@ -1,15 +1,21 @@
-import 'package:flutter/material.dart';
+// SPDX-FileCopyrightText: 2019-Present Christian Kußowski
+// SPDX-FileCopyrightText: 2019-Present Contributors to FluffyChat
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
 
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/widgets/adaptive_dialogs/show_text_input_dialog.dart';
+import 'package:material_ui/material_ui.dart';
 
 class MarkdownContextBuilder extends StatelessWidget {
   final EditableTextState editableTextState;
   final TextEditingController controller;
+  final VoidCallback? onPasteImage;
 
   const MarkdownContextBuilder({
     required this.editableTextState,
     required this.controller,
+    this.onPasteImage,
     super.key,
   });
 
@@ -24,6 +30,14 @@ class MarkdownContextBuilder extends StatelessWidget {
       anchors: editableTextState.contextMenuAnchors,
       buttonItems: [
         ...buttonItems,
+        if (onPasteImage != null)
+          ContextMenuButtonItem(
+            label: l10n.pasteImage,
+            onPressed: () {
+              ContextMenuController.removeAny();
+              onPasteImage!();
+            },
+          ),
         if (selectedText.isNotEmpty) ...[
           ContextMenuButtonItem(
             label: l10n.link,

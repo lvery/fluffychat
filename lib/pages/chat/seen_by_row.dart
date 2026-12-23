@@ -1,14 +1,19 @@
-import 'package:flutter/material.dart';
-
-import 'package:matrix/matrix.dart';
+// SPDX-FileCopyrightText: 2019-Present Christian Kußowski
+// SPDX-FileCopyrightText: 2019-Present Contributors to FluffyChat
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
 
 import 'package:fluffychat/config/themes.dart';
+import 'package:fluffychat/utils/room_status_extension.dart';
 import 'package:fluffychat/widgets/avatar.dart';
 import 'package:fluffychat/widgets/matrix.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:matrix/matrix.dart';
 
 class SeenByRow extends StatelessWidget {
   final Event event;
-  const SeenByRow({super.key, required this.event});
+  final Timeline timeline;
+  const SeenByRow({super.key, required this.event, required this.timeline});
 
   @override
   Widget build(BuildContext context) {
@@ -24,14 +29,10 @@ class SeenByRow extends StatelessWidget {
             false,
       ),
       builder: (context, asyncSnapshot) {
-        final seenByUsers = event.receipts
-            .map((r) => r.user)
-            .where(
-              (user) =>
-                  user.id != event.room.client.userID &&
-                  user.id != event.senderId,
-            )
-            .toList();
+        final seenByUsers = event.room.getSeenByUsers(
+          timeline,
+          eventId: event.eventId,
+        );
         return Container(
           width: double.infinity,
           alignment: Alignment.center,

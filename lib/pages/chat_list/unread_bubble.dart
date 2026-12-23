@@ -1,8 +1,11 @@
-import 'package:flutter/material.dart';
-
-import 'package:matrix/matrix.dart';
+// SPDX-FileCopyrightText: 2019-Present Christian Kußowski
+// SPDX-FileCopyrightText: 2019-Present Contributors to FluffyChat
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
 
 import 'package:fluffychat/config/themes.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:matrix/matrix.dart';
 
 class UnreadBubble extends StatelessWidget {
   final Room room;
@@ -11,7 +14,7 @@ class UnreadBubble extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final unread = room.isUnread;
+    final unread = room.isUnreadOrInvited;
     final hasNotifications = room.notificationCount > 0;
     final unreadBubbleSize = unread || room.hasNewMessages
         ? room.notificationCount > 0
@@ -31,7 +34,9 @@ class UnreadBubble extends StatelessWidget {
       decoration: BoxDecoration(
         color: room.highlightCount > 0
             ? theme.colorScheme.error
-            : hasNotifications || room.markedUnread
+            : hasNotifications ||
+                  room.markedUnread ||
+                  room.membership == .invite
             ? theme.colorScheme.primary
             : theme.colorScheme.primaryContainer,
         borderRadius: BorderRadius.circular(unreadBubbleSize),

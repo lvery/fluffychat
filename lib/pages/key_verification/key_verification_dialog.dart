@@ -1,17 +1,20 @@
+// SPDX-FileCopyrightText: 2019-Present Christian Kußowski
+// SPDX-FileCopyrightText: 2019-Present Contributors to FluffyChat
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 import 'dart:convert';
 import 'dart:ui';
-
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-
-import 'package:matrix/encryption.dart';
-import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/widgets/adaptive_dialogs/adaptive_dialog_action.dart';
 import 'package:fluffychat/widgets/adaptive_dialogs/show_ok_cancel_alert_dialog.dart';
 import 'package:fluffychat/widgets/avatar.dart';
 import 'package:fluffychat/widgets/future_loading_dialog.dart';
+import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:matrix/encryption.dart';
+import 'package:matrix/matrix.dart';
 
 class KeyVerificationDialog extends StatefulWidget {
   Future<bool?> show(BuildContext context) => showAdaptiveDialog<bool>(
@@ -30,7 +33,7 @@ class KeyVerificationDialog extends StatefulWidget {
 
 class KeyVerificationPageState extends State<KeyVerificationDialog> {
   void Function()? originalOnUpdate;
-  late final List<dynamic> sasEmoji;
+  List<dynamic>? sasEmoji;
 
   @override
   void initState() {
@@ -44,8 +47,8 @@ class KeyVerificationPageState extends State<KeyVerificationDialog> {
       setState(() {});
     });
     rootBundle.loadString('assets/sas-emoji.json').then((e) {
-      sasEmoji = json.decode(e);
-      setState(() {});
+      if (!mounted) return;
+      setState(() => sasEmoji = json.decode(e));
     });
     super.initState();
   }
@@ -60,6 +63,7 @@ class KeyVerificationPageState extends State<KeyVerificationDialog> {
     ].contains(widget.request.state)) {
       widget.request.cancel('m.user');
     }
+    textEditingController?.dispose();
     super.dispose();
   }
 
@@ -84,6 +88,7 @@ class KeyVerificationPageState extends State<KeyVerificationDialog> {
       },
     );
     if (valid.error != null) {
+      if (!mounted) return;
       await showOkAlertDialog(
         useRootNavigator: false,
         context: context,
@@ -91,6 +96,8 @@ class KeyVerificationPageState extends State<KeyVerificationDialog> {
       );
     }
   }
+
+  TextEditingController? textEditingController;
 
   @override
   Widget build(BuildContext context) {
@@ -106,7 +113,7 @@ class KeyVerificationPageState extends State<KeyVerificationDialog> {
           .unsafeGetUserFromMemoryOrFallback(widget.request.userId);
     }
     final displayName =
-        user?.calcDisplayname() ?? widget.request.userId.localpart!;
+        user?.calcDisplayname() ?? widget.request.userId.localpart;
     var title = Text(L10n.of(context).verifyTitle);
     Widget body;
     final buttons = <Widget>[];
@@ -117,7 +124,7 @@ class KeyVerificationPageState extends State<KeyVerificationDialog> {
         throw 'Not implemented';
       case KeyVerificationState.askSSSS:
         // prompt the user for their ssss passphrase / key
-        final textEditingController = TextEditingController();
+        textEditingController = TextEditingController();
         String input;
         body = Container(
           margin: const EdgeInsets.symmetric(horizontal: 8.0),
@@ -153,7 +160,7 @@ class KeyVerificationPageState extends State<KeyVerificationDialog> {
         buttons.add(
           AdaptiveDialogAction(
             child: Text(L10n.of(context).submit),
-            onPressed: () => checkInput(textEditingController.text),
+            onPressed: () => checkInput(textEditingController!.text),
           ),
         );
         buttons.add(
@@ -180,9 +187,10 @@ class KeyVerificationPageState extends State<KeyVerificationDialog> {
         );
         buttons.add(
           AdaptiveDialogAction(
-            onPressed: () => widget.request.rejectVerification().then(
-              (_) => Navigator.of(context, rootNavigator: false).pop(false),
-            ),
+            onPressed: () => widget.request.rejectVerification().then((_) {
+              if (!context.mounted) return;
+              Navigator.of(context, rootNavigator: false).pop(false);
+            }),
             child: Text(
               L10n.of(context).reject,
               style: TextStyle(color: theme.colorScheme.error),
@@ -316,9 +324,9 @@ class KeyVerificationPageState extends State<KeyVerificationDialog> {
             const SizedBox(height: 16),
             Icon(Icons.cancel, color: theme.colorScheme.error, size: 64.0),
             const SizedBox(height: 16),
-            // TODO: Add better error UI to user
             Text(
-              'Error ${widget.request.canceledCode}: ${widget.request.canceledReason}',
+              widget.request.canceledReason ??
+                  L10n.of(context).theProcessWasCanceled,
               textAlign: TextAlign.center,
             ),
           ],

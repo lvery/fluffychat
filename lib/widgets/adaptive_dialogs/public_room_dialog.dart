@@ -1,14 +1,18 @@
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-
-import 'package:flutter_linkify/flutter_linkify.dart';
-import 'package:go_router/go_router.dart';
-import 'package:matrix/matrix.dart';
+// SPDX-FileCopyrightText: 2019-Present Christian Kußowski
+// SPDX-FileCopyrightText: 2019-Present Contributors to FluffyChat
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
 
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/utils/fluffy_share.dart';
 import 'package:fluffychat/widgets/adaptive_dialogs/show_ok_cancel_alert_dialog.dart';
 import 'package:fluffychat/widgets/adaptive_dialogs/show_text_input_dialog.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_linkify/flutter_linkify.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:matrix/matrix.dart';
+
 import '../../config/themes.dart';
 import '../../utils/url_launcher.dart';
 import '../avatar.dart';
@@ -26,6 +30,7 @@ class PublicRoomDialog extends StatelessWidget {
   const PublicRoomDialog({super.key, this.roomAlias, this.chunk, this.via});
 
   Future<void> _joinRoom(BuildContext context) async {
+    final l10n = L10n.of(context);
     final client = Matrix.of(context).client;
     final chunk = this.chunk;
     final knock = chunk?.joinRule == 'knock';
@@ -33,28 +38,30 @@ class PublicRoomDialog extends StatelessWidget {
       context: context,
       future: () async {
         if (chunk != null &&
-            client.getRoomById(chunk.roomId) != null &&
-            client.getRoomById(chunk.roomId)?.membership != Membership.leave) {
+            client.getRoomById(RoomId(chunk.roomId)) != null &&
+            client.getRoomById(RoomId(chunk.roomId))?.membership !=
+                Membership.leave) {
           return chunk.roomId;
         }
         final roomId = chunk != null && knock
             ? await client.knockRoom(chunk.roomId, via: via)
             : await client.joinRoom(roomAlias ?? chunk!.roomId, via: via);
 
-        if (!knock && client.getRoomById(roomId) == null) {
-          await client.waitForRoomInSync(roomId);
+        if (!knock && client.getRoomById(RoomId(roomId)) == null) {
+          await client.waitForRoomInSync(RoomId(roomId));
         }
         return roomId;
       },
     );
     final roomId = result.result;
     if (roomId == null) return;
-    if (knock && client.getRoomById(roomId) == null) {
+    if (!context.mounted) return;
+    if (knock && client.getRoomById(RoomId(roomId)) == null) {
       Navigator.of(context).pop<bool>(true);
       await showOkAlertDialog(
         context: context,
-        title: L10n.of(context).youHaveKnocked,
-        message: L10n.of(context).pleaseWaitUntilInvited,
+        title: l10n.youHaveKnocked,
+        message: l10n.pleaseWaitUntilInvited,
       );
       return;
     }
@@ -63,7 +70,7 @@ class PublicRoomDialog extends StatelessWidget {
     Navigator.of(context).pop<bool>(true);
     // don't open the room if the joined room is a space
     if (chunk?.roomType != 'm.space' &&
-        !client.getRoomById(result.result!)!.isSpace) {
+        !client.getRoomById(RoomId(result.result!))!.isSpace) {
       context.go('/rooms/$roomId');
     } else {
       context.go('/rooms?spaceId=$roomId');
@@ -74,6 +81,7 @@ class PublicRoomDialog extends StatelessWidget {
   bool _testRoom(PublishedRoomsChunk r) => r.canonicalAlias == roomAlias;
 
   Future<PublishedRoomsChunk> _search(BuildContext context) async {
+    final l10n = L10n.of(context);
     final chunk = this.chunk;
     if (chunk != null) return chunk;
     final query = await Matrix.of(context).client.queryPublicRooms(
@@ -81,7 +89,7 @@ class PublicRoomDialog extends StatelessWidget {
       filter: PublicRoomQueryFilter(genericSearchTerm: roomAlias),
     );
     if (!query.chunk.any(_testRoom)) {
-      throw (L10n.of(context).noRoomsFound);
+      throw (l10n.noRoomsFound);
     }
     return query.chunk.firstWhere(_testRoom);
   }
@@ -90,6 +98,7 @@ class PublicRoomDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     final roomAlias = this.roomAlias ?? chunk?.canonicalAlias;
     final roomLink = roomAlias ?? chunk?.roomId;
+    final roomId = chunk?.roomId;
     var copied = false;
     return AlertDialog.adaptive(
       content: ConstrainedBox(
@@ -104,7 +113,7 @@ class PublicRoomDialog extends StatelessWidget {
             final topic = profile?.topic;
             return SingleChildScrollView(
               child: Column(
-                spacing: 16,
+                spacing: 8,
                 mainAxisSize: .min,
                 crossAxisAlignment: .stretch,
                 children: [
@@ -220,6 +229,9 @@ class PublicRoomDialog extends StatelessWidget {
                             ).scale(1),
                             textAlign: .start,
                             options: const LinkifyOptions(humanize: false),
+                            style: TextStyle(
+                              color: theme.colorScheme.onSurface,
+                            ),
                             linkStyle: TextStyle(
                               color: theme.colorScheme.primary,
                               decoration: TextDecoration.underline,
@@ -236,28 +248,29 @@ class PublicRoomDialog extends StatelessWidget {
                     mainAxisAlignment: .spaceBetween,
                     spacing: 4,
                     children: [
-                      AdaptiveIconTextButton(
-                        label: L10n.of(context).report,
-                        icon: Icons.gavel_outlined,
-                        onTap: () async {
-                          Navigator.of(context).pop();
-                          final reason = await showTextInputDialog(
-                            context: context,
-                            title: L10n.of(context).whyDoYouWantToReportThis,
-                            okLabel: L10n.of(context).report,
-                            cancelLabel: L10n.of(context).cancel,
-                            hintText: L10n.of(context).reason,
-                          );
-                          if (reason == null || reason.isEmpty) return;
-                          await showFutureLoadingDialog(
-                            context: context,
-                            future: () => Matrix.of(context).client.reportRoom(
-                              chunk?.roomId ?? roomAlias!,
-                              reason,
-                            ),
-                          );
-                        },
-                      ),
+                      if (roomId != null)
+                        AdaptiveIconTextButton(
+                          label: L10n.of(context).report,
+                          icon: Icons.gavel_outlined,
+                          onTap: () async {
+                            Navigator.of(context).pop();
+                            final reason = await showTextInputDialog(
+                              context: context,
+                              title: L10n.of(context).whyDoYouWantToReportThis,
+                              okLabel: L10n.of(context).report,
+                              cancelLabel: L10n.of(context).cancel,
+                              hintText: L10n.of(context).reason,
+                            );
+                            if (reason == null || reason.isEmpty) return;
+                            if (!context.mounted) return;
+                            await showFutureLoadingDialog(
+                              context: context,
+                              future: () => Matrix.of(
+                                context,
+                              ).client.reportRoom(RoomId(roomId), reason),
+                            );
+                          },
+                        ),
                       AdaptiveIconTextButton(
                         label: L10n.of(context).copy,
                         icon: Icons.copy_outlined,
@@ -280,7 +293,7 @@ class PublicRoomDialog extends StatelessWidget {
                       chunk?.joinRule == 'knock' &&
                               Matrix.of(
                                     context,
-                                  ).client.getRoomById(chunk!.roomId) ==
+                                  ).client.getRoomById(RoomId(chunk!.roomId)) ==
                                   null
                           ? L10n.of(context).knock
                           : chunk?.roomType == 'm.space'

@@ -1,25 +1,30 @@
+// SPDX-FileCopyrightText: 2019-Present Christian Kußowski
+// SPDX-FileCopyrightText: 2019-Present Contributors to FluffyChat
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 import 'dart:async';
 import 'dart:io';
 
-import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
-
 import 'package:async/async.dart';
-import 'package:flutter_linkify/flutter_linkify.dart';
-import 'package:just_audio/just_audio.dart';
-import 'package:matrix/matrix.dart';
-import 'package:opus_caf_converter_dart/opus_caf_converter_dart.dart';
-import 'package:path_provider/path_provider.dart';
-
 import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/utils/error_reporter.dart';
 import 'package:fluffychat/utils/file_description.dart';
 import 'package:fluffychat/utils/localized_exception_extension.dart';
 import 'package:fluffychat/utils/url_launcher.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter_linkify/flutter_linkify.dart';
+import 'package:just_audio/just_audio.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:matrix/matrix.dart';
+import 'package:ogg_caf_converter/ogg_caf_converter.dart';
+import 'package:path_provider/path_provider.dart';
+
 import '../../../utils/matrix_sdk_extensions/event_extension.dart';
 import '../../../widgets/fluffy_chat_app.dart';
 import '../../../widgets/matrix.dart';
+import '../../../widgets/play_pause_icon.dart';
 
 class AudioPlayerWidget extends StatefulWidget {
   final Color color;
@@ -77,9 +82,10 @@ class AudioPlayerState extends State<AudioPlayerWidget> {
                       audioPlayer.play();
                     }
                   },
-                  icon: audioPlayer.playing && !audioPlayer.isAtEndPosition
-                      ? const Icon(Icons.pause_outlined)
-                      : const Icon(Icons.play_arrow_outlined),
+                  icon: PlayPauseIcon(
+                    playing:
+                        audioPlayer.playing && !audioPlayer.isAtEndPosition,
+                  ),
                 ),
               ),
               content: StreamBuilder(
@@ -179,7 +185,10 @@ class AudioPlayerState extends State<AudioPlayerWidget> {
           Logs().v('Convert ogg audio file for iOS...');
           final convertedFile = File('${file.path}.caf');
           if (await convertedFile.exists() == false) {
-            OpusCaf().convertOpusToCaf(file.path, convertedFile.path);
+            await OggCafConverter().convertOggToCaf(
+              input: file.path,
+              output: convertedFile.path,
+            );
           }
           file = convertedFile;
         }
@@ -190,6 +199,7 @@ class AudioPlayerState extends State<AudioPlayerWidget> {
       });
     } catch (e, s) {
       Logs().v('Could not download audio file', e, s);
+      if (!mounted) rethrow;
       ScaffoldMessenger.of(
         context,
       ).showSnackBar(SnackBar(content: Text(e.toLocalizedString(context))));
@@ -209,10 +219,17 @@ class AudioPlayerState extends State<AudioPlayerWidget> {
         ),
       );
     }
+    if (!mounted) return;
 
-    audioPlayer.play().onError(
-      ErrorReporter(context, 'Unable to play audio message').onErrorCallback,
+    final errorReporter = ErrorReporter(
+      context,
+      'Unable to play audio message',
     );
+    audioPlayer.play().onError((Object e, s) {
+      // Happens when the user starts another audio message while loading.
+      if (e is PlayerInterruptedException) return;
+      errorReporter.onErrorCallback(e, s);
+    });
   }
 
   Future<void> _toggleSpeed() async {
@@ -246,6 +263,14 @@ class AudioPlayerState extends State<AudioPlayerWidget> {
     if (eventWaveForm == null || eventWaveForm.isEmpty) {
       return null;
     }
+    // Newer versions of this MSC define 256 as the maximum instead of 1024.
+    // Hard to determine which version we should follow. At the time of writing
+    // this, Element X still sends 1024 while Mautrix WhatsApp uses 256.
+    // https://github.com/matrix-org/matrix-spec-proposals/blob/travis/msc/audio-waveform/proposals/3246-audio-waveform.md#unstable-prefix
+    if (!eventWaveForm.any((value) => value > 256)) {
+      _maxWaveForm = 256;
+    }
+
     while (eventWaveForm.length < AudioPlayerWidget.wavesCount) {
       for (var i = 0; i < eventWaveForm.length; i = i + 2) {
         eventWaveForm.insert(i, eventWaveForm[i]);
@@ -257,8 +282,12 @@ class AudioPlayerState extends State<AudioPlayerWidget> {
       eventWaveForm.removeAt(i);
       i = (i + step) % AudioPlayerWidget.wavesCount;
     }
-    return eventWaveForm.map((i) => i > 1024 ? 1024 : i).toList();
+    return eventWaveForm
+        .map((i) => i > _maxWaveForm ? _maxWaveForm : i)
+        .toList();
   }
+
+  int _maxWaveForm = 1024;
 
   @override
   void initState() {
@@ -346,13 +375,14 @@ class AudioPlayerState extends State<AudioPlayerWidget> {
                                   child: Material(
                                     color: widget.color.withAlpha(64),
                                     borderRadius: BorderRadius.circular(64),
-                                    child: Icon(
-                                      audioPlayer?.playing == true &&
-                                              audioPlayer?.isAtEndPosition ==
-                                                  false
-                                          ? Icons.pause_outlined
-                                          : Icons.play_arrow_outlined,
-                                      color: widget.color,
+                                    child: Center(
+                                      child: PlayPauseIcon(
+                                        playing:
+                                            audioPlayer?.playing == true &&
+                                            audioPlayer?.isAtEndPosition ==
+                                                false,
+                                        color: widget.color,
+                                      ),
                                     ),
                                   ),
                                 ),
@@ -391,7 +421,9 @@ class AudioPlayerState extends State<AudioPlayerWidget> {
                                                 borderRadius:
                                                     BorderRadius.circular(64),
                                               ),
-                                              height: 32 * (waveform[i] / 1024),
+                                              height:
+                                                  32 *
+                                                  (waveform[i] / _maxWaveForm),
                                             ),
                                           ),
                                         ),

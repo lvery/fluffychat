@@ -1,13 +1,58 @@
 {
+    "editImage": "Edit image",
+    "@editImage": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "rotateLeft": "Rotate left",
+    "@rotateLeft": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "rotateRight": "Rotate right",
+    "@rotateRight": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "mirror": "Mirror",
+    "@mirror": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "save": "Save",
+    "@save": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "draw": "Draw",
+    "@draw": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "undo": "Undo",
+    "@undo": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "clear": "Clear",
+    "@clear": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "eraser": "Eraser",
+    "@eraser": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "crop": "Crop",
+    "@crop": {
+        "type": "String",
+        "placeholders": {}
+    },
     "@@locale": "en",
     "@@last_modified": "2021-08-14 12:38:37.885451",
-    "alwaysUse24HourFormat": "false",
-    "@alwaysUse24HourFormat": {
-        "description": "Set to true to always display time of day in 24 hour format."
-    },
     "repeatPassword": "Repeat password",
     "notAnImage": "Not an image file.",
-    "ignoreUser": "Ignore user",
     "remove": "Remove",
     "@remove": {
         "type": "String",
@@ -44,6 +89,11 @@
     },
     "account": "Account",
     "@account": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "accountsAndSettings": "Accounts and settings",
+    "@accountsAndSettings": {
         "type": "String",
         "placeholders": {}
     },
@@ -84,11 +134,6 @@
     },
     "all": "All",
     "@all": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "allChats": "All chats",
-    "@allChats": {
         "type": "String",
         "placeholders": {}
     },
@@ -158,6 +203,11 @@
         "type": "String",
         "placeholders": {}
     },
+    "discardEdits": "You have unsaved changes. Discard your edits?",
+    "@discardEdits": {
+        "type": "String",
+        "placeholders": {}
+    },
     "areYouSureYouWantToLogout": "Are you sure you want to log out?",
     "@areYouSureYouWantToLogout": {
         "type": "String",
@@ -201,7 +251,6 @@
     "noChatsFoundHere": "No chats found here yet. Start a new chat with someone by using the button below. ⤵️",
     "unread": "Unread",
     "space": "Space",
-    "spaces": "Spaces",
     "banFromChat": "Ban from chat",
     "@banFromChat": {
         "type": "String",
@@ -263,31 +312,7 @@
         }
     },
     "changedTheChatDescription": "{username} changed the chat description",
-    "changedTheChatDescriptionTo": "{username} changed the chat description to: '{description}'",
-    "@changedTheChatDescriptionTo": {
-        "type": "String",
-        "placeholders": {
-            "username": {
-                "type": "String"
-            },
-            "description": {
-                "type": "String"
-            }
-        }
-    },
     "changedTheChatName": "{username} changed the chat name",
-    "changedTheChatNameTo": "{username} changed the chat name to: '{chatname}'",
-    "@changedTheChatNameTo": {
-        "type": "String",
-        "placeholders": {
-            "username": {
-                "type": "String"
-            },
-            "chatname": {
-                "type": "String"
-            }
-        }
-    },
     "changedTheChatPermissions": "{username} changed the chat permissions",
     "@changedTheChatPermissions": {
         "type": "String",
@@ -434,14 +459,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "yourChatBackupHasBeenSetUp": "Your chat backup has been set up.",
     "chatBackup": "Chat backup",
     "@chatBackup": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "chatBackupDescription": "Your messages are secured with a recovery key. Please make sure you don't lose it.",
-    "@chatBackupDescription": {
         "type": "String",
         "placeholders": {}
     },
@@ -622,7 +641,7 @@
         }
     },
     "checkList": "Check list",
-    "countParticipants": "{count} participants",
+    "countParticipants": "{count, plural, =1{1 participant} other{{count} participants}}",
     "@countParticipants": {
         "type": "String",
         "placeholders": {
@@ -707,23 +726,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "device": "Device",
-    "@device": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "deviceId": "Device ID",
-    "@deviceId": {
-        "type": "String",
-        "placeholders": {}
-    },
     "devices": "Devices",
     "@devices": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "directChats": "Direct Chats",
-    "@directChats": {
         "type": "String",
         "placeholders": {}
     },
@@ -778,20 +782,9 @@
         "type": "String",
         "placeholders": {}
     },
-    "emotePacks": "Emote packs for room",
-    "@emotePacks": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "emoteSettings": "Emote Settings",
-    "@emoteSettings": {
-        "type": "String",
-        "placeholders": {}
-    },
     "globalChatId": "Global chat ID",
     "accessAndVisibility": "Access and visibility",
     "accessAndVisibilityDescription": "Who is allowed to join this chat and how the chat can be discovered.",
-    "calls": "Calls",
     "customEmojisAndStickers": "Custom emojis and stickers",
     "customEmojisAndStickersBody": "Add or share custom emojis or stickers which can be used in any chat.",
     "emoteShortcode": "Emote shortcode",
@@ -848,7 +841,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "homeserver": "Homeserver",
     "errorObtainingLocation": "Error obtaining location: {error}",
     "@errorObtainingLocation": {
         "type": "String",
@@ -857,26 +849,6 @@
                 "type": "String"
             }
         }
-    },
-    "everythingReady": "Everything ready!",
-    "@everythingReady": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "extremeOffensive": "Extremely offensive",
-    "@extremeOffensive": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "fileName": "File name",
-    "@fileName": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "fluffychat": "FluffyChat",
-    "@fluffychat": {
-        "type": "String",
-        "placeholders": {}
     },
     "fontSize": "Font size",
     "@fontSize": {
@@ -905,11 +877,6 @@
     },
     "chatDescription": "Chat description",
     "chatDescriptionHasBeenChanged": "Chat description changed",
-    "groupIsPublic": "Group is public",
-    "@groupIsPublic": {
-        "type": "String",
-        "placeholders": {}
-    },
     "groups": "Groups",
     "@groups": {
         "type": "String",
@@ -951,24 +918,9 @@
         "type": "String",
         "placeholders": {}
     },
-    "hideRedactedEvents": "Hide redacted events",
-    "@hideRedactedEvents": {
-        "type": "String",
-        "placeholders": {}
-    },
     "hideRedactedMessages": "Hide redacted messages",
     "hideRedactedMessagesBody": "If someone redacts a message, this message won't be visible in the chat anymore.",
     "hideInvalidOrUnknownMessageFormats": "Hide invalid or unknown message formats",
-    "howOffensiveIsThisContent": "How offensive is this content?",
-    "@howOffensiveIsThisContent": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "id": "ID",
-    "@id": {
-        "type": "String",
-        "placeholders": {}
-    },
     "block": "Block",
     "blockedUsers": "Blocked users",
     "blockListDescription": "You can block users who are disturbing you. You won't be able to receive any messages or room invites from the users on your personal block list.",
@@ -980,11 +932,6 @@
     },
     "incorrectPassphraseOrKey": "Incorrect passphrase or recovery key",
     "@incorrectPassphraseOrKey": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "inoffensive": "Inoffensive",
-    "@inoffensive": {
         "type": "String",
         "placeholders": {}
     },
@@ -1041,7 +988,7 @@
             }
         }
     },
-    "isTyping": "is typing…",
+    "isTyping": "is typing",
     "@isTyping": {
         "type": "String",
         "placeholders": {}
@@ -1185,11 +1132,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "needPantalaimonWarning": "Please be aware that you need Pantalaimon to use end-to-end encryption for now.",
-    "@needPantalaimonWarning": {
-        "type": "String",
-        "placeholders": {}
-    },
     "newChat": "New chat",
     "@newChat": {
         "type": "String",
@@ -1249,11 +1191,6 @@
     },
     "shareInviteLink": "Share invite link",
     "scanQrCode": "Scan QR code",
-    "none": "None",
-    "@none": {
-        "type": "String",
-        "placeholders": {}
-    },
     "noPasswordRecoveryDescription": "You have not added a way to recover your password yet.",
     "@noPasswordRecoveryDescription": {
         "type": "String",
@@ -1288,23 +1225,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "offensive": "Offensive",
-    "@offensive": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "offline": "Offline",
-    "@offline": {
-        "type": "String",
-        "placeholders": {}
-    },
     "ok": "Ok",
     "@ok": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "online": "Online",
-    "@online": {
         "type": "String",
         "placeholders": {}
     },
@@ -1339,14 +1261,12 @@
     "addToBundle": "Add to bundle",
     "removeFromBundle": "Remove from this bundle",
     "bundleName": "Bundle name",
-    "enableMultiAccounts": "(BETA) Enable multi accounts on this device",
     "openInMaps": "Open in maps",
     "@openInMaps": {
         "type": "String",
         "placeholders": {}
     },
     "link": "Link",
-    "serverRequiresEmail": "This server needs to validate your email address for registration.",
     "or": "Or",
     "@or": {
         "type": "String",
@@ -1377,15 +1297,9 @@
         "type": "String",
         "placeholders": {}
     },
-    "overview": "Overview",
     "passwordRecoverySettings": "Password recovery settings",
     "passwordRecovery": "Password recovery",
     "@passwordRecovery": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "pickImage": "Pick an image",
-    "@pickImage": {
         "type": "String",
         "placeholders": {}
     },
@@ -1394,15 +1308,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "play": "Play {fileName}",
-    "@play": {
-        "type": "String",
-        "placeholders": {
-            "fileName": {
-                "type": "String"
-            }
-        }
-    },
     "pleaseChooseAPasscode": "Please choose a pass code",
     "@pleaseChooseAPasscode": {
         "type": "String",
@@ -1410,11 +1315,6 @@
     },
     "pleaseClickOnLink": "Please click on the link in the email and then proceed.",
     "@pleaseClickOnLink": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "pleaseEnter4Digits": "Please enter 4 digits or leave empty to disable app lock.",
-    "@pleaseEnter4Digits": {
         "type": "String",
         "placeholders": {}
     },
@@ -1448,18 +1348,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pushRules": "Push rules",
-    "@pushRules": {
-        "type": "String",
-        "placeholders": {}
-    },
     "reason": "Reason",
     "@reason": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "recording": "Recording",
-    "@recording": {
         "type": "String",
         "placeholders": {}
     },
@@ -1472,7 +1362,6 @@
             }
         }
     },
-    "directChat": "Direct chat",
     "redactedByBecause": "Redacted by {username} because: \"{reason}\"",
     "@redactedByBecause": {
         "type": "String",
@@ -1499,11 +1388,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "register": "Register",
-    "@register": {
-        "type": "String",
-        "placeholders": {}
-    },
     "reject": "Reject",
     "@reject": {
         "type": "String",
@@ -1522,15 +1406,6 @@
     "@removeAllOtherDevices": {
         "type": "String",
         "placeholders": {}
-    },
-    "removedBy": "Removed by {username}",
-    "@removedBy": {
-        "type": "String",
-        "placeholders": {
-            "username": {
-                "type": "String"
-            }
-        }
     },
     "unbanFromChat": "Unban from chat",
     "@unbanFromChat": {
@@ -1557,17 +1432,22 @@
         "type": "String",
         "placeholders": {}
     },
-    "requestPermission": "Request permission",
-    "@requestPermission": {
-        "type": "String",
-        "placeholders": {}
-    },
     "roomHasBeenUpgraded": "Room has been upgraded",
     "@roomHasBeenUpgraded": {
         "type": "String",
         "placeholders": {}
     },
+    "sendingFilesDoNotExit": "Sending {count} files... Please do not exit!",
+    "@sendingFilesDoNotExit": {
+        "type": "String",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
     "roomVersion": "Room version",
+    "compressingVideo": "Compressing video...",
     "@roomVersion": {
         "type": "String",
         "placeholders": {}
@@ -1587,8 +1467,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "recoveryKey": "Recovery key",
-    "recoveryKeyLost": "Recovery key lost?",
     "send": "Send",
     "@send": {
         "type": "String",
@@ -1726,16 +1604,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "showPassword": "Show password",
-    "@showPassword": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "presencesToggle": "Show status messages from other users",
-    "@presencesToggle": {
-        "type": "String",
-        "placeholders": {}
-    },
     "skip": "Skip",
     "@skip": {
         "type": "String",
@@ -1743,11 +1611,6 @@
     },
     "sourceCode": "Source code",
     "@sourceCode": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "spaceIsPublic": "Space is public",
-    "@spaceIsPublic": {
         "type": "String",
         "placeholders": {}
     },
@@ -1809,29 +1672,13 @@
         "type": "String",
         "placeholders": {}
     },
-    "title": "FluffyChat",
-    "@title": {
-        "description": "Title for the application",
-        "type": "String",
-        "placeholders": {}
-    },
     "tooManyRequestsWarning": "Too many requests. Please try again later!",
     "@tooManyRequestsWarning": {
         "type": "String",
         "placeholders": {}
     },
-    "transferFromAnotherDevice": "Transfer from another device",
-    "@transferFromAnotherDevice": {
-        "type": "String",
-        "placeholders": {}
-    },
     "tryToSendAgain": "Try to send again",
     "@tryToSendAgain": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "unavailable": "Unavailable",
-    "@unavailable": {
         "type": "String",
         "placeholders": {}
     },
@@ -1849,11 +1696,6 @@
     },
     "unblockDevice": "Unblock Device",
     "@unblockDevice": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "unknownDevice": "Unknown device",
-    "@unknownDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -1923,11 +1765,6 @@
             }
         }
     },
-    "username": "Username",
-    "@username": {
-        "type": "String",
-        "placeholders": {}
-    },
     "userSentUnknownEvent": "{username} sent a {type} event",
     "@userSentUnknownEvent": {
         "type": "String",
@@ -1946,11 +1783,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "verify": "Verify",
-    "@verify": {
-        "type": "String",
-        "placeholders": {}
-    },
     "verifyStart": "Start Verification",
     "@verifyStart": {
         "type": "String",
@@ -1963,11 +1795,6 @@
     },
     "verifyTitle": "Verifying other account",
     "@verifyTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "videoCall": "Video call",
-    "@videoCall": {
         "type": "String",
         "placeholders": {}
     },
@@ -2031,11 +1858,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "wipeChatBackup": "Wipe your chat backup to create a new recovery key?",
-    "@wipeChatBackup": {
-        "type": "String",
-        "placeholders": {}
-    },
     "withTheseAddressesRecoveryDescription": "With these addresses you can recover your password.",
     "@withTheseAddressesRecoveryDescription": {
         "type": "String",
@@ -2061,11 +1883,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "youHaveBeenBannedFromThisChat": "You have been banned from this chat",
-    "@youHaveBeenBannedFromThisChat": {
-        "type": "String",
-        "placeholders": {}
-    },
     "yourPublicKey": "Your public key",
     "@yourPublicKey": {
         "type": "String",
@@ -2073,16 +1890,11 @@
     },
     "messageInfo": "Message info",
     "time": "Time",
-    "messageType": "Message Type",
     "sender": "Sender",
     "openGallery": "Open gallery",
     "removeFromSpace": "Remove from space",
-    "start": "Start",
-    "pleaseEnterRecoveryKeyDescription": "To unlock your old messages, please enter your recovery key that has been generated in a previous session. Your recovery key is NOT your password.",
-    "openChat": "Open Chat",
     "markAsRead": "Mark as read",
     "reportUser": "Report user",
-    "dismiss": "Dismiss",
     "reactedWith": "{sender} reacted with {reaction}",
     "@reactedWith": {
         "type": "String",
@@ -2096,14 +1908,10 @@
         }
     },
     "pinMessage": "Pin to room",
-    "confirmEventUnpin": "Are you sure to permanently unpin the event?",
+    "confirmEventUnpin": "Are you sure you want to permanently unpin the event?",
     "emojis": "Emojis",
-    "placeCall": "Place call",
-    "voiceCall": "Voice call",
     "unsupportedAndroidVersion": "Unsupported Android version",
     "unsupportedAndroidVersionLong": "This feature requires a newer Android version. Please check for updates or Lineage OS support.",
-    "videoCallsBetaWarning": "Please note that video calls are currently in beta. They might not work as expected or work at all on all platforms.",
-    "experimentalVideoCalls": "Experimental video calls",
     "youRejectedTheInvitation": "You rejected the invitation",
     "youJoinedTheChat": "You joined the chat",
     "youAcceptedTheInvitation": "👍 You accepted the invitation",
@@ -2125,14 +1933,6 @@
     },
     "youInvitedBy": "📩 You have been invited by {user}",
     "@youInvitedBy": {
-        "placeholders": {
-            "user": {
-                "type": "String"
-            }
-        }
-    },
-    "invitedBy": "📩 Invited by {user}",
-    "@invitedBy": {
         "placeholders": {
             "user": {
                 "type": "String"
@@ -2183,9 +1983,6 @@
     "noOneCanJoin": "No one can join",
     "knock": "Knock",
     "users": "Users",
-    "unlockOldMessages": "Unlock old messages",
-    "storeInSecureStorageDescription": "Store the recovery key in the secure storage of this device.",
-    "saveKeyManuallyDescription": "Save this key manually by triggering the system share dialog or clipboard.",
     "storeInAndroidKeystore": "Store in Android KeyStore",
     "storeInAppleKeyChain": "Store in Apple KeyChain",
     "storeSecurlyOnThisDevice": "Store securely on this device",
@@ -2199,15 +1996,9 @@
     },
     "user": "User",
     "custom": "Custom",
-    "foregroundServiceRunning": "This notification appears when the foreground service is running.",
-    "screenSharingTitle": "screen sharing",
-    "screenSharingDetail": "You are sharing your screen in FuffyChat",
     "whyIsThisMessageEncrypted": "Why is this message unreadable?",
     "noKeyForThisMessage": "This can happen if the message was sent before you have signed in to your account at this device.\n\nIt is also possible that the sender has blocked your device or something went wrong with the internet connection.\n\nAre you able to read the message on another session? Then you can transfer the message from it! Go to Settings > Devices and make sure that your devices have verified each other. When you open the room the next time and both sessions are in the foreground, the keys will be transmitted automatically.\n\nDo you not want to lose the keys when logging out or switching devices? Make sure that you have enabled the chat backup in the settings.",
-    "newGroup": "New group",
     "newSpace": "New space",
-    "allSpaces": "All spaces",
-    "hidePresences": "Hide Status List?",
     "doNotShowAgain": "Do not show again",
     "wasDirectChatDisplayName": "Empty chat (was {oldDisplayName})",
     "@wasDirectChatDisplayName": {
@@ -2222,7 +2013,6 @@
     "encryptThisChat": "Encrypt this chat",
     "disableEncryptionWarning": "For security reasons you can not disable encryption in a chat, where it has been enabled before.",
     "sorryThatsNotPossible": "Sorry... that is not possible",
-    "deviceKeys": "Device keys:",
     "reopenChat": "Reopen chat",
     "noBackupWarning": "Warning! Without enabling chat backup, you will lose access to your encrypted messages. It is highly recommended to enable the chat backup first before logging out.",
     "noOtherDevicesFound": "No other devices found",
@@ -2296,8 +2086,6 @@
     "searchChatsRooms": "Search for #chats, @users...",
     "nothingFound": "Nothing found...",
     "groupName": "Group name",
-    "createGroupAndInviteUsers": "Create a group and invite users",
-    "groupCanBeFoundViaSearch": "Group can be found via search",
     "wrongRecoveryKey": "Sorry... this does not seem to be the correct recovery key.",
     "commandHint_sendraw": "Send raw json",
     "databaseMigrationTitle": "Database is optimized",
@@ -2314,7 +2102,6 @@
     "createNewAddress": "Create new address",
     "joinSpace": "Join space",
     "publicSpaces": "Public spaces",
-    "addChatOrSubSpace": "Add chat or sub space",
     "thisDevice": "This device:",
     "initAppError": "An error occured while init the app",
     "searchIn": "Search in chat \"{chat}\"...",
@@ -2416,7 +2203,6 @@
             }
         }
     },
-    "transparent": "Transparent",
     "incomingMessages": "Incoming messages",
     "stickers": "Stickers",
     "discover": "Discover",
@@ -2439,13 +2225,6 @@
     "@thereAreCountUsersBlocked": {
         "type": "String",
         "count": {}
-    },
-    "restricted": "Restricted",
-    "knockRestricted": "Knock restricted",
-    "goToSpace": "Go to space: {space}",
-    "@goToSpace": {
-        "type": "String",
-        "space": {}
     },
     "markAsUnread": "Mark as unread",
     "userLevel": "{level} - User",
@@ -2493,39 +2272,23 @@
         }
     },
     "changelog": "Changelog",
+    "updateAvailable": "Update {version} available",
+    "@updateAvailable": {
+        "type": "String",
+        "placeholders": {
+            "version": {
+                "type": "String"
+            }
+        }
+    },
+    "download": "Download",
     "sendCanceled": "Sending canceled",
     "loginWithMatrixId": "Login with Matrix-ID",
     "doesNotSeemToBeAValidHomeserver": "Doesn't seem to be a compatible homeserver. Wrong URL?",
     "calculatingFileSize": "Calculating file size...",
-    "prepareSendingAttachment": "Prepare sending attachment...",
-    "sendingAttachment": "Sending attachment...",
-    "generatingVideoThumbnail": "Generating video thumbnail...",
-    "compressVideo": "Compressing video...",
-    "sendingAttachmentCountOfCount": "Sending attachment {index} of {length}...",
-    "@sendingAttachmentCountOfCount": {
-        "type": "integer",
-        "placeholders": {
-            "index": {
-                "type": "int"
-            },
-            "length": {
-                "type": "int"
-            }
-        }
-    },
-    "serverLimitReached": "Server limit reached! Waiting {seconds} seconds...",
-    "@serverLimitReached": {
-        "type": "integer",
-        "placeholders": {
-            "seconds": {
-                "type": "int"
-            }
-        }
-    },
     "oneOfYourDevicesIsNotVerified": "One of your devices is not verified",
     "noticeChatBackupDeviceVerification": "Note: When you connect all your devices to the chat backup, they are automatically verified.",
     "continueText": "Continue",
-    "welcomeText": "Hey Hey 👋 This is FluffyChat. You can sign in to any homeserver, which is compatible with https://matrix.org. And then chat with anyone. It's a huge decentralized messaging network!",
     "blur": "Blur:",
     "opacity": "Opacity:",
     "setWallpaper": "Set wallpaper",
@@ -2648,6 +2411,8 @@
     "displayNavigationRail": "Show navigation rail on mobile",
     "customReaction": "Custom reaction",
     "moreEvents": "More events",
+    "showMore": "Show more",
+    "showLess": "Show less",
     "declineInvitation": "Decline invitation",
     "noMessagesYet": "No messages yet",
     "longPressToRecordVoiceMessage": "Long press to record voice message.",
@@ -2681,16 +2446,6 @@
             }
         }
     },
-    "startedAPoll": "{username} started a poll.",
-    "@startedAPoll": {
-        "type": "String",
-        "placeholders": {
-            "username": {
-                "type": "String"
-            }
-        }
-    },
-    "poll": "Poll",
     "startPoll": "Start poll",
     "endPoll": "End poll",
     "answersVisible": "Answers visible",
@@ -2699,6 +2454,24 @@
     "addAnswerOption": "Add answer option",
     "allowMultipleAnswers": "Allow multiple answers",
     "pollHasBeenEnded": "Poll has been ended",
+    "startedAPoll": "{username} started a poll",
+    "@startedAPoll": {
+        "type": "String",
+        "placeholders": {
+            "username": {
+                "type": "String"
+            }
+        }
+    },
+    "votedInAPoll": "{username} voted in a poll",
+    "@votedInAPoll": {
+        "type": "String",
+        "placeholders": {
+            "username": {
+                "type": "String"
+            }
+        }
+    },
     "countVotes": "{count, plural, =1{One vote} other{{count} votes}}",
     "@countVotes": {
         "type": "int",
@@ -2731,8 +2504,6 @@
     "attribution": "Attribution",
     "skipChatBackup": "Skip chat backup",
     "skipChatBackupWarning": "Are you sure? Without enabling the chat backup you may lose access to your messages if you switch your device.",
-    "loadingMessages": "Loading messages",
-    "setupChatBackup": "Set up chat backup",
     "noMoreResultsFound": "No more results found",
     "chatSearchedUntil": "Chat searched until {time}",
     "@chatSearchedUntil": {
@@ -2763,9 +2534,7 @@
     "createNewAccount": "Create new account",
     "signUpGreeting": "FluffyChat is decentralized! Select a server where you want to create your account and let's go!",
     "signInGreeting": "You already have an account in Matrix? Welcome back! Select your homeserver and sign in.",
-    "appIntro": "With FluffyChat you can chat with your friends. It's a secure decentralized [matrix] messenger! Learn more on https://matrix.org if you like or just sign up.",
     "theProcessWasCanceled": "The process was canceled.",
-    "join": "Join",
     "searchOrEnterHomeserverAddress": "Search or enter homeserver address",
     "matrixId": "Matrix ID",
     "setPowerLevel": "Set power level",
@@ -2784,10 +2553,316 @@
     "reset": "Reset",
     "supportFluffyChat": "Support FluffyChat",
     "support": "Support",
-    "fluffyChatSupportBannerMessage": "FluffyChat needs YOUR help!\n❤️❤️❤️\nFluffyChat will always be free, but development and hosting still cost money.\nThe future of the project depends on support from people like you.",
-    "skipSupportingFluffyChat": "Skip supporting FluffyChat",
-    "iDoNotWantToSupport": "I do not want to support",
-    "iAlreadySupportFluffyChat": "I already support FluffyChat",
     "setLowPriority": "Set low priority",
-    "unsetLowPriority": "Unset low priority"
+    "unsetLowPriority": "Unset low priority",
+    "playSoundOnNotification": "Play sound on notification",
+    "addTag": "Add tag",
+    "removeTag": "Remove tag",
+    "tagName": "Tag name",
+    "createNewTag": "Create new tag",
+    "hideRoomsInSpaces": "Hide rooms that are in a space",
+    "possibleByYou": "This release was only possible thanks to your support. FluffyChat remains free, open-source, and entirely community-driven.",
+    "showThumbnailsInTimeline": "Show thumbnails of images and videos",
+    "appSubtitle": "Secure [matrix] Communication",
+    "appDescription": "Communicate encrypted over the decentralized [matrix] network in an easy and accessible way for everyone.",
+    "interactiveVerification": "Interactive verification",
+    "interactiveVerificationDescription": "If you are next to each other or communicate via a secure channel then you can verify all devices at once by comparing a security number or emojis.",
+    "countUnverifiedDevices": "{count} unverified devices in the chat.",
+    "@countUnverifiedDevices": {
+        "type": "int",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "encryptedMessage": "Encrypted message",
+    "unencryptedMessage": "Unencrypted message",
+    "messageCanOnlyBeReadByUser": "Your message is end to end encrypted and can only be read by this user:",
+    "messageCanOnlyBeReadByUsers": "Your message is end to end encrypted and can only be read by these users:",
+    "publicKey": "Public key: {key}",
+    "@publicKey": {
+        "type": "String",
+        "placeholders": {
+            "key": {
+                "type": "String"
+            }
+        }
+    },
+    "deviceIdentityKey": "Device identity key",
+    "restoreBootstrapEmptyDevicesDescription": "Please enter your passphrase or recovery key to verify this device and get access to your encrypted message backup.",
+    "@restoreBootstrapEmptyDevicesDescription": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "restoreBootstrapDevicesDescription": "Please pick one of your other devices, to verify this session:",
+    "@restoreBootstrapDevicesDescription": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "resetAccount": "Reset account",
+    "@resetAccount": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "restoreCryptoIdentity": "Restore Crypto Identity",
+    "@restoreCryptoIdentity": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "resetCryptoIdentity": "Reset Crypto Identity",
+    "@resetCryptoIdentity": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "setUpCryptoIdentity": "Set Up Crypto Identity",
+    "@setUpCryptoIdentity": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "waitingForKeys": "Waiting for keys... Please keep the other device active.",
+    "@waitingForKeys": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "noKeysTransmitted": "No keys transmitted. Please try again.",
+    "@noKeysTransmitted": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "unlock": "Unlock",
+    "@unlock": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "openFile": "Open file",
+    "@openFile": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "resetAccountWarning": "When you reset your account you will lose the access to your old messages forever. All your current devices need to be verified again. Please only perform this action when you have no other devices left to verify your session and you have lost your recovery key and passphrase!",
+    "@resetAccountWarning": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "newPassphraseDescription": "FluffyChat uses end to end encryption. To not lose your messages, please choose a strong passphrase to secure your crypto identity and your encrypted message backup.",
+    "@newPassphraseDescription": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "newPassphrase": "New passphrase",
+    "@newPassphrase": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "repeatPassphrase": "Repeat passphrase",
+    "@repeatPassphrase": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "passphrasesMatch": "Passphrases match",
+    "@passphrasesMatch": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "passphraseLengthRequirement": "At least 12 characters long.",
+    "@passphraseLengthRequirement": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "passphraseUpperAndLowerCaseRequirement": "Contains uppercase and lowercase characters.",
+    "@passphraseUpperAndLowerCaseRequirement": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "passphraseSpecialCharactersRequirement": "Contains special characters.",
+    "@passphraseSpecialCharactersRequirement": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "passphraseNumberRequirement": "Contains one numbers.",
+    "@passphraseNumberRequirement": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "storeRecoveryKeyDescription": "Please note down your recovery key to be able to restore your encrypted messages and your crypto identity on.",
+    "@storeRecoveryKeyDescription": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "saveAsFile": "Save as file",
+    "@saveAsFile": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "youAreReadyToStart": "You are ready to start!",
+    "noUserKeyFound": "No user key found",
+    "@noUserKeyFound": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "knownSince": "Known since: {date}",
+    "@knownSince": {
+        "type": "String",
+        "placeholders": {
+            "date": {
+                "type": "String"
+            }
+        }
+    },
+    "unsignedDevice": "Unsigned device",
+    "@unsignedDevice": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "signedDevice": "Signed device",
+    "@signedDevice": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "noCurve25519KeyFound": "No curve25519 key found",
+    "@noCurve25519KeyFound": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "messageNotDecryptable": "Message not decryptable",
+    "today": "Today",
+    "sending": "Sending",
+    "generatingThumbnail": "Generating thumbnail",
+    "encrypting": "Encrypting",
+    "uploading": "Uploading",
+    "edited": "(edited)",
+    "couldNotBeSent": "Could not be sent",
+    "yesterday": "Yesterday",
+    "resetRecoveryKey": "Reset recovery key",
+    "pleaseEnter6Digits": "Please enter 6 digits to enable the app lock.",
+    "disableAppLock": "Disable app lock",
+    "disableAppLockAreYouSure": "Are you sure you want to disable the app lock?",
+    "enableBiometrics": "Enable biometric authentication",
+    "disableBiometrics": "Disable biometric authentication",
+    "biometricsDescription": "With biometric authentication you can unlock the app with your face or your fingerprint. The capabilities depend on your device.",
+    "useAppLock": "Use app lock",
+    "unlockWithBiometrics": "Unlock with biometric authentication",
+    "resetPin": "Reset pin",
+    "forwardCountMessages": "Forward {count, plural, =1{one message} other{{count} messages}}?",
+    "@forwardCountMessages": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "loadingMessages": "Loading messages...",
+    "buildDoesNotSupportFirebase": "This build does not support firebase cloud messaging.",
+    "unableToRegisterDeviceForFirebase": "Unable to register device for firebase cloud messaging.",
+    "unifiedPushDistributors": "Unified Push distributors:",
+    "doubleTapToReact": "Double-tap to react",
+    "doubleTapToReactDescription": "Double-tap a message to react instead of selecting text",
+    "doubleTapReaction": "Double-tap reaction",
+    "shareCrashReports": "Share crash reports",
+    "shareCrashReportsDescription": "Automatically share crash reports with the developers?",
+    "countActiveCallMembers": "{count} active call members",
+    "@countActiveCallMembers": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "enterCall": "Enter call",
+    "videoCallsBetaWarning": "Video calls are a beta feature. There might be bugs or unexpected behavior. We would be happy to hear about your feedback.",
+    "noDevicesFound": "No devices found",
+    "incomingCall": "Incoming call",
+    "videoCall": "Video call",
+    "voiceCall": "Voice call",
+    "missedCall": "Missed call",
+    "callBack": "Call back",
+    "hangUp": "Hang up",
+    "waitingForParticipant": "Waiting for participant...",
+    "decline": "Decline",
+    "startCall": "Start call",
+    "selectCamera": "Select camera",
+    "selectMicrophone": "Select microphone",
+    "selectSpeaker": "Select speaker",
+    "toggleMicrophone": "Toggle microphone",
+    "toggleCamera": "Toggle camera",
+    "startScreensharing": "Start screensharing",
+    "stopScreensharing": "Stop screensharing",
+    "raiseHand": "Raise hand",
+    "stopRaiseHand": "Stop raise hand",
+    "preferSpeaker": "Prefer speaker",
+    "unexpectedErrorOccurded": "Unfortunately, an unexpected error has occurred: {msg}",
+    "@unexpectedErrorOccurded": {
+        "placeholders": {
+            "msg": {
+                "type": "String"
+            }
+        }
+    },
+    "incomingCallFrom": "Incoming call from {user}",
+    "@incomingCallFrom": {
+        "placeholders": {
+            "user": {
+                "type": "String"
+            }
+        }
+    },
+    "serverRespondedWithError": "The server has replied with an error message: {error}",
+    "@serverRespondedWithError": {
+        "placeholders": {
+            "error": {
+                "type": "String"
+            }
+        }
+    },
+    "sharedLocation": "Shared location",
+    "pasteImage": "Paste image",
+    "noImageInClipboard": "No image in clipboard",
+    "doYouAlsoWantToBlock": "Do you also want to block this user?",
+    "declineAndBlock": "Decline and block",
+    "senderHasInvitedYouToTheChat": "{sender} has invited you to the chat '{nameOrAlias}'.",
+    "@senderHasInvitedYouToTheChat": {
+        "placeholders": {
+            "sender": {
+                "type": "String"
+            },
+            "nameOrAlias": {
+                "type": "String"
+            }
+        }
+    },
+    "senderHasInvitedYouToTheSpace": "{sender} has invited you to the space '{nameOrAlias}'.",
+    "@senderHasInvitedYouToTheSpace": {
+        "placeholders": {
+            "sender": {
+                "type": "String"
+            },
+            "nameOrAlias": {
+                "type": "String"
+            }
+        }
+    },
+    "senderMessage": "{sender}: {message}",
+    "@senderMessage": {
+        "placeholders": {
+            "sender": {
+                "type": "String"
+            },
+            "message": {
+                "type": "String"
+            }
+        }
+    },
+    "add": "Add",
+    "willBeCreatedInSpace": "Will be created in space {space}.",
+    "@willBeCreatedInSpace": {
+        "placeholders": {
+            "space": {
+                "type": "String"
+            }
+        }
+    },
+    "newGroup": "New group",
+    "spoiler": "Spoiler",
+    "groupNameHint": "Cupcake fan club"
 }

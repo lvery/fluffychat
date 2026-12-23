@@ -43,11 +43,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "allChats": "Tots els xats",
-    "@allChats": {
-        "type": "String",
-        "placeholders": {}
-    },
     "answeredTheCall": "{senderName} ha respost a la trucada",
     "@answeredTheCall": {
         "type": "String",
@@ -72,7 +67,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "areGuestsAllowedToJoin": "Es pot entrar al xat com a convidadi",
+    "areGuestsAllowedToJoin": "Es pot entrar al xat com a convidadi?",
     "@areGuestsAllowedToJoin": {
         "type": "String",
         "placeholders": {}
@@ -147,30 +142,6 @@
         "type": "String",
         "placeholders": {
             "username": {
-                "type": "String"
-            }
-        }
-    },
-    "changedTheChatDescriptionTo": "{username} ha canviat la descripció del xat a: '{description}'",
-    "@changedTheChatDescriptionTo": {
-        "type": "String",
-        "placeholders": {
-            "username": {
-                "type": "String"
-            },
-            "description": {
-                "type": "String"
-            }
-        }
-    },
-    "changedTheChatNameTo": "{username} ha canviat el nom del xat a: '{chatname}'",
-    "@changedTheChatNameTo": {
-        "type": "String",
-        "placeholders": {
-            "username": {
-                "type": "String"
-            },
-            "chatname": {
                 "type": "String"
             }
         }
@@ -448,23 +419,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "device": "Dispositiu",
-    "@device": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "deviceId": "Id. de dispositiu",
-    "@deviceId": {
-        "type": "String",
-        "placeholders": {}
-    },
     "devices": "Dispositius",
     "@devices": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "directChats": "Xats directes",
-    "@directChats": {
         "type": "String",
         "placeholders": {}
     },
@@ -495,16 +451,6 @@
     },
     "emoteInvalid": "Codi d'emoticona invàlid!",
     "@emoteInvalid": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "emotePacks": "Paquet d'emoticones de la sala",
-    "@emotePacks": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "emoteSettings": "Paràmetres de les emoticones",
-    "@emoteSettings": {
         "type": "String",
         "placeholders": {}
     },
@@ -557,16 +503,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "fileName": "Nom del fitxer",
-    "@fileName": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "fluffychat": "FluffyChat",
-    "@fluffychat": {
-        "type": "String",
-        "placeholders": {}
-    },
     "forward": "Reenvia",
     "@forward": {
         "type": "String",
@@ -584,11 +520,6 @@
     },
     "group": "Grup",
     "@group": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "groupIsPublic": "El grup és públic",
-    "@groupIsPublic": {
         "type": "String",
         "placeholders": {}
     },
@@ -628,18 +559,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "hideRedactedEvents": "Amaga els esdeveniments estripats",
-    "@hideRedactedEvents": {
-        "type": "String",
-        "placeholders": {}
-    },
     "hideUnknownEvents": "Amaga els esdeveniments desconeguts",
     "@hideUnknownEvents": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "id": "Id.",
-    "@id": {
         "type": "String",
         "placeholders": {}
     },
@@ -841,11 +762,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "needPantalaimonWarning": "Tingueu en compte que, ara per ara, us cal el Pantalaimon per a poder utilitzar el xifratge d’extrem a extrem.",
-    "@needPantalaimonWarning": {
-        "type": "String",
-        "placeholders": {}
-    },
     "newMessageInFluffyChat": "💬 Missatge nou al FluffyChat",
     "@newMessageInFluffyChat": {
         "type": "String",
@@ -873,11 +789,6 @@
     },
     "noGoogleServicesWarning": "Sembla que no teniu els Serveis de Google al telèfon. Això és una bona decisió respecte a la vostra privadesa! Per a rebre notificacions automàtiques del FluffyChat, us recomanem instaŀlar ntfy. Amb ntfy o qualsevol altre proveïdor de Unified Push, pots rebre notificacions de forma segura i lliure. Pots instaŀlar ntfy des de la PlayStore o des de F-Droid.",
     "@noGoogleServicesWarning": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "none": "Cap",
-    "@none": {
         "type": "String",
         "placeholders": {}
     },
@@ -910,18 +821,8 @@
             }
         }
     },
-    "offline": "Fora de línia",
-    "@offline": {
-        "type": "String",
-        "placeholders": {}
-    },
     "ok": "D'acord",
     "@ok": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "online": "En línia",
-    "@online": {
         "type": "String",
         "placeholders": {}
     },
@@ -975,24 +876,10 @@
         "type": "String",
         "placeholders": {}
     },
-    "pickImage": "Selecciona una imatge",
-    "@pickImage": {
-        "type": "String",
-        "placeholders": {}
-    },
     "pin": "Fixa",
     "@pin": {
         "type": "String",
         "placeholders": {}
-    },
-    "play": "Reproduir {fileName}",
-    "@play": {
-        "type": "String",
-        "placeholders": {
-            "fileName": {
-                "type": "String"
-            }
-        }
     },
     "pleaseChooseAPasscode": "Tria un codi d'accés",
     "@pleaseChooseAPasscode": {
@@ -1001,11 +888,6 @@
     },
     "pleaseClickOnLink": "Fes clic a l'enllaç del correu i, després, segueix.",
     "@pleaseClickOnLink": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "pleaseEnter4Digits": "Introdueix 4 dígits o deixa-ho buit per desactivar el bloqueig.",
-    "@pleaseEnter4Digits": {
         "type": "String",
         "placeholders": {}
     },
@@ -1026,16 +908,6 @@
     },
     "publicRooms": "Sales públiques",
     "@publicRooms": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "pushRules": "Regles push",
-    "@pushRules": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "recording": "Enregistrant",
-    "@recording": {
         "type": "String",
         "placeholders": {}
     },
@@ -1072,15 +944,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "removedBy": "Eliminat per {username}",
-    "@removedBy": {
-        "type": "String",
-        "placeholders": {
-            "username": {
-                "type": "String"
-            }
-        }
-    },
     "unbanFromChat": "Aixeca el veto",
     "@unbanFromChat": {
         "type": "String",
@@ -1088,11 +951,6 @@
     },
     "reply": "Respon",
     "@reply": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "requestPermission": "Sol·licita permís",
-    "@requestPermission": {
         "type": "String",
         "placeholders": {}
     },
@@ -1262,12 +1120,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "title": "FluffyChat",
-    "@title": {
-        "description": "Title for the application",
-        "type": "String",
-        "placeholders": {}
-    },
     "tooManyRequestsWarning": "Massa sol·licituds. Torna-ho a provar més tard!",
     "@tooManyRequestsWarning": {
         "type": "String",
@@ -1275,11 +1127,6 @@
     },
     "tryToSendAgain": "Intenta tornar a enviar",
     "@tryToSendAgain": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "unavailable": "No disponible",
-    "@unavailable": {
         "type": "String",
         "placeholders": {}
     },
@@ -1297,11 +1144,6 @@
     },
     "unblockDevice": "Desbloqueja dispositiu",
     "@unblockDevice": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "unknownDevice": "Dispositiu desconegut",
-    "@unknownDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -1371,11 +1213,6 @@
             }
         }
     },
-    "username": "Nom d’usuàriï",
-    "@username": {
-        "type": "String",
-        "placeholders": {}
-    },
     "userSentUnknownEvent": "{username} ha enviat un esdeveniment {type}",
     "@userSentUnknownEvent": {
         "type": "String",
@@ -1387,11 +1224,6 @@
                 "type": "String"
             }
         }
-    },
-    "verify": "Verifica",
-    "@verify": {
-        "type": "String",
-        "placeholders": {}
     },
     "verifyStart": "Inicia la verificació",
     "@verifyStart": {
@@ -1405,11 +1237,6 @@
     },
     "verifyTitle": "Verificant un altre compte",
     "@verifyTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "videoCall": "Videotrucada",
-    "@videoCall": {
         "type": "String",
         "placeholders": {}
     },
@@ -1483,11 +1310,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "youHaveBeenBannedFromThisChat": "T'han vetat en aquest xat",
-    "@youHaveBeenBannedFromThisChat": {
-        "type": "String",
-        "placeholders": {}
-    },
     "yourPublicKey": "La vostra clau pública",
     "@yourPublicKey": {
         "type": "String",
@@ -1531,11 +1353,6 @@
     },
     "sendOnEnter": "Envia en prémer Retorn",
     "clearArchive": "Neteja l’arxiu",
-    "chatBackupDescription": "Els teus xats estan protegits amb una clau de recuperació. Assegura't de no perdre-la.",
-    "@chatBackupDescription": {
-        "type": "String",
-        "placeholders": {}
-    },
     "autoplayImages": "Reprodueix automàticament enganxines i emoticones animades",
     "@autoplayImages": {
         "type": "String",
@@ -1548,11 +1365,6 @@
     },
     "blocked": "Blocat",
     "@blocked": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "everythingReady": "Tot és a punt!",
-    "@everythingReady": {
         "type": "String",
         "placeholders": {}
     },
@@ -1596,12 +1408,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "extremeOffensive": "Extremadament ofensiu",
-    "@extremeOffensive": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "yourChatBackupHasBeenSetUp": "S’ha configurat la còpia de seguretat del xat.",
     "contentHasBeenReported": "El contingut s’ha denunciat als administradors del servidor",
     "@contentHasBeenReported": {
         "type": "String",
@@ -1653,11 +1459,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "transferFromAnotherDevice": "Transfereix des d’un altre dispositiu",
-    "@transferFromAnotherDevice": {
-        "type": "String",
-        "placeholders": {}
-    },
     "whoCanPerformWhichAction": "Qui pot efectuar quina acció",
     "@whoCanPerformWhichAction": {
         "type": "String",
@@ -1665,11 +1466,6 @@
     },
     "whyDoYouWantToReportThis": "Per què voleu denunciar això?",
     "@whyDoYouWantToReportThis": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "wipeChatBackup": "Voleu suprimir la còpia de seguretat dels xats per a crear una clau de recuperació nova?",
-    "@wipeChatBackup": {
         "type": "String",
         "placeholders": {}
     },
@@ -1728,16 +1524,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "showPassword": "Mostra la contrasenya",
-    "@showPassword": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "spaceIsPublic": "L’espai és públic",
-    "@spaceIsPublic": {
-        "type": "String",
-        "placeholders": {}
-    },
     "scanQrCode": "Escaneja un codi QR",
     "obtainingLocation": "S’està obtenint la ubicació…",
     "@obtainingLocation": {
@@ -1771,17 +1557,12 @@
             }
         }
     },
-    "howOffensiveIsThisContent": "Com d’ofensiu és aquest contingut?",
-    "@howOffensiveIsThisContent": {
-        "type": "String",
-        "placeholders": {}
-    },
     "commandHint_clearcache": "Neteja la memòria cau",
     "@commandHint_clearcache": {
         "type": "String",
         "description": "Usage hint for the command /clearcache"
     },
-    "commandHint_join": "Uneix-te a la sala",
+    "commandHint_join": "Uneix-te a la sala indicada",
     "@commandHint_join": {
         "type": "String",
         "description": "Usage hint for the command /join"
@@ -1855,7 +1636,6 @@
     },
     "jumpToLastReadMessage": "Salta a l'últim missatge llegit",
     "commandHint_cuddle": "Envia una carícia",
-    "dismiss": "Ignora-ho",
     "reportErrorDescription": "😭 Oh no. Hi ha hagut algun error. Si vols, pots informar d'aquest bug a l'equip de desenvolupament.",
     "removeYourAvatar": "Esborra el teu avatar",
     "@removeYourAvatar": {
@@ -1863,10 +1643,8 @@
         "placeholders": {}
     },
     "unsupportedAndroidVersion": "Aquesta versió d'Android és incompatible",
-    "messageType": "Tipus de missatge",
     "oneClientLoggedOut": "Una de les teves aplicacions ha tancat la sessió",
     "setColorTheme": "Tria el color del tema:",
-    "allSpaces": "Tots els espais",
     "supposedMxid": "Això hauria de ser {mxid}",
     "@supposedMxid": {
         "type": "String",
@@ -1921,11 +1699,6 @@
     },
     "encryptThisChat": "Xifra aquest xat",
     "reopenChat": "Reobre el xat",
-    "inoffensive": "Inofensiu",
-    "@inoffensive": {
-        "type": "String",
-        "placeholders": {}
-    },
     "addToBundle": "Afegeix al pquet",
     "countFiles": "{count} arxius",
     "@countFiles": {
@@ -1949,13 +1722,7 @@
     "chatPermissions": "Permisos del xat",
     "sender": "Remitent",
     "storeInAndroidKeystore": "Desa en la Android KeyStore",
-    "offensive": "Ofensiu",
-    "@offensive": {
-        "type": "String",
-        "placeholders": {}
-    },
     "makeAdminDescription": "Un cop hagis fet admin aquesta persona ja no podràs desfer-ho, ja que llavors tindrà els mateixos permisos que tu.",
-    "saveKeyManuallyDescription": "Per desar aquesta clau manualment, pica l'eina de compartir o copia-la al porta-retalls.",
     "editBundlesForAccount": "Edita paquets per aquest compte",
     "whyIsThisMessageEncrypted": "Per què no es pot llegir aquest missatge?",
     "setChatDescription": "Posa una descripció de xat",
@@ -1971,28 +1738,17 @@
             }
         }
     },
-    "videoCallsBetaWarning": "Tingues en compte que les trucades de vídeo estan encara en beta. Pot ser que no funcioni bé o que falli en alguna plataforma.",
     "participant": "Participant",
     "@participant": {
         "type": "String",
         "placeholders": {}
     },
     "fileIsTooBigForServer": "No s'ha pogut enviar! El servidor només accepta adjunts de fins a {max}.",
-    "homeserver": "Servidor",
     "readUpToHere": "Llegit fins aquí",
-    "start": "Comença",
-    "register": "Registra't",
-    "@register": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "unlockOldMessages": "Desbloqueja els missatges antics",
     "optionalRedactReason": "(Opcional) El motiu per estripar el missatge...",
     "dehydrate": "Exporta la sessió i neteja el dispositiu",
     "archiveRoomDescription": "Aquest xat serà arxivat. Els altres contactes del grup ho veuran com si haguessis abandonat el xat.",
     "exportEmotePack": "Exporta com un pack Emote en .zip",
-    "experimentalVideoCalls": "Trucades de vídeo experimentals",
-    "pleaseEnterRecoveryKeyDescription": "Per desbloquejar els missatges antics, introdueix la clau de recuperació que vas generar en una sessió anterior. La clau de recuperació NO és la teva contrasenya.",
     "openInMaps": "Obre als mapes",
     "@openInMaps": {
         "type": "String",
@@ -2038,12 +1794,9 @@
         }
     },
     "redactMessageDescription": "S'estriparà el missatge per a totser d'aquesta conversa. Aquesta acció és irreversible.",
-    "recoveryKey": "Clau de recuperació",
     "invalidInput": "L'entrada no és vàlida!",
     "doNotShowAgain": "No ho tornis a mostrar",
     "report": "informa",
-    "serverRequiresEmail": "Aquest servidor necessita validar la teva adreça per registrar-t'hi.",
-    "screenSharingTitle": "compartició de pantalla",
     "googlyEyesContent": "{senderName} t'ha enviat un parell d'ulls",
     "@googlyEyesContent": {
         "type": "String",
@@ -2077,7 +1830,6 @@
     "openLinkInBrowser": "Obre l'enllaç en un navegador",
     "messageInfo": "Informació del missatge",
     "disableEncryptionWarning": "Per motius de seguretat, un cop activat, no es pot desactivar el xifratge.",
-    "directChat": "Xat directe",
     "wrongPinEntered": "Pin incorrecte! Torna-ho a provar en {seconds} segons...",
     "@wrongPinEntered": {
         "type": "String",
@@ -2089,8 +1841,6 @@
     },
     "sendTypingNotifications": "Envia notificacions d'escriptura",
     "inviteGroupChat": "📨 Invitació de grup",
-    "foregroundServiceRunning": "Aquesta notificació apareix quan el servei de primer pla està corrent.",
-    "voiceCall": "Videotrucada",
     "commandHint_unban": "Aixeca el veto a aquesti usuàriï per aquesta sala",
     "@commandHint_unban": {
         "type": "String",
@@ -2114,7 +1864,6 @@
     "users": "Usuàrïis",
     "openGallery": "Obre la galeria",
     "chatDescriptionHasBeenChanged": "Ha canviat la descripció del xat",
-    "newGroup": "Grup nou",
     "bundleName": "Nom del paquet",
     "removeFromSpace": "Esborra de l'espai",
     "roomUpgradeDescription": "El xat serà recreat amb una versió de sala nova. Totis lis participants seran notificadis que han de canviar al nou xat. Pots llegir més sobre les versions de sala a https://spec.matrix.org/latest/rooms/",
@@ -2143,7 +1892,6 @@
     "sorryThatsNotPossible": "Aquesta acció no és possible",
     "shareInviteLink": "Comparteix un enllaç d'invitació",
     "commandHint_markasdm": "Marca com a conversa directa la sala amb aquesta ID de Matrix",
-    "recoveryKeyLost": "Que has perdut la clau de recuperació?",
     "cuddleContent": "{senderName} et fa una carícia",
     "@cuddleContent": {
         "type": "String",
@@ -2153,7 +1901,6 @@
             }
         }
     },
-    "deviceKeys": "Claus del dispositiu:",
     "emoteKeyboardNoRecents": "Els últims emotes usats apareixeran aquí...",
     "@emoteKeyboardNoRecents": {
         "type": "String",
@@ -2188,26 +1935,19 @@
     "time": "Temps",
     "custom": "Personalitzat",
     "noBackupWarning": "Compte! Si no actives la còpia de seguretat dels xats, perdràs accés als teus missatges xifrats. És molt recomanable activar-ho abans de tancar la sessió.",
-    "storeInSecureStorageDescription": "Desa la clau de recuperació en l'emmagatzematge segur d'aquest dispositiu.",
-    "openChat": "Obre el xat",
     "kickUserDescription": "Li usuàrïi ha estat expulsadi però no vetadi. Als xats públics, pot tornar-hi a entrar en qualsevol moment.",
     "importNow": "Importa-ho ara",
     "pinMessage": "Fixa a la sala",
     "invite": "Convida",
-    "enableMultiAccounts": "(Beta) Activa multi-compte en aquest dispositiu",
     "unsupportedAndroidVersionLong": "Aquesta funcionalitat només funciona amb versions d'Android més noves.",
     "storeSecurlyOnThisDevice": "Desa de forma segura en aquest dispositiu",
-    "screenSharingDetail": "Estàs compartint la teva pantalla a FluffyChat",
-    "placeCall": "Truca",
     "block": "Bloca",
     "blockUsername": "Ignora aquesti usuàrïi",
     "blockedUsers": "Usuàrïis blocadis",
     "blockListDescription": "Pots bloquejar usuàrïis que et molestin. No rebràs missatges seus ni invitacions de part seva a cap sala.",
     "pleaseChooseAStrongPassword": "Tria una contrasenya forta",
     "groupName": "Nom del grup",
-    "createGroupAndInviteUsers": "Crea un grup i convida-hi usuàrïis",
     "wrongRecoveryKey": "Malauradament, aquesta clau de recuperació no és la correcta.",
-    "transparent": "Transparent",
     "sendReadReceiptsDescription": "Lis altris participants d'un xat poden veure quan has llegit un missatge.",
     "yourGlobalUserIdIs": "La teva ID global és: ",
     "commandHint_sendraw": "Envia un json pelat",
@@ -2231,7 +1971,6 @@
     "verifyOtherUser": "🔐 Verifica uni altri usuàrïi",
     "verifyOtherDevice": "🔐 Verifica un altre dispositiu",
     "initAppError": "S'ha produït un error mentre s'inicialitzava l'aplicació",
-    "hidePresences": "Amagar la llista de Status?",
     "noUsersFoundWithQuery": "No s'ha trobat cap usuàrïi amb \"{query}\". Revisa si ho has escrit malament.",
     "@noUsersFoundWithQuery": {
         "type": "String",
@@ -2244,7 +1983,6 @@
     "leaveEmptyToClearStatus": "Per esborrar el teu estat, deixa-ho en blanc.",
     "select": "Tria",
     "searchForUsers": "Cerca @usuariïs...",
-    "addChatOrSubSpace": "Afegeix un xat o un subespai",
     "sendReadReceipts": "Envia informes de tecleig",
     "sendTypingNotificationsDescription": "Lis altris participants d'un xat poden veure quan estàs teclejant un missatge nou.",
     "incomingMessages": "Missatge d'entrada",
@@ -2286,7 +2024,6 @@
     },
     "nothingFound": "No s'ha trobat res...",
     "searchChatsRooms": "Cerca #sales, @usuariïs...",
-    "groupCanBeFoundViaSearch": "El grup es pot trobar per la cerca general",
     "databaseMigrationBody": "Espereu un moment, si us plau.",
     "passwordsDoNotMatch": "Les contrasenyes no coincideixen",
     "passwordIsWrong": "La contrasenya introduïda és incorrecta",
@@ -2325,34 +2062,14 @@
             }
         }
     },
-    "presencesToggle": "Mostra els missatges d'estat d'altres usuàrïis",
-    "@presencesToggle": {
-        "type": "String",
-        "placeholders": {}
-    },
     "stickers": "Enganxines",
     "discover": "Descobreix",
     "commandHint_ignore": "Ignora el compte de matrix especificat",
     "commandHint_unignore": "Deixa d'ignorar el compt de matrix especificat",
     "sendCanceled": "S'ha canceŀlat l'enviament",
     "noChatsFoundHere": "Encara no hi ha xats. Obre una conversa amb algú picant al botó de sota. ⤵️",
-    "invitedBy": "📩 Convidadi per {user}",
-    "@invitedBy": {
-        "placeholders": {
-            "user": {
-                "type": "String"
-            }
-        }
-    },
     "knock": "Pica",
     "knocking": "S'està picant",
-    "restricted": "Restringit",
-    "knockRestricted": "No es pot picar a la porta",
-    "goToSpace": "Ves a l'espai {space}",
-    "@goToSpace": {
-        "type": "String",
-        "space": {}
-    },
     "adminLevel": "{level} - Admin",
     "@adminLevel": {
         "type": "String",
@@ -2391,10 +2108,8 @@
     "accessAndVisibilityDescription": "Qui pot entrar a aquesta conversa i com pot ser descoberta.",
     "customEmojisAndStickers": "Emojis i stickers propis",
     "accessAndVisibility": "Accés i visibilitat",
-    "calls": "Trucades",
     "hideRedactedMessages": "Amaga els missatges estripats",
     "hideInvalidOrUnknownMessageFormats": "Amaga els missatges que tinguin un format desconegut",
-    "overview": "Resum",
     "passwordRecoverySettings": "Recuperació de contrasenya",
     "gallery": "Galeria",
     "noDatabaseEncryption": "No es pot xifrar la base de dades en aquesta plataforma",
@@ -2421,10 +2136,6 @@
                 "type": "String"
             }
         }
-    },
-    "alwaysUse24HourFormat": "true",
-    "@alwaysUse24HourFormat": {
-        "description": "Set to true to always display time of day in 24 hour format."
     },
     "appLockDescription": "Bloca l'app amb un pin quan no la facis servir",
     "swipeRightToLeftToReply": "Llisca de dreta esquerra per respondre",
@@ -2455,7 +2166,6 @@
     "noMoreChatsFound": "No hi ha més xats...",
     "space": "Espai",
     "unread": "Sense llegir",
-    "spaces": "Espais",
     "chatCanBeDiscoveredViaSearchOnServer": "El xat es pot descobrir amb la cerca de {server}",
     "@chatCanBeDiscoveredViaSearchOnServer": {
         "type": "String",
@@ -2466,8 +2176,6 @@
         }
     },
     "calculatingFileSize": "S'està calculant la mida de l'arxiu...",
-    "prepareSendingAttachment": "S'està preparant per enviar l'adjunt...",
-    "generatingVideoThumbnail": "S'està generant la miniatura del vídeo...",
     "noticeChatBackupDeviceVerification": "Nota: quan connectes tots els dispositius al backup del xat, es verifiquen automàticament.",
     "continueText": "Continua",
     "strikeThrough": "Text ratllat",
@@ -2483,31 +2191,7 @@
             }
         }
     },
-    "sendingAttachment": "S'està enviant l'adjunt...",
-    "compressVideo": "S'està comprimint el vídeo...",
-    "sendingAttachmentCountOfCount": "S'està enviant l'adjunt {index} de {length}...",
-    "@sendingAttachmentCountOfCount": {
-        "type": "integer",
-        "placeholders": {
-            "index": {
-                "type": "int"
-            },
-            "length": {
-                "type": "int"
-            }
-        }
-    },
-    "serverLimitReached": "S'ha arribat al límit del servidor! Esperant {seconds} segons...",
-    "@serverLimitReached": {
-        "type": "integer",
-        "placeholders": {
-            "seconds": {
-                "type": "int"
-            }
-        }
-    },
     "oneOfYourDevicesIsNotVerified": "Un dels teus dispositius no està verificat",
-    "welcomeText": "Hola hola! 👋 Això és FluffyChat. Pots iniciar sessió en qualsevol servidor compatible amb https://matrix.org. I llavors xatejar amb qualsevol. És una xarxa enorme de missatgeria descentralitzada !",
     "blur": "Difumina:",
     "opacity": "Opacitat:",
     "manageAccount": "Gestiona el compte",
@@ -2625,7 +2309,6 @@
     "optionalMessage": "(Opcional) missatge...",
     "enterNewChat": "Entra al nou xat",
     "notSupportedOnThisDevice": "No suportat en aquest dispositiu",
-    "ignoreUser": "Ignora l'usuàriï",
     "changedTheChatDescription": "{username} ha canviat la descripció del xat",
     "changedTheChatName": "{username} ha canviat el nom del xat",
     "checkList": "Llista de tasques",
@@ -2691,16 +2374,6 @@
             }
         }
     },
-    "startedAPoll": "{username} ha creat una enquesta.",
-    "@startedAPoll": {
-        "type": "String",
-        "placeholders": {
-            "username": {
-                "type": "String"
-            }
-        }
-    },
-    "poll": "Enquesta",
     "startPoll": "Comença una enquesta",
     "endPoll": "Acaba l'enquesta",
     "answersVisible": "Respostes visibles",
@@ -2741,8 +2414,6 @@
     "attribution": "Atribució",
     "skipChatBackup": "Omet la còpia de seguretat del xat",
     "skipChatBackupWarning": "N'estàs seguri? Si no actives la còpia de seguretat pots perdre accés als teus missatges si canvies de dispositiu.",
-    "loadingMessages": "S'estan carregant més missatges",
-    "setupChatBackup": "Activa la còpia de seguretat del xat",
     "noMoreResultsFound": "No s'han trobat més resultats",
     "chatSearchedUntil": "S'ha cercat fins a {time}",
     "@chatSearchedUntil": {
@@ -2754,7 +2425,7 @@
         }
     },
     "federationBaseUrl": "URL base de federació",
-    "clientWellKnownInformation": "Informació de",
+    "clientWellKnownInformation": "Informació coneguda del client:",
     "baseUrl": "URL base",
     "identityServer": "Servidor d'identitats:",
     "versionWithNumber": "Versió: {version}",
@@ -2773,6 +2444,26 @@
     "createNewAccount": "Crea un compte nou",
     "signUpGreeting": "El FluffyChat és descentralitzat! Tria un servidor on vulguis crear-t'hi un compte, i som-hi!",
     "signInGreeting": "Si ja tens un compte a Matrix, benvingudi! Tria el teu servidor i inicia-hi sessió.",
-    "appIntro": "Pots xatejar amb lis tevis amiguis amb Fluffychat. És una app de missatgeria [matrix] descentralitzada! Llegeix-ne més a https://matrix.org si vols, o inicia sessió.",
-    "theProcessWasCanceled": "S'ha canceŀlat el procés."
+    "theProcessWasCanceled": "S'ha canceŀlat el procés.",
+    "searchOrEnterHomeserverAddress": "Cerca o introdueix l'adreça del teu servidor",
+    "matrixId": "ID de Matrix",
+    "setPowerLevel": "Concedeix permisos",
+    "makeModerator": "Fes moderadori",
+    "makeAdmin": "Fes admin",
+    "removeModeratorRights": "Treu els drets de moderadori",
+    "removeAdminRights": "Treu els drets d'admin",
+    "powerLevel": "Nivell de permisos",
+    "setPowerLevelDescription": "Els nivells de permisos defineixen què pot fer uni membre d'aquesta sala, i es defineix per un número entre 0 i 100.",
+    "owner": "Propietàriï",
+    "mute": "Silencia",
+    "@mute": {
+        "description": "This should be a very short string because there is not much space in the button!"
+    },
+    "createNewChat": "Crea un nou xat",
+    "reset": "Reseteja",
+    "supportFluffyChat": "Dona suport a FluffyChat",
+    "support": "Aporta",
+    "setLowPriority": "Estableix una prioritat baixa",
+    "unsetLowPriority": "Restableix la prioritat",
+    "playSoundOnNotification": "Notificacions sonores"
 }

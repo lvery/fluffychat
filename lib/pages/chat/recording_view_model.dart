@@ -1,20 +1,24 @@
+// SPDX-FileCopyrightText: 2019-Present Christian Kußowski
+// SPDX-FileCopyrightText: 2019-Present Contributors to FluffyChat
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 import 'dart:async';
 
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
-
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:device_info_plus/device_info_plus.dart';
+import 'package:fluffychat/config/setting_keys.dart';
+import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/utils/platform_infos.dart';
+import 'package:fluffychat/widgets/adaptive_dialogs/show_ok_cancel_alert_dialog.dart';
+import 'package:flutter/foundation.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:matrix/matrix.dart';
 import 'package:path/path.dart' as path_lib;
 import 'package:path_provider/path_provider.dart';
 import 'package:record/record.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 
-import 'package:fluffychat/config/setting_keys.dart';
-import 'package:fluffychat/l10n/l10n.dart';
-import 'package:fluffychat/utils/platform_infos.dart';
-import 'package:fluffychat/widgets/adaptive_dialogs/show_ok_cancel_alert_dialog.dart';
 import 'events/audio_player.dart';
 
 class RecordingViewModel extends StatefulWidget {
@@ -30,8 +34,6 @@ class RecordingViewModelState extends State<RecordingViewModel> {
   Timer? _recorderSubscription;
   Duration duration = Duration.zero;
 
-  bool isSending = false;
-
   bool get isRecording => _audioRecorder != null;
 
   AudioRecorder? _audioRecorder;
@@ -45,6 +47,7 @@ class RecordingViewModelState extends State<RecordingViewModel> {
     room.client.getConfig(); // Preload server file configuration.
     if (PlatformInfos.isAndroid) {
       final info = await DeviceInfoPlugin().androidInfo;
+      if (!mounted) return;
       if (info.version.sdkInt < 19) {
         showOkAlertDialog(
           context: context,
@@ -62,13 +65,12 @@ class RecordingViewModelState extends State<RecordingViewModel> {
 
     try {
       final codec =
-          !PlatformInfos
-                  .isIOS && // Blocked by https://github.com/llfbandit/record/issues/560
-              await audioRecorder.isEncoderSupported(AudioEncoder.opus)
+          await audioRecorder.isEncoderSupported(AudioEncoder.opus) &&
+              !(PlatformInfos.isMacOS || PlatformInfos.isIOS)
           ? AudioEncoder.opus
           : AudioEncoder.aacLc;
       fileName =
-          'recording${DateTime.now().microsecondsSinceEpoch}.${codec.fileExtension}';
+          'voice_message_${DateTime.now().millisecondsSinceEpoch}.${codec.fileExtension}';
       String? path;
       if (!kIsWeb) {
         final tempDir = await getTemporaryDirectory();
@@ -77,6 +79,7 @@ class RecordingViewModelState extends State<RecordingViewModel> {
 
       final result = await audioRecorder.hasPermission();
       if (result != true) {
+        if (!mounted) return;
         showOkAlertDialog(
           context: context,
           title: L10n.of(context).oopsSomethingWentWrong,
@@ -98,10 +101,12 @@ class RecordingViewModelState extends State<RecordingViewModel> {
         ),
         path: path ?? '',
       );
+      if (!mounted) return;
       setState(() => duration = Duration.zero);
       _subscribe();
     } catch (e, s) {
       Logs().w('Unable to start voice message recording', e, s);
+      if (!mounted) return;
       showOkAlertDialog(
         context: context,
         title: L10n.of(context).oopsSomethingWentWrong,
@@ -137,7 +142,7 @@ class RecordingViewModelState extends State<RecordingViewModel> {
     _recorderSubscription?.cancel();
     _audioRecorder?.stop();
     _audioRecorder = null;
-    isSending = false;
+
     fileName = null;
     duration = Duration.zero;
     amplitudeTimeline.clear();
@@ -169,7 +174,7 @@ class RecordingViewModelState extends State<RecordingViewModel> {
       String path,
       int duration,
       List<int> waveform,
-      String? fileName,
+      String fileName,
     )
     onSend,
   ) async {
@@ -186,18 +191,7 @@ class RecordingViewModelState extends State<RecordingViewModel> {
       waveform.add((amplitudeTimeline[i] / 100 * 1024).round());
     }
 
-    setState(() {
-      isSending = true;
-    });
-    try {
-      await onSend(path, duration.inMilliseconds, waveform, fileName);
-    } catch (e, s) {
-      Logs().e('Unable to send voice message', e, s);
-      setState(() {
-        isSending = false;
-      });
-      return;
-    }
+    onSend(path, duration.inMilliseconds, waveform, fileName!);
 
     cancel();
   }

@@ -1,9 +1,4 @@
 {
-    "showPassword": "Rādīt paroli",
-    "@showPassword": {
-        "type": "String",
-        "placeholders": {}
-    },
     "hugContent": "{senderName} apskauj Tevi",
     "@hugContent": {
         "type": "String",
@@ -45,12 +40,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "dismiss": "Atmest",
-    "unknownDevice": "Nezināma ierīce",
-    "@unknownDevice": {
-        "type": "String",
-        "placeholders": {}
-    },
     "emoteShortcode": "Emocijas īskods",
     "@emoteShortcode": {
         "type": "String",
@@ -67,11 +56,6 @@
         "placeholders": {}
     },
     "reportErrorDescription": "😭 Ak nē! Kaut kas nogāja greizi. Ja ir vēlēšanas, par šo nepilnību var ziņot izstrādātājiem.",
-    "directChats": "Tiešās tērzēšanas",
-    "@directChats": {
-        "type": "String",
-        "placeholders": {}
-    },
     "inviteContactToGroup": "Uzaicināt kontaktpersonu {groupName}",
     "@inviteContactToGroup": {
         "type": "String",
@@ -108,11 +92,6 @@
         "placeholders": {}
     },
     "unsupportedAndroidVersion": "Neatbalstīta Android versija",
-    "device": "Ierīce",
-    "@device": {
-        "type": "String",
-        "placeholders": {}
-    },
     "blockDevice": "Liegt ierīci",
     "@blockDevice": {
         "type": "String",
@@ -133,7 +112,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "messageType": "Ziņas veids",
     "oneClientLoggedOut": "Viens no klientiem ir atteicies",
     "unsupportedAndroidVersionLong": "Šai iespējai ir nepieciešama jaunāka Android versija. Lūgums pārbaudīt atjauninājumus vai Lineage OS atbalstu.",
     "kicked": "👞 {username} izmeta {targetName}",
@@ -147,12 +125,6 @@
                 "type": "String"
             }
         }
-    },
-    "title": "FluffyChat",
-    "@title": {
-        "description": "Title for the application",
-        "type": "String",
-        "placeholders": {}
     },
     "changeTheNameOfTheGroup": "Mainīt kopas nosaukumu",
     "@changeTheNameOfTheGroup": {
@@ -180,11 +152,6 @@
     },
     "newVerificationRequest": "Jauns apliecināšanas pieprasījums.",
     "@newVerificationRequest": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "requestPermission": "Pieprasīt atļauju",
-    "@requestPermission": {
         "type": "String",
         "placeholders": {}
     },
@@ -230,7 +197,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "allSpaces": "Visas vietas",
     "supposedMxid": "Tam būtu jābūt {mxid}",
     "@supposedMxid": {
         "type": "String",
@@ -259,11 +225,6 @@
                 "type": "String"
             }
         }
-    },
-    "videoCall": "Videozvans",
-    "@videoCall": {
-        "type": "String",
-        "placeholders": {}
     },
     "youAcceptedTheInvitation": "👍 Tu pieņēmi uzaicinājumu",
     "banFromChat": "Izslēgt no tērzēšanas",
@@ -357,25 +318,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "id": "Id",
-    "@id": {
-        "type": "String",
-        "placeholders": {}
-    },
     "removeDevicesDescription": "Tu tiksi izrakstīts no šīs ierīces un vairs nevarēsi saņemt ziņas.",
-    "changedTheChatDescriptionTo": "{username} nomainīja tērzēšanas aprakstu uz '{description}'",
-    "@changedTheChatDescriptionTo": {
-        "type": "String",
-        "placeholders": {
-            "username": {
-                "type": "String"
-            },
-            "description": {
-                "type": "String"
-            }
-        }
-    },
-    "countParticipants": "{count} dalībnieki",
+    "countParticipants": "{count, plural, zero{{count} dalībnieku} one{{count} dalībnieks} other{{count} dalībnieki}}",
     "@countParticipants": {
         "type": "String",
         "placeholders": {
@@ -385,7 +329,7 @@
         }
     },
     "tryAgain": "Jāmēģina vēlreiz",
-    "areGuestsAllowedToJoin": "Vai vieslietotājiem ir ļauts pievienoties",
+    "areGuestsAllowedToJoin": "Vai vieslietotāji drīkst pievienoties?",
     "@areGuestsAllowedToJoin": {
         "type": "String",
         "placeholders": {}
@@ -427,11 +371,6 @@
         "placeholders": {}
     },
     "sendOnEnter": "Nosūtīt ar Enter",
-    "pickImage": "Izvēlēties attēlu",
-    "@pickImage": {
-        "type": "String",
-        "placeholders": {}
-    },
     "answeredTheCall": "{senderName} atbildēja uz zvanu",
     "@answeredTheCall": {
         "type": "String",
@@ -458,7 +397,7 @@
         "placeholders": {}
     },
     "link": "Saite",
-    "newSpaceDescription": "Vietas ļauj apvienot tērzēšanas un būvēt privātas vai publiskas kopienas.",
+    "newSpaceDescription": "Vietas ļauj apvienot tērzēšanas un veidot privātas vai publiskas kopienas.",
     "chatDescription": "Tērzēšanas apraksts",
     "next": "Nākamais",
     "@next": {
@@ -485,16 +424,6 @@
         "placeholders": {}
     },
     "encryptThisChat": "Šifrēt šo tērzēšanu",
-    "fileName": "Datnes nosaukums",
-    "@fileName": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "unavailable": "Nav pieejams",
-    "@unavailable": {
-        "type": "String",
-        "placeholders": {}
-    },
     "publicRooms": "Publiskas istabas",
     "@publicRooms": {
         "type": "String",
@@ -531,11 +460,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "inoffensive": "Nav aizskarošs",
-    "@inoffensive": {
-        "type": "String",
-        "placeholders": {}
-    },
     "unpin": "Atspraust",
     "@unpin": {
         "type": "String",
@@ -544,11 +468,6 @@
     "addToBundle": "Pievienot komplektam",
     "reportMessage": "Ziņot par ziņu",
     "@reportMessage": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "spaceIsPublic": "Vieta ir publiska",
-    "@spaceIsPublic": {
         "type": "String",
         "placeholders": {}
     },
@@ -645,11 +564,6 @@
             }
         }
     },
-    "wipeChatBackup": "Notīrīt tērzēšanu rezerves kopiju, lai izveidotu jaunu atkopes atslēgu?",
-    "@wipeChatBackup": {
-        "type": "String",
-        "placeholders": {}
-    },
     "cantOpenUri": "Nevar atvērt adresi {uri}",
     "@cantOpenUri": {
         "type": "String",
@@ -661,16 +575,6 @@
     },
     "sender": "Sūtītājs",
     "storeInAndroidKeystore": "Glabāt Android KeyStore",
-    "hideRedactedEvents": "Paslēpt labošanas notikumus",
-    "@hideRedactedEvents": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "online": "Tiešsaistē",
-    "@online": {
-        "type": "String",
-        "placeholders": {}
-    },
     "lastActiveAgo": "Pēdējoreiz tiešsaistē: {localizedTimeShort}",
     "@lastActiveAgo": {
         "type": "String",
@@ -697,16 +601,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "offensive": "Aizskarošs",
-    "@offensive": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "needPantalaimonWarning": "Lūgums ņemt vērā, ka pagaidām ir nepieciešams Pantalaimon, lai izmantotu pilnīgu šifrēšanu.",
-    "@needPantalaimonWarning": {
-        "type": "String",
-        "placeholders": {}
-    },
     "makeAdminDescription": "Tiklīdz šis lietotājs tiks padarīts par pārvaldītāju, to vairs nevarēs atdarīt, jo tad tam būs tādas pašas atļaujas kā Tev.",
     "edit": "Labot",
     "@edit": {
@@ -728,18 +622,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "transferFromAnotherDevice": "Pārnest no citas ierīces",
-    "@transferFromAnotherDevice": {
-        "type": "String",
-        "placeholders": {}
-    },
     "passwordHasBeenChanged": "Parole tikai nomainīta",
     "@passwordHasBeenChanged": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "pushRules": "Pašpiegādes nosacījumi",
-    "@pushRules": {
         "type": "String",
         "placeholders": {}
     },
@@ -755,12 +639,6 @@
     },
     "copy": "Ievietot starpliktuvē",
     "@copy": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "saveKeyManuallyDescription": "Šo atslēgu var pašrocīgi saglabāt ar sistēmas kopīgošanas dialogloga vai starpliktuves izsaukšanu.",
-    "none": "Neviens",
-    "@none": {
         "type": "String",
         "placeholders": {}
     },
@@ -814,7 +692,6 @@
         "placeholders": {}
     },
     "storeSecurlyOnThisDevice": "Droši uzglabāt šajā ierīcē",
-    "yourChatBackupHasBeenSetUp": "Tērzēšanu rezerves kopēšana iestatīta.",
     "chatBackup": "Tērzēšanu rezerves kopēšana",
     "@chatBackup": {
         "type": "String",
@@ -834,7 +711,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "videoCallsBetaWarning": "Lūgums ņemt vērā, ka video zvani pašreiz ir beta stāvoklī. Tie visās platformās var nedarboties kā paredzēs vai pat nedarboties vispār.",
     "unmuteChat": "Atcelt tērzēšanas apklusināšanu",
     "@unmuteChat": {
         "type": "String",
@@ -873,7 +749,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "logInTo": "PIeteikties {homeserver}",
+    "logInTo": "Pieteikties {homeserver}",
     "@logInTo": {
         "type": "String",
         "placeholders": {
@@ -887,11 +763,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "username": "Lietotājvārds",
-    "@username": {
-        "type": "String",
-        "placeholders": {}
-    },
     "changedTheRoomAliases": "{username} nomainīja istabas aizstājvārdus",
     "@changedTheRoomAliases": {
         "type": "String",
@@ -902,7 +773,6 @@
         }
     },
     "fileIsTooBigForServer": "Nevar nosūtīt. Serveris nodrošina pielikums līdz {max}.",
-    "homeserver": "Mājasserveris",
     "help": "Palīdzība",
     "@help": {
         "type": "String",
@@ -961,23 +831,11 @@
         "placeholders": {}
     },
     "readUpToHere": "Izlasīts līdz šejienei",
-    "start": "Uzsākt",
     "downloadFile": "Lejupielādēt datni",
     "@downloadFile": {
         "type": "String",
         "placeholders": {}
     },
-    "deviceId": "Ierīces Id",
-    "@deviceId": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "register": "Reģistrēties",
-    "@register": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "unlockOldMessages": "Atslēgt vecās ziņas",
     "changedTheJoinRulesTo": "{username} nomainīja pievienošanās nosacījumus uz {joinRules}",
     "@changedTheJoinRulesTo": {
         "type": "String",
@@ -989,11 +847,6 @@
                 "type": "String"
             }
         }
-    },
-    "recording": "Ieraksta",
-    "@recording": {
-        "type": "String",
-        "placeholders": {}
     },
     "changedTheChatPermissions": "{username} nomainīja tērzēšanas atļaujas",
     "@changedTheChatPermissions": {
@@ -1093,18 +946,6 @@
     },
     "archiveRoomDescription": "Tērzēšana tiks pārvietota uz arhīvu. Citi lietotāji redzēs, ka pameti tērzēšanu.",
     "exportEmotePack": "Izgūt emociju paku kā .zip",
-    "changedTheChatNameTo": "{username} nomainīja tērzēšanas nosaukumu uz '{chatname}'",
-    "@changedTheChatNameTo": {
-        "type": "String",
-        "placeholders": {
-            "username": {
-                "type": "String"
-            },
-            "chatname": {
-                "type": "String"
-            }
-        }
-    },
     "account": "Konts",
     "@account": {
         "type": "String",
@@ -1128,16 +969,6 @@
     "@locationDisabledNotice": {
         "type": "String",
         "placeholders": {}
-    },
-    "placeCall": "Veikt zvanu",
-    "removedBy": "Noņēma {username}",
-    "@removedBy": {
-        "type": "String",
-        "placeholders": {
-            "username": {
-                "type": "String"
-            }
-        }
     },
     "changedTheRoomInvitationLink": "{username} nomainīja uzaicinājuma saiti",
     "@changedTheRoomInvitationLink": {
@@ -1163,18 +994,11 @@
         "type": "String",
         "description": "Usage hint for the command /plain"
     },
-    "emoteSettings": "Emociju iestatījumi",
-    "@emoteSettings": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "experimentalVideoCalls": "Izmēģinājuma video zvani",
     "openCamera": "Atvērt kameru",
     "@openCamera": {
         "type": "String",
         "placeholders": {}
     },
-    "pleaseEnterRecoveryKeyDescription": "Lai atslēgtu savas vecās ziņas, lūgums ievadīt savu atkopes atslēgu, kas tika izveidota iepriekšējā sesijā. Atkopes atslēga NAV parole.",
     "guestsAreForbidden": "Viesi nav ļauti",
     "@guestsAreForbidden": {
         "type": "String",
@@ -1195,7 +1019,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "emoteExists": "Emocija jau pastāv.",
+    "emoteExists": "Emocija jau pastāv!",
     "@emoteExists": {
         "type": "String",
         "placeholders": {}
@@ -1212,7 +1036,7 @@
             }
         }
     },
-    "isTyping": "raksta…",
+    "isTyping": "raksta",
     "@isTyping": {
         "type": "String",
         "placeholders": {}
@@ -1278,11 +1102,6 @@
                 "type": "String"
             }
         }
-    },
-    "allChats": "Visas tērzēšanas",
-    "@allChats": {
-        "type": "String",
-        "placeholders": {}
     },
     "reportUser": "Ziņot par lietotāju",
     "sharedTheLocation": "{username} kopīgoja savu atrašanās vietu",
@@ -1368,7 +1187,6 @@
         "description": "State that {command} is not a valid /command."
     },
     "redactMessageDescription": "Ziņa tiks labota visiem šīs sarunas dalībniekiem. To nevar atdarīt.",
-    "recoveryKey": "Atkopes atslēga",
     "redactMessage": "Labot ziņu",
     "@redactMessage": {
         "type": "String",
@@ -1427,11 +1245,6 @@
         "type": "String",
         "description": "Usage hint for the command /myroomnick"
     },
-    "offline": "Bezsaistē",
-    "@offline": {
-        "type": "String",
-        "placeholders": {}
-    },
     "noPermission": "Nav atļaujas",
     "@noPermission": {
         "type": "String",
@@ -1458,11 +1271,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "groupIsPublic": "Kopa ir publiska",
-    "@groupIsPublic": {
-        "type": "String",
-        "placeholders": {}
-    },
     "verifyStart": "Uzsākt apliecināšanu",
     "@verifyStart": {
         "type": "String",
@@ -1474,18 +1282,6 @@
         "placeholders": {}
     },
     "unverified": "Neapliecināta",
-    "fluffychat": "FluffyChat",
-    "@fluffychat": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "howOffensiveIsThisContent": "Cik aizskarošs ir šis saturs?",
-    "@howOffensiveIsThisContent": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "serverRequiresEmail": "Šim serverim ir nepieciešams pārbaudīt Tavu e-pasta adresi reģistrācijai.",
-    "screenSharingTitle": "ekrāna kopīgošana",
     "sentCallInformations": "{senderName} nosūtīja informāciju par zvanu",
     "@sentCallInformations": {
         "type": "String",
@@ -1514,11 +1310,6 @@
     },
     "theyDontMatch": "Tās nesakrīt",
     "@theyDontMatch": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "youHaveBeenBannedFromThisChat": "Tev tika liegta piekļuve šai tērzēšanai",
-    "@youHaveBeenBannedFromThisChat": {
         "type": "String",
         "placeholders": {}
     },
@@ -1602,13 +1393,12 @@
     },
     "messageInfo": "Informācija par ziņu",
     "disableEncryptionWarning": "Drošības iemeslu dēļ tērzēšanā nevar atspējot šifrēšanu, ja tā ir pirms tam ir bijusi iespējota.",
-    "directChat": "Tiešā tērzēšana",
     "encryptionNotEnabled": "Šifrēšana nav iespējota",
     "@encryptionNotEnabled": {
         "type": "String",
         "placeholders": {}
     },
-    "wrongPinEntered": "Ievadīts nepareizs PIN. Lūgums mēģināt vēlreiz pēc {seconds} sekundēm...",
+    "wrongPinEntered": "Ievadīts nepareizs PIN. Jāmēģina vēlreiz pēc {seconds} sekundēm...",
     "@wrongPinEntered": {
         "type": "String",
         "placeholders": {
@@ -1629,13 +1419,11 @@
         "type": "String",
         "placeholders": {}
     },
-    "foregroundServiceRunning": "Šis paziņojums parādās, kad darbojas priekšplāna pakalpojums.",
     "enterAnEmailAddress": "Jāievada e-pasta adrese",
     "@enterAnEmailAddress": {
         "type": "String",
         "placeholders": {}
     },
-    "voiceCall": "Balss zvans",
     "commandHint_kick": "Noņemt norādīto lietotāju no šīs istabas",
     "@commandHint_kick": {
         "type": "String",
@@ -1723,7 +1511,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "newGroup": "Jauna kopa",
     "bundleName": "Komplekta nosaukums",
     "removeFromSpace": "Noņemt no vietas",
     "dateAndTimeOfDay": "{date}, {timeOfDay}",
@@ -1836,7 +1623,7 @@
         }
     },
     "sorryThatsNotPossible": "Atvaino! Tas nav iespējams",
-    "oopsSomethingWentWrong": "Ups! Kaut kas nogāja greizi…",
+    "oopsSomethingWentWrong": "Ak vai! Kaut kas nogāja greizi…",
     "@oopsSomethingWentWrong": {
         "type": "String",
         "placeholders": {}
@@ -1852,7 +1639,6 @@
     },
     "shareInviteLink": "Kopīgot uzaicinājuma saiti",
     "commandHint_markasdm": "Atzīmēt kā tiešo ziņu istabu norādītajam Matrix Id",
-    "recoveryKeyLost": "Pazaudēta atkopes atslēga?",
     "cuddleContent": "{senderName} samīļo Tevi",
     "@cuddleContent": {
         "type": "String",
@@ -1881,7 +1667,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "deviceKeys": "Ierīces atslēgas:",
     "waitingPartnerNumbers": "Gaida, līdz biedrs apstiprinās skaitļus…",
     "@waitingPartnerNumbers": {
         "type": "String",
@@ -1889,11 +1674,6 @@
     },
     "noGoogleServicesWarning": "Izskatās, ka Firebase mākoņziņojumapmaiņa nav pieejama šajā ierīcē. Lai joprojām saņemtu pašpiegādes paziņojumus, mēs iesakām uzstādīt ntfy. Ar ntfy vai citu UnifiedPush nodrošinātāju ir iespējams saņemt pašpiegādes paziņojumus drošā veidā. ntfy var lejupielādēt no Play Store vai F-Droid.",
     "@noGoogleServicesWarning": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "everythingReady": "Viss ir gatavs!",
-    "@everythingReady": {
         "type": "String",
         "placeholders": {}
     },
@@ -1947,20 +1727,6 @@
         "placeholders": {}
     },
     "youJoinedTheChat": "Tu pievienojies tērzēšanai",
-    "play": "Atskaņot {fileName}",
-    "@play": {
-        "type": "String",
-        "placeholders": {
-            "fileName": {
-                "type": "String"
-            }
-        }
-    },
-    "chatBackupDescription": "Ziņas ir aizsargātas ar atkopes atslēgu. Lūgums nodrošināt, ka tā netiek pazaudēta.",
-    "@chatBackupDescription": {
-        "type": "String",
-        "placeholders": {}
-    },
     "changeDeviceName": "Mainīt ierīces nosaukumu",
     "@changeDeviceName": {
         "type": "String",
@@ -2008,17 +1774,12 @@
         "type": "String",
         "placeholders": {}
     },
-    "extremeOffensive": "Īpaši aizskarošs",
-    "@extremeOffensive": {
-        "type": "String",
-        "placeholders": {}
-    },
     "editBlockedServers": "Labot liegtos serverus",
     "@editBlockedServers": {
         "type": "String",
         "placeholders": {}
     },
-    "oopsPushError": "Ups! Diemžēl atgadījās kļūda pašpiegādes paziņojumu iestatīšanas laikā.",
+    "oopsPushError": "Ak vai! Diemžēl atgadījās kļūda pašpiegādes paziņojumu iestatīšanas laikā.",
     "@oopsPushError": {
         "type": "String",
         "placeholders": {}
@@ -2052,11 +1813,6 @@
     },
     "visibleForEveryone": "Redzama visiem",
     "@visibleForEveryone": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "pleaseEnter4Digits": "Lūgums ievadīt 4 ciparus vai atstāt tukšu, lai atspējotu lietotnes slēgu.",
-    "@pleaseEnter4Digits": {
         "type": "String",
         "placeholders": {}
     },
@@ -2126,25 +1882,18 @@
         "type": "String",
         "placeholders": {}
     },
-    "verify": "Apliecināt",
-    "@verify": {
-        "type": "String",
-        "placeholders": {}
-    },
     "sendVideo": "Nosūtīt video",
     "@sendVideo": {
         "type": "String",
         "placeholders": {}
     },
-    "storeInSecureStorageDescription": "Glabāt atkopes atslēgu šīs ierīces drošajā krātuvē.",
-    "openChat": "Atvērt tērzēšanu",
     "kickUserDescription": "Lietotājs ir izmests no tērzēšanas, bet piekļuve nav liegta. Publiskās tērzēšanās lietotājs var atkārtoti pievienoties jebkurā laikā.",
     "sendAMessage": "Nosūtīt ziņu",
     "@sendAMessage": {
         "type": "String",
         "placeholders": {}
     },
-    "pin": "PIN",
+    "pin": "Piespraust",
     "@pin": {
         "type": "String",
         "placeholders": {}
@@ -2156,21 +1905,14 @@
         "placeholders": {}
     },
     "pinMessage": "Piespraust istabai",
-    "screenSharingDetail": "Tu kopīgo savu ekrānu FluffyChat",
     "muteChat": "Apklusināt tērzēšanu",
     "@muteChat": {
         "type": "String",
         "placeholders": {}
     },
     "invite": "Uzaicināt",
-    "enableMultiAccounts": "(BETA) Iespējot vairākus kontus šajā ierīcē",
     "anyoneCanJoin": "Ikviens var pievienoties",
     "@anyoneCanJoin": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "emotePacks": "Emociju pakas istabai",
-    "@emotePacks": {
         "type": "String",
         "placeholders": {}
     },
@@ -2191,22 +1933,17 @@
     "hideInvalidOrUnknownMessageFormats": "Paslēpt nederīgus vai nezināmus ziņu formātus",
     "blockUsername": "Neņemt vērā lietotājvārdu",
     "accessAndVisibility": "Piekļuve un redzamība",
-    "calls": "Zvani",
     "hideRedactedMessages": "Paslēpt labošanas ziņas",
     "hideRedactedMessagesBody": "Ja kāds labo ziņu, tā vairs nebūs redzama tērzēšanā.",
-    "blockListDescription": "Ir iespējams atslēgt traucējošus lietotājus. Nebūs iespējams saņem jebkādas ziņas vai uzaicinājumus uz istabām no lietotājiem, kas ir personīgajā izslēgšanas sarakstā.",
-    "overview": "Pārskats",
+    "blockListDescription": "Ir iespējams liegt traucējošus lietotājus. Nebūs iespējams saņem jebkādas ziņas vai uzaicinājumus uz istabām no lietotājiem, kas ir personīgajā liegumu sarakstā.",
     "wrongRecoveryKey": "Atvaino... Nešķiet, ka šī būtu pareiza atkopes atslēga.",
-    "block": "Izslēgt",
+    "block": "Liegt",
     "passwordRecoverySettings": "Paroles atkopes iestatījumi",
-    "blockedUsers": "Atslēgtie lietotāji",
-    "transparent": "Caurspīdīgs",
+    "blockedUsers": "Liegtie lietotāji",
     "searchForUsers": "Meklēt @lietotājus...",
     "pleaseEnterYourCurrentPassword": "Lūgums ievadīt savu pašreizējo paroli",
     "publicSpaces": "Publiskas vietas",
     "joinSpace": "Pievienoties vietai",
-    "createGroupAndInviteUsers": "Izveidot kopu un uzaicināt lietotājus",
-    "groupCanBeFoundViaSearch": "Kopu var atrast meklēšanā",
     "commandHint_sendraw": "Nosūtīt neapstrādātu JSON",
     "newPassword": "Jauna parole",
     "sendReadReceipts": "Nosūtīt lasīšanas atskaites",
@@ -2270,7 +2007,6 @@
     "stickers": "Uzlīmes",
     "usersMustKnock": "Lietotājiem jāpieklauvē",
     "noOneCanJoin": "Neviens nevar pievienoties",
-    "hidePresences": "Paslēpt stāvokļu sarakstu?",
     "knocking": "Klauvē",
     "chatCanBeDiscoveredViaSearchOnServer": "Tērzēšana var tikt atklāta ar meklēšanu {server}",
     "@chatCanBeDiscoveredViaSearchOnServer": {
@@ -2297,11 +2033,6 @@
         }
     },
     "noDatabaseEncryption": "Šajā platformā datubāzes šifrēšana netiek nodrošināta",
-    "presencesToggle": "Rādīt citu lietotāju stāvokļa ziņas",
-    "@presencesToggle": {
-        "type": "String",
-        "placeholders": {}
-    },
     "databaseMigrationBody": "Lūgums uzgaidīt. Tas var aizņemt kādu brīdi.",
     "passwordsDoNotMatch": "Paroles nesakrīt",
     "publicChatAddresses": "Publiskas tērzēšanas adreses",
@@ -2319,7 +2050,6 @@
             }
         }
     },
-    "addChatOrSubSpace": "Pievienot tērzēšanu vai apakšvietu",
     "formattedMessagesDescription": "Attēlot bagātinātu ziņu saturu, piemēram, ar Markdown iezīmētu treknrakstu.",
     "sessionLostBody": "Sesija ir zaudēta. Lūgums ziņot par šo kļūdu izstrādātājiem {url}. Kļūdas ziņojums ir: {error}",
     "@sessionLostBody": {
@@ -2357,7 +2087,7 @@
         }
     },
     "sendReadReceiptsDescription": "Citi tērzēšanas dalībnieki var redzēt, kad izlasīji ziņu.",
-    "thereAreCountUsersBlocked": "Šobrīd ir izslēgti {count} lietotāji.",
+    "thereAreCountUsersBlocked": "Šobrīd ir liegti {count, plural, zero{{count} lietotāju} one{{count} lietotājs} other{{count} lietotāji}}.",
     "@thereAreCountUsersBlocked": {
         "type": "String",
         "count": {}
@@ -2376,18 +2106,8 @@
     "searchMore": "Meklēt vairāk...",
     "gallery": "Galerija",
     "files": "Datnes",
-    "restricted": "Ierobežots",
-    "knockRestricted": "Pieklauvēt ierobežotajiem",
     "sendCanceled": "Sūtīšana atcelta",
     "noChatsFoundHere": "Šeit vēl nav tērzēšanu. Jauna saruna ar kādu ir uzsākama ar zemāk esošo pogu. ⤵️",
-    "invitedBy": "📩 {user} uzaicināja",
-    "@invitedBy": {
-        "placeholders": {
-            "user": {
-                "type": "String"
-            }
-        }
-    },
     "moderatorLevel": "{level} - Moderators",
     "@moderatorLevel": {
         "type": "String",
@@ -2410,10 +2130,6 @@
     "changeTheCanonicalRoomAlias": "Mainīt tērzēšanas galveno publisko adresi",
     "sendRoomNotifications": "Sūtīt @istaba paziņojumus",
     "changeTheDescriptionOfTheGroup": "Mainīt tērzēšanas aprakstu",
-    "alwaysUse24HourFormat": "nē",
-    "@alwaysUse24HourFormat": {
-        "description": "Set to true to always display time of day in 24 hour format."
-    },
     "userLevel": "{level} - Lietotājs",
     "@userLevel": {
         "type": "String",
@@ -2423,18 +2139,13 @@
             }
         }
     },
-    "goToSpace": "Doties uz vietu: {space}",
-    "@goToSpace": {
-        "type": "String",
-        "space": {}
-    },
     "changeGeneralChatSettings": "Mainīt vispārējos tērzēšanas iestatījumus",
     "inviteOtherUsers": "Uzaicināt šajā tērzēšanā citus lietotājus",
     "changeTheChatPermissions": "Mainīt tērzēšanas atļaujas",
     "chatPermissionsDescription": "Noteikt, kurš spēka līmenis ir nepieciešams noteiktām darbībām šajā tērzēšanā. Spēka līmeņi 0, 50 un 100 parasti atbilst lietotājiem, moderatoriem un pārvaldītājiem, bet ir iespējams jebkāds iedalījums.",
     "doesNotSeemToBeAValidHomeserver": "Neizskatās pēc saderīga mājasservera. Nepareizs URL?",
     "loginWithMatrixId": "Pieteikties ar Matrix-Id",
-    "updateInstalled": "🎉 Atjauninājums {version} uzstādīts.",
+    "updateInstalled": "🎉 Atjauninājums {version} uzstādīts!",
     "@updateInstalled": {
         "type": "String",
         "placeholders": {
@@ -2447,38 +2158,11 @@
     "noMoreChatsFound": "Vairs netika atrasta neviena tērzēšana...",
     "unread": "Nelasītas",
     "space": "Vieta",
-    "spaces": "Vietas",
     "markAsUnread": "Atzīmēt kā nelasītu",
-    "sendingAttachment": "Nosūta pielikumu...",
-    "generatingVideoThumbnail": "Izveido video sīktēlu...",
-    "sendingAttachmentCountOfCount": "Nosūta {index}. pielikumu no {length}...",
-    "@sendingAttachmentCountOfCount": {
-        "type": "integer",
-        "placeholders": {
-            "index": {
-                "type": "int"
-            },
-            "length": {
-                "type": "int"
-            }
-        }
-    },
-    "serverLimitReached": "Sasniegts servera ierobežojums. Gaida {seconds} sekundes...",
-    "@serverLimitReached": {
-        "type": "integer",
-        "placeholders": {
-            "seconds": {
-                "type": "int"
-            }
-        }
-    },
     "calculatingFileSize": "Aprēķina datnes lielumu...",
-    "prepareSendingAttachment": "Sagatavo pielikuma nosūtīšanu...",
-    "compressVideo": "Saspiež video...",
     "oneOfYourDevicesIsNotVerified": "Viena no ierīcēm nav apliecināta",
     "noticeChatBackupDeviceVerification": "Piezīme: kad visas ierīces tiek savienotas ar tērzēšanu rezerves kopiju, tās tiek automātiski apliecinātas.",
     "continueText": "Turpināt",
-    "welcomeText": "Sveicieni! 👋 Šis ir FluffyChat. Tu vari pieteikties jebkurā mājasserverī, kas ir saderīgs ar https://matrix.org. Tad vari tērzēt ar ikvienu. Tas ir milzīgs decentralizētās saziņas tīkls.",
     "blur": "Aizmiglojums:",
     "setWallpaper": "Iestatīt ekrāntapeti",
     "opacity": "Necaurredzamība:",
@@ -2562,7 +2246,7 @@
     "more": "Vairāk",
     "roomNotificationSettings": "Istabu paziņojumu iestatījumi",
     "notificationRuleEncrypted": "Šifrēts",
-    "notificationRuleJitsi": "Jitsi",
+    "notificationRuleJitsi": "Jitsi videozvani",
     "notificationRuleIsUserMention": "Lietotāja pieminēšana",
     "notificationRuleIsRoomMentionDescription": "Paziņo lietotājam, kad tiek pieminēta istaba.",
     "notificationRuleMessageDescription": "Paziņo lietotājam par vispārējām ziņām.",
@@ -2609,7 +2293,6 @@
     "notSupportedOnThisDevice": "Šajā ierīcē nav atbalstīts",
     "enterNewChat": "Ieiet jaunajā tērzēšanā",
     "commandHint_roomupgrade": "Uzlabot šo istabu uz norādīto istabas versiju",
-    "ignoreUser": "Neņemt vērā lietotāju",
     "youHaveKnocked": "Tu pieklauvēji",
     "pleaseWaitUntilInvited": "Lūgums tagad uzgaidīt, līdz kāds no istabas uzaicinās Tevi.",
     "approve": "Apstiprināt",
@@ -2673,16 +2356,6 @@
             }
         }
     },
-    "startedAPoll": "{username} uzsāka aptauju.",
-    "@startedAPoll": {
-        "type": "String",
-        "placeholders": {
-            "username": {
-                "type": "String"
-            }
-        }
-    },
-    "poll": "Aptauja",
     "startPoll": "Sākt aptauju",
     "endPoll": "Noslēgt aptauju",
     "answersVisible": "Atbildes ir redzamas",
@@ -2723,8 +2396,6 @@
     "attribution": "Piedēvējums",
     "skipChatBackup": "Izlaist tērzēšanu rezerves kopēšanu",
     "skipChatBackupWarning": "Vai tiešām? Bez tērzēšanu rezerves kopēšanas var tikt zaudēta piekļuve savām ziņām, kad tiks mainīta ierīce.",
-    "loadingMessages": "Ielādē ziņas",
-    "setupChatBackup": "Iestatīt tērzēšanu rezerves kopēšanu",
     "changedTheChatDescription": "{username} nomainīja tērzēšanas aprakstu",
     "changedTheChatName": "{username} nomainīja tērzēšanas nosaukumu",
     "noMoreResultsFound": "Vairs nekas netika atrasts",
@@ -2758,5 +2429,379 @@
     "createNewAccount": "Izveidot jaunu kontu",
     "signUpGreeting": "FluffyChat ir decentralizēta. Jāatlasa serveris, kurā ir vēlēšanās izveidot savu kontu, un aiziet!",
     "signInGreeting": "Jau ir Matrix konts? Laipni lūdzam atpakaļ! Jāatlasa savs mājasserveris un jāpiesakās.",
-    "appIntro": "Ar FluffyChat vari tērzēt ar saviem draugiem. Tā ir droša un decentralizēta [matrix] ziņapmaiņas lietotne. Vairāk var uzzināt https://matrix.org, ja ir vēlēšanās, vai vienkārši jāpiesakās."
+    "reset": "Atiestatīt",
+    "createNewTag": "Izveidot jaunu birku",
+    "createNewChat": "Izveidot jaunu tērzēšanu",
+    "makeModerator": "Padarīt par satura pārraudzītāju",
+    "tagName": "Birkas nosaukums",
+    "setPowerLevelDescription": "Tiesību līmeņi nosaka, ko dalībniekam ir ļauts darīt šajā istabā, un parasti ir starp 0 un 100.",
+    "matrixId": "Matrix Id",
+    "support": "Atbalstīt",
+    "setPowerLevel": "Iestatīt tiesību līmeni",
+    "mute": "Apklusināt",
+    "@mute": {
+        "description": "This should be a very short string because there is not much space in the button!"
+    },
+    "removeModeratorRights": "Noņemt satura pārraudzītāja tiesības",
+    "addTag": "Pievienot birku",
+    "removeAdminRights": "Noņemt pārvaldītāja tiesības",
+    "owner": "Īpašnieks",
+    "powerLevel": "Tiesību līmenis",
+    "playSoundOnNotification": "Atskaņot paziņojuma skaņu",
+    "makeAdmin": "Padarīt par pārvaldītāju",
+    "searchOrEnterHomeserverAddress": "Meklēt vai ievadīt mājasservera adresi",
+    "unsetLowPriority": "Noņemt zemu svatīgumu",
+    "setLowPriority": "Iestatīt zemu svarīgumu",
+    "removeTag": "Noņemt birku",
+    "supportFluffyChat": "Atbalstīt FluffyChat",
+    "discardEdits": "Ir nesaglabātas izmaiņas. Atmest labojumus?",
+    "@discardEdits": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "possibleByYou": "Šis laidiens bija iespējams pateicoties Tavam atbalstam. FluffyChat joprojām ir brīva, atvērta pirmkoda un pilnībā kopienas virzīta.",
+    "hideRoomsInSpaces": "Paslēpt istabas, kas ir vietā",
+    "showThumbnailsInTimeline": "Rādīt attēlu un video sīktēlus",
+    "appSubtitle": "Droša [matrix] saziņa",
+    "appDescription": "Šifrēta saziņa decentralizētā [matrix] tīklā visiem vienkāršā un pieejamā veidā.",
+    "interactiveVerification": "Mijiedarbīga apliecināšana",
+    "interactiveVerificationDescription": "Ja esat viens otram blakus vai sazināties drošā veidā, tad varat apliecināt visas ierīces uzreiz ar drošības skaitļa vai emocijzīmju salīdzināšanu.",
+    "countUnverifiedDevices": "Tērzēšanā ir {count, plural, zero{{count} neapliecinātu ierīču} one{{count} neapliecināta ierīce} other{{count} neapliecinātas ierīces}}.",
+    "@countUnverifiedDevices": {
+        "type": "int",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "encryptedMessage": "Šifrēta ziņa",
+    "unencryptedMessage": "Nešifrēta ziņa",
+    "publicKey": "Publiskā atslēga: {key}",
+    "@publicKey": {
+        "type": "String",
+        "placeholders": {
+            "key": {
+                "type": "String"
+            }
+        }
+    },
+    "deviceIdentityKey": "Ierīces identificēšanas atslēga",
+    "showMore": "Parādīt vairāk",
+    "showLess": "Rādīt mazāk",
+    "messageCanOnlyBeReadByUser": "Ziņojums ir pilnībā šifrēts, un to var izlasīt tikai šis lietotājs:",
+    "messageCanOnlyBeReadByUsers": "Ziņojums ir pilnībā šifrēts, un to var izlasīt tikai šie lietotāji:",
+    "unlock": "Atslēgt",
+    "@unlock": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "openFile": "Atvērt datni",
+    "@openFile": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "repeatPassphrase": "Atkārtot paroles vārdkopu",
+    "@repeatPassphrase": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "passphrasesMatch": "Paroles vārdkopas sakrīt",
+    "@passphrasesMatch": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "passphraseLengthRequirement": "Vismaz 12 rakstzīmes gara.",
+    "@passphraseLengthRequirement": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "passphraseUpperAndLowerCaseRequirement": "Satur lielos un mazos burtus.",
+    "@passphraseUpperAndLowerCaseRequirement": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "passphraseSpecialCharactersRequirement": "Satur īpašas rakstzīmes.",
+    "@passphraseSpecialCharactersRequirement": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "passphraseNumberRequirement": "Satur vismaz vienu ciparu.",
+    "@passphraseNumberRequirement": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "messageNotDecryptable": "Ziņojums nav atšifrējams",
+    "today": "Šodien",
+    "sending": "Sūta",
+    "generatingThumbnail": "Veido sīktēlu",
+    "encrypting": "Šifrē",
+    "uploading": "Augšupielādē",
+    "edited": "(labots)",
+    "couldNotBeSent": "Nevarēja nosūtīt",
+    "yesterday": "Vakar",
+    "resetRecoveryKey": "Atiestatīt atkopes atslēgu",
+    "resetAccount": "Atiestatīt kontu",
+    "@resetAccount": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "saveAsFile": "Saglabāt kā datni",
+    "@saveAsFile": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "unsignedDevice": "Neapstiprināta ierīce",
+    "@unsignedDevice": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "signedDevice": "Apstiprināta ierīce",
+    "@signedDevice": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "noCurve25519KeyFound": "Curve25519 atslēga nav atrasta",
+    "@noCurve25519KeyFound": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "pleaseEnter6Digits": "Lūdzu, ievadiet 6 ciparus, lai iespējotu lietotnes aizslēgšanu.",
+    "disableAppLock": "Atspējot lietotnes aizslēgšanu",
+    "disableAppLockAreYouSure": "Vai tiešām vēlaties atspējot lietotnes aizslēgšanu?",
+    "enableBiometrics": "Iespējot biometrisko autentifikāciju",
+    "disableBiometrics": "Atspējot biometrisko autentifikāciju",
+    "biometricsDescription": "Ar biometrisko autentifikāciju jūs variet atslēgt lietotni ar savu seju vai pirksta nospiedumu. Iespējas ir atkarīgas no jūsu konkrētās ierīces.",
+    "useAppLock": "Izmantot lietotnes aizslēgšanu",
+    "unlockWithBiometrics": "Atslēgt ar biometrisko autentificēšanos",
+    "resetPin": "Atiestatīt PIN",
+    "unifiedPushDistributors": "Vienotās pašpiegādes nodrošinātāji:",
+    "editImage": "Labot attēlu",
+    "@editImage": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "rotateLeft": "Pagriezt pa kreisi",
+    "@rotateLeft": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "rotateRight": "Pagriezt pa labi",
+    "@rotateRight": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "mirror": "Spoguļot",
+    "@mirror": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "save": "Saglabāt",
+    "@save": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "draw": "Zīmēt",
+    "@draw": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "undo": "Atdarīt",
+    "@undo": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "clear": "Notīrīt",
+    "@clear": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "eraser": "Dzēšgumija",
+    "@eraser": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "crop": "Apcirpt",
+    "@crop": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "restoreBootstrapEmptyDevicesDescription": "Lūgums ievadīt savu paroles vārdkopu vai atkopes atslēgu, lai apliecinātu šo ierīci un iegūtu piekļuvi savai šifrēto ziņu rezerves kopijai.",
+    "@restoreBootstrapEmptyDevicesDescription": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "restoreBootstrapDevicesDescription": "Lūgums izvēlēties vienu no savām citām ierīcēm, lai apliecinātu šo sesiju:",
+    "@restoreBootstrapDevicesDescription": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "restoreCryptoIdentity": "Atjaunot Crypto identitāti",
+    "@restoreCryptoIdentity": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "resetCryptoIdentity": "Atiestatīt Crypto identitāti",
+    "@resetCryptoIdentity": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "setUpCryptoIdentity": "Iestatīt Crypto identitāti",
+    "@setUpCryptoIdentity": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "waitingForKeys": "Gaida atslēgas… Lūgums nodrošināt otras ierīces darbību.",
+    "@waitingForKeys": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "noKeysTransmitted": "Nav pārsūtīta neviena atslēga. Lūgums mēģināt vēlreiz.",
+    "@noKeysTransmitted": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "newPassphraseDescription": "FluffyChat izmanto pilnīgu šifrēšanu. Lai nezaudētu savas ziņas, lūgums izvēlēties drošu paroles vārdkopu, lai aizsargātu savu kripto identitāti un šifrēto ziņu rezerves kopiju.",
+    "@newPassphraseDescription": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "newPassphrase": "Jauna paroles vārdkopa",
+    "@newPassphrase": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "storeRecoveryKeyDescription": "Lūgums pierakstīt savu atkopes atslēgu, lai turpmāk varētu atjaunot savas šifrētās ziņas un kripto identitāti.",
+    "@storeRecoveryKeyDescription": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "youAreReadyToStart": "Vari sākt!",
+    "noUserKeyFound": "Nav atrasta neviena lietotāja atslēga",
+    "@noUserKeyFound": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "knownSince": "Zināms kopš: {date}",
+    "@knownSince": {
+        "type": "String",
+        "placeholders": {
+            "date": {
+                "type": "String"
+            }
+        }
+    },
+    "forwardCountMessages": "Pārvirzīt {count, plural, zero{{count} ziņas} one{{count} ziņu} other {{count} ziņas}}?",
+    "@forwardCountMessages": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "loadingMessages": "Ielādē ziņas…",
+    "buildDoesNotSupportFirebase": "Šis būvējums neatbalsta Firebase mākoņziņapmaiņu.",
+    "unableToRegisterDeviceForFirebase": "Nav iespējams reģistrēt ierīci Firebase ziņapmaiņai.",
+    "decline": "Noraidīt",
+    "videoCallsBetaWarning": "Video zvani pašreiz ir beta iespēja. Tajos var būt nepilnības vai neparedzēta uzvedība. Mēs būsim priecīgi par atsauksmēm.",
+    "noDevicesFound": "Nav atrasta neviena ierīce",
+    "incomingCall": "Ienākošs zvans",
+    "waitingForParticipant": "Gaida dalībnieku…",
+    "compressingVideo": "Saspiež video…",
+    "doubleTapToReact": "Divkāršs piesitiens, lai atsauktos",
+    "doubleTapToReactDescription": "Divkāršs piesitiens ziņai, lai atsauktos, nevis iezīmētu tekstu",
+    "doubleTapReaction": "Atsaukšanās ar divkāršu piesišanu",
+    "shareCrashReports": "Kopīgot avāriju ziņojumus",
+    "shareCrashReportsDescription": "Automātiski kopīgot avāriju ziņojumus ar izstrādātājiem?",
+    "shareCrashReportsPrompt": "Automātiski kopīgot avāriju ziņojumus ar izstrādātājiem? Vairāk par to, kādi dati tiek kopīgoti, var uzzināt {url}.",
+    "@shareCrashReportsPrompt": {
+        "placeholders": {
+            "url": {
+                "type": "String"
+            }
+        }
+    },
+    "allow": "Atļaut",
+    "deny": "Noraidīt",
+    "activeCall": "Notiekošs zvans",
+    "countActiveCallMembers": "{count, plural, zero{{count} zvanā esoši dalībnieki} one{{count} zvanā esošs dalībnieks} other{{count} zvanā esoši dalībnieki}}",
+    "@countActiveCallMembers": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "enterCall": "Pievienoties zvanam",
+    "accountsAndSettings": "Konti un iestatījumi",
+    "@accountsAndSettings": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "videoCall": "Video zvans",
+    "voiceCall": "Balss zvans",
+    "missedCall": "Neatbildēts zvans",
+    "callBack": "Atzvanīt",
+    "hangUp": "Beigt zvanu",
+    "startCall": "Zvanīt",
+    "selectCamera": "Atlasīt kameru",
+    "selectMicrophone": "Atlasīt mikrofonu",
+    "selectSpeaker": "Atlasīt skaļruni",
+    "toggleMicrophone": "Pārslēg mikrofonu",
+    "toggleCamera": "Pārslēgt kameru",
+    "startScreensharing": "Sākt ekrāna kopīgošanu",
+    "stopScreensharing": "Apturēt ekrāna kopīgošanu",
+    "raiseHand": "Pacelt roku",
+    "stopRaiseHand": "Nolaist roku",
+    "unexpectedErrorOccurded": "Diemžēl atgadījās neparedzēta kļūda: {msg}",
+    "@unexpectedErrorOccurded": {
+        "placeholders": {
+            "msg": {
+                "type": "String"
+            }
+        }
+    },
+    "incomingCallFrom": "Ienākošs zvans no {user}",
+    "@incomingCallFrom": {
+        "placeholders": {
+            "user": {
+                "type": "String"
+            }
+        }
+    },
+    "serverRespondedWithError": "Serveris atbildēja ar kļūdas ziņojumu: {error}",
+    "@serverRespondedWithError": {
+        "placeholders": {
+            "error": {
+                "type": "String"
+            }
+        }
+    },
+    "preferSpeaker": "Priekšroku dot skaļrunim",
+    "updateAvailable": "Pieejams atjauninājums {version}",
+    "@updateAvailable": {
+        "type": "String",
+        "placeholders": {
+            "version": {
+                "type": "String"
+            }
+        }
+    },
+    "download": "Lejupielādēt",
+    "sharedLocation": "Kopīgota atrašanās vieta",
+    "pasteImage": "Ielīmēt attēlu",
+    "noImageInClipboard": "Starpliktuvē nav attēlu",
+    "doYouAlsoWantToBlock": "Vai vēlies arī liegt šo lietotāju?",
+    "declineAndBlock": "Noraidīt un liegt",
+    "senderMessage": "{sender}: {message}",
+    "@senderMessage": {
+        "placeholders": {
+            "sender": {
+                "type": "String"
+            },
+            "message": {
+                "type": "String"
+            }
+        }
+    }
 }

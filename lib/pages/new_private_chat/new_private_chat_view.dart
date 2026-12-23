@@ -1,8 +1,7 @@
-import 'package:flutter/material.dart';
-
-import 'package:go_router/go_router.dart';
-import 'package:matrix/matrix.dart';
-import 'package:pretty_qr_code/pretty_qr_code.dart';
+// SPDX-FileCopyrightText: 2019-Present Christian Kußowski
+// SPDX-FileCopyrightText: 2019-Present Contributors to FluffyChat
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
 
 import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/config/themes.dart';
@@ -10,10 +9,13 @@ import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pages/new_private_chat/new_private_chat.dart';
 import 'package:fluffychat/utils/localized_exception_extension.dart';
 import 'package:fluffychat/utils/platform_infos.dart';
-import 'package:fluffychat/utils/url_launcher.dart';
 import 'package:fluffychat/widgets/avatar.dart';
 import 'package:fluffychat/widgets/layouts/max_width_body.dart';
 import 'package:fluffychat/widgets/matrix.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:pretty_qr_code/pretty_qr_code.dart';
+
 import '../../widgets/qr_code_viewer.dart';
 
 class NewPrivateChatView extends StatelessWidget {
@@ -33,15 +35,6 @@ class NewPrivateChatView extends StatelessWidget {
         leading: const Center(child: BackButton()),
         title: Text(L10n.of(context).newChat),
         backgroundColor: theme.scaffoldBackgroundColor,
-        actions: [
-          TextButton(
-            onPressed: UrlLauncher(
-              context,
-              AppConfig.startChatTutorial,
-            ).launchUrl,
-            child: Text(L10n.of(context).help),
-          ),
-        ],
       ),
       body: MaxWidthBody(
         withScrolling: false,
@@ -153,13 +146,24 @@ class NewPrivateChatView extends StatelessWidget {
                             title: Text(L10n.of(context).createGroup),
                             onTap: () => context.go('/rooms/newgroup'),
                           ),
+                          ListTile(
+                            leading: CircleAvatar(
+                              backgroundColor:
+                                  theme.colorScheme.primaryContainer,
+                              foregroundColor:
+                                  theme.colorScheme.onPrimaryContainer,
+                              child: const Icon(Icons.workspaces_outlined),
+                            ),
+                            title: Text(L10n.of(context).createNewSpace),
+                            onTap: () => context.go('/rooms/newspace'),
+                          ),
                           if (PlatformInfos.isMobile)
                             ListTile(
                               leading: CircleAvatar(
                                 backgroundColor:
-                                    theme.colorScheme.primaryContainer,
+                                    theme.colorScheme.primaryFixedDim,
                                 foregroundColor:
-                                    theme.colorScheme.onPrimaryContainer,
+                                    theme.colorScheme.onPrimaryFixed,
                                 child: const Icon(
                                   Icons.qr_code_scanner_outlined,
                                 ),
@@ -270,8 +274,7 @@ class NewPrivateChatView extends StatelessWidget {
                               final contact = result[i];
                               final displayname =
                                   contact.displayName ??
-                                  contact.userId.localpart ??
-                                  contact.userId;
+                                  contact.userId.localpart;
                               return ListTile(
                                 leading: Avatar(
                                   name: displayname,

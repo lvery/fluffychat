@@ -54,11 +54,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "allChats": "Alle chats",
-    "@allChats": {
-        "type": "String",
-        "placeholders": {}
-    },
     "answeredTheCall": "{senderName} heeft de oproep beantwoord",
     "@answeredTheCall": {
         "type": "String",
@@ -185,30 +180,6 @@
         "type": "String",
         "placeholders": {
             "username": {
-                "type": "String"
-            }
-        }
-    },
-    "changedTheChatDescriptionTo": "{username} heeft de chatomschrijving gewijzigd in: '{description}'",
-    "@changedTheChatDescriptionTo": {
-        "type": "String",
-        "placeholders": {
-            "username": {
-                "type": "String"
-            },
-            "description": {
-                "type": "String"
-            }
-        }
-    },
-    "changedTheChatNameTo": "{username} heeft de chatnaam gewijzigd in: '{chatname}'",
-    "@changedTheChatNameTo": {
-        "type": "String",
-        "placeholders": {
-            "username": {
-                "type": "String"
-            },
-            "chatname": {
                 "type": "String"
             }
         }
@@ -361,11 +332,6 @@
     },
     "chatBackup": "Chatback-up",
     "@chatBackup": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "chatBackupDescription": "Je berichten zijn beveiligd met een herstelsleutel. Zorg ervoor dat je deze niet verliest.",
-    "@chatBackupDescription": {
         "type": "String",
         "placeholders": {}
     },
@@ -523,7 +489,7 @@
             }
         }
     },
-    "countParticipants": "{count} personen",
+    "countParticipants": "{count, plural, =1{1 persoon} other{{count} personen}}",
     "@countParticipants": {
         "type": "String",
         "placeholders": {
@@ -598,23 +564,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "device": "Apparaat",
-    "@device": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "deviceId": "Apparaat-ID",
-    "@deviceId": {
-        "type": "String",
-        "placeholders": {}
-    },
     "devices": "Apparaten",
     "@devices": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "directChats": "Directe chats",
-    "@directChats": {
         "type": "String",
         "placeholders": {}
     },
@@ -663,16 +614,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "emotePacks": "Emoticonpakketten voor de chat",
-    "@emotePacks": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "emoteSettings": "Emoticon-instellingen",
-    "@emoteSettings": {
-        "type": "String",
-        "placeholders": {}
-    },
     "emoteShortcode": "Emoticon korte code",
     "@emoteShortcode": {
         "type": "String",
@@ -713,7 +654,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "endedTheCall": "{senderName} heeft het gesprek beëindigd",
+    "endedTheCall": "{senderName} heeft de oproep beëindigd",
     "@endedTheCall": {
         "type": "String",
         "placeholders": {
@@ -735,26 +676,6 @@
                 "type": "String"
             }
         }
-    },
-    "everythingReady": "Alles klaar!",
-    "@everythingReady": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "extremeOffensive": "Extreem beledigend",
-    "@extremeOffensive": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "fileName": "Bestandsnaam",
-    "@fileName": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "fluffychat": "FluffyChat",
-    "@fluffychat": {
-        "type": "String",
-        "placeholders": {}
     },
     "fontSize": "Lettergrootte",
     "@fontSize": {
@@ -778,11 +699,6 @@
     },
     "group": "Groep",
     "@group": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "groupIsPublic": "Groep is publiek",
-    "@groupIsPublic": {
         "type": "String",
         "placeholders": {}
     },
@@ -827,23 +743,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "hideRedactedEvents": "Bewerkte gebeurtenissen verbergen",
-    "@hideRedactedEvents": {
-        "type": "String",
-        "placeholders": {}
-    },
     "hideUnknownEvents": "Onbekende gebeurtenissen verbergen",
     "@hideUnknownEvents": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "howOffensiveIsThisContent": "Hoe beledigend is deze inhoud?",
-    "@howOffensiveIsThisContent": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "id": "ID",
-    "@id": {
         "type": "String",
         "placeholders": {}
     },
@@ -864,11 +765,6 @@
     },
     "incorrectPassphraseOrKey": "Onjuiste wachtwoordzin of herstelsleutel",
     "@incorrectPassphraseOrKey": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "inoffensive": "Niet beledigend",
-    "@inoffensive": {
         "type": "String",
         "placeholders": {}
     },
@@ -920,7 +816,7 @@
             }
         }
     },
-    "isTyping": "is aan het typen…",
+    "isTyping": "is aan het typen",
     "@isTyping": {
         "type": "String",
         "placeholders": {}
@@ -1060,11 +956,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "needPantalaimonWarning": "Houd er rekening mee dat je voorlopig Pantalaimon nodig hebt om eind-tot-eind versleuteling te gebruiken.",
-    "@needPantalaimonWarning": {
-        "type": "String",
-        "placeholders": {}
-    },
     "newChat": "Nieuwe chat",
     "@newChat": {
         "type": "String",
@@ -1122,11 +1013,6 @@
             }
         }
     },
-    "none": "Geen",
-    "@none": {
-        "type": "String",
-        "placeholders": {}
-    },
     "noPasswordRecoveryDescription": "Je hebt nog geen manier toegevoegd om je wachtwoord te herstellen.",
     "@noPasswordRecoveryDescription": {
         "type": "String",
@@ -1161,23 +1047,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "offensive": "Beledigend",
-    "@offensive": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "offline": "Offline",
-    "@offline": {
-        "type": "String",
-        "placeholders": {}
-    },
     "ok": "Ok",
     "@ok": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "online": "Online",
-    "@online": {
         "type": "String",
         "placeholders": {}
     },
@@ -1216,7 +1087,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "participant": "Personen",
+    "participant": "Deelnemer",
     "@participant": {
         "type": "String",
         "placeholders": {}
@@ -1246,24 +1117,10 @@
         "type": "String",
         "placeholders": {}
     },
-    "pickImage": "Kies een afbeelding",
-    "@pickImage": {
-        "type": "String",
-        "placeholders": {}
-    },
     "pin": "Pin",
     "@pin": {
         "type": "String",
         "placeholders": {}
-    },
-    "play": "Speel {fileName}",
-    "@play": {
-        "type": "String",
-        "placeholders": {
-            "fileName": {
-                "type": "String"
-            }
-        }
     },
     "pleaseChooseAPasscode": "Kies een toegangscode",
     "@pleaseChooseAPasscode": {
@@ -1272,11 +1129,6 @@
     },
     "pleaseClickOnLink": "Klik op de link in de email en ga dan verder.",
     "@pleaseClickOnLink": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "pleaseEnter4Digits": "Voer 4 cijfers in of laat leeg om app-vergrendeling uit te schakelen.",
-    "@pleaseEnter4Digits": {
         "type": "String",
         "placeholders": {}
     },
@@ -1310,18 +1162,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pushRules": "Meldingsinstellingen",
-    "@pushRules": {
-        "type": "String",
-        "placeholders": {}
-    },
     "reason": "Reden",
     "@reason": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "recording": "Opnemen",
-    "@recording": {
         "type": "String",
         "placeholders": {}
     },
@@ -1336,11 +1178,6 @@
     },
     "redactMessage": "Aangepast bericht",
     "@redactMessage": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "register": "Registeren",
-    "@register": {
         "type": "String",
         "placeholders": {}
     },
@@ -1368,15 +1205,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "removedBy": "Verwijderd door {username}",
-    "@removedBy": {
-        "type": "String",
-        "placeholders": {
-            "username": {
-                "type": "String"
-            }
-        }
-    },
     "unbanFromChat": "Verbanning opheffen",
     "@unbanFromChat": {
         "type": "String",
@@ -1399,11 +1227,6 @@
     },
     "reportMessage": "Bericht rapporteren",
     "@reportMessage": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "requestPermission": "Vraag toestemming",
-    "@requestPermission": {
         "type": "String",
         "placeholders": {}
     },
@@ -1559,11 +1382,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "showPassword": "Wachtwoord weergeven",
-    "@showPassword": {
-        "type": "String",
-        "placeholders": {}
-    },
     "skip": "Overslaan",
     "@skip": {
         "type": "String",
@@ -1574,17 +1392,12 @@
         "type": "String",
         "placeholders": {}
     },
-    "spaceIsPublic": "Space is publiek",
-    "@spaceIsPublic": {
-        "type": "String",
-        "placeholders": {}
-    },
     "spaceName": "Spacenaam",
     "@spaceName": {
         "type": "String",
         "placeholders": {}
     },
-    "startedACall": "{senderName} heeft een gesprek gestart",
+    "startedACall": "{senderName} heeft een oproep gestart",
     "@startedACall": {
         "type": "String",
         "placeholders": {
@@ -1628,29 +1441,13 @@
         "type": "String",
         "placeholders": {}
     },
-    "title": "FluffyChat",
-    "@title": {
-        "description": "Title for the application",
-        "type": "String",
-        "placeholders": {}
-    },
     "tooManyRequestsWarning": "Te veel verzoeken. Probeer het later nog eens!",
     "@tooManyRequestsWarning": {
         "type": "String",
         "placeholders": {}
     },
-    "transferFromAnotherDevice": "Overzetten vanaf een ander apparaat",
-    "@transferFromAnotherDevice": {
-        "type": "String",
-        "placeholders": {}
-    },
     "tryToSendAgain": "Probeer nogmaals te verzenden",
     "@tryToSendAgain": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "unavailable": "Niet beschikbaar",
-    "@unavailable": {
         "type": "String",
         "placeholders": {}
     },
@@ -1668,11 +1465,6 @@
     },
     "unblockDevice": "Deblokkeer apparaat",
     "@unblockDevice": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "unknownDevice": "Onbekend apparaat",
-    "@unknownDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -1742,11 +1534,6 @@
             }
         }
     },
-    "username": "Inlognaam",
-    "@username": {
-        "type": "String",
-        "placeholders": {}
-    },
     "userSentUnknownEvent": "{username} heeft een {type} -gebeurtenis gestuurd",
     "@userSentUnknownEvent": {
         "type": "String",
@@ -1764,11 +1551,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "verify": "Verifieer",
-    "@verify": {
-        "type": "String",
-        "placeholders": {}
-    },
     "verifyStart": "Verificatie starten",
     "@verifyStart": {
         "type": "String",
@@ -1781,11 +1563,6 @@
     },
     "verifyTitle": "Ander account verifiëren",
     "@verifyTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "videoCall": "Videogesprek",
-    "@videoCall": {
         "type": "String",
         "placeholders": {}
     },
@@ -1849,11 +1626,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "wipeChatBackup": "Wil je de chatback-up wissen om een nieuwe herstelsleutel te kunnen maken?",
-    "@wipeChatBackup": {
-        "type": "String",
-        "placeholders": {}
-    },
     "withTheseAddressesRecoveryDescription": "Met deze adressen kun je je wachtwoord herstellen.",
     "@withTheseAddressesRecoveryDescription": {
         "type": "String",
@@ -1879,11 +1651,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "youHaveBeenBannedFromThisChat": "Je bent verbannen uit deze chat",
-    "@youHaveBeenBannedFromThisChat": {
-        "type": "String",
-        "placeholders": {}
-    },
     "yourPublicKey": "Je publieke sleutel",
     "@yourPublicKey": {
         "type": "String",
@@ -1891,26 +1658,20 @@
     },
     "scanQrCode": "QR-code scannen",
     "sendOnEnter": "Verstuur met enter",
-    "homeserver": "Server",
-    "serverRequiresEmail": "Deze server wil je email laten bevestigen bij de registratie.",
     "oneClientLoggedOut": "Één van jouw apparaten is uitgelogd",
-    "enableMultiAccounts": "(BETA) Meerdere accounts op dit apparaat inschakelen",
     "bundleName": "Bundelnaam",
     "removeFromBundle": "Van bundel verwijderen",
     "addToBundle": "Aan bundel toevoegen",
     "editBundlesForAccount": "Bundels voor dit account wijzigen",
     "addAccount": "Account toevoegen",
     "link": "Link",
-    "yourChatBackupHasBeenSetUp": "Jouw chatback-up is ingesteld.",
     "unverified": "Niet geverifieerd",
     "repeatPassword": "Wachtwoord herhalen",
     "messageInfo": "Berichtinfo",
     "time": "Tijd",
-    "messageType": "Berichttype",
     "sender": "Afzender",
     "openGallery": "Galerij openen",
     "removeFromSpace": "Uit de space verwijderen",
-    "start": "Start",
     "commandHint_clearcache": "Cache wissen",
     "@commandHint_clearcache": {
         "type": "String",
@@ -1931,10 +1692,8 @@
         "type": "String",
         "description": "Usage hint for the command /discardsession"
     },
-    "dismiss": "Sluiten",
     "markAsRead": "Markeer als gelezen",
     "reportUser": "Persoon rapporteren",
-    "openChat": "Chat openen",
     "reactedWith": "{sender} reageerde met {reaction}",
     "@reactedWith": {
         "type": "String",
@@ -1949,13 +1708,9 @@
     },
     "pinMessage": "Maak vast aan chat",
     "emojis": "Emoji's",
-    "placeCall": "Bellen",
     "unsupportedAndroidVersion": "Niet-ondersteunde Android-versie",
     "unsupportedAndroidVersionLong": "Voor deze functie is een nieuwe Android-versie verplicht. Controleer je updates of Lineage OS-ondersteuning.",
-    "videoCallsBetaWarning": "Houd er rekening mee dat videogesprekken momenteel in bèta zijn. Ze werken misschien niet zoals je verwacht of werken niet op alle platformen.",
-    "voiceCall": "Spraakoproep",
     "confirmEventUnpin": "Weet je zeker dat je de gebeurtenis definitief wilt losmaken?",
-    "experimentalVideoCalls": "Videogesprekken (experimenteel)",
     "youAcceptedTheInvitation": "👍 Je hebt de uitnodiging geaccepteerd",
     "youRejectedTheInvitation": "Je hebt de uitnodiging afgewezen",
     "youJoinedTheChat": "Je bent toegetreden tot de chat",
@@ -2015,15 +1770,9 @@
             }
         }
     },
-    "recoveryKey": "Herstelsleutel",
-    "recoveryKeyLost": "Herstelsleutel verloren?",
     "users": "Personen",
-    "unlockOldMessages": "Oude berichten ontgrendelen",
     "storeInAndroidKeystore": "In Android KeyStore opslaan",
     "storeInAppleKeyChain": "In Apple KeyChain opslaan",
-    "saveKeyManuallyDescription": "Sla deze sleutel handmatig op via delen of het klembord.",
-    "pleaseEnterRecoveryKeyDescription": "Om je oude berichten te ontgrendelen voer je jouw herstelsleutel in die gemaakt is in je vorige sessie. Je sleutel is niet je wachtwoord.",
-    "storeInSecureStorageDescription": "Sla de herstelsleutel op in de beveiligde opslag van dit apparaat.",
     "storeSecurlyOnThisDevice": "Veilig opslaan op dit apparaat",
     "dehydrate": "Sessie exporteren en apparaat wissen",
     "dehydrateWarning": "Deze actie kan niet ongedaan worden gemaakt. Zorg ervoor dat je het back-upbestand veilig opslaat.",
@@ -2052,11 +1801,6 @@
     "commandHint_markasgroup": "Markeer als groep",
     "whyIsThisMessageEncrypted": "Waarom is dit bericht onleesbaar?",
     "noKeyForThisMessage": "Dit kan gebeuren als het bericht is verzonden voordat je bij je account op dit apparaat hebt aangemeld.\n\nHet is ook mogelijk dat de afzender je apparaat heeft geblokkeerd of dat er iets mis is gegaan met de internetverbinding.\n\nKan je het bericht wel lezen in een andere sessie? Dan kan je het bericht daarvandaan overzetten! Ga naar Instellingen > Apparaten en zorg ervoor dat je apparaten elkaar hebben geverifieerd. Wanneer je de chat de volgende keer opent en beide sessies op de voorgrond staan, zullen de sleutels automatisch worden verzonden.\n\nWil je de sleutels niet verliezen als je uitlogt of van apparaat wisselt? Zorg er dan voor dat je de chatback-up hebt aangezet in de instellingen.",
-    "allSpaces": "Alle spaces",
-    "foregroundServiceRunning": "Deze melding verschijnt wanneer de voorgronddienst draait.",
-    "screenSharingTitle": "scherm delen",
-    "screenSharingDetail": "Je deelt je scherm in FuffyChat",
-    "newGroup": "Nieuwe groep",
     "newSpace": "Space aanmaken",
     "doNotShowAgain": "Niet meer tonen",
     "googlyEyesContent": "{senderName} stuurt je wiebelogen",
@@ -2102,7 +1846,6 @@
     "sorryThatsNotPossible": "Sorry, dat is niet mogelijk",
     "reopenChat": "Chat heropenen",
     "encryptThisChat": "Versleutel deze chat",
-    "deviceKeys": "Apparaatsleutels:",
     "newSpaceDescription": "Met spaces kun je je chats samenvoegen en privé- of publieke community's bouwen.",
     "noOtherDevicesFound": "Geen andere apparaten gevonden",
     "noBackupWarning": "Waarschuwing! Zonder de chatback-up in te schakelen, verlies je de toegang tot je versleutelde berichten. Het is sterk aanbevolen om eerst de chatback-up in te schakelen voordat je uitlogt.",
@@ -2128,7 +1871,7 @@
     "replace": "Vervang",
     "report": "Rapporteer",
     "reportErrorDescription": "😭 Oh nee. Er is iets misgegaan. Probeer het later nog eens. Als je wilt, kun je de bug rapporteren aan de ontwikkelaars.",
-    "sendTypingNotifications": "Typemeldingen verzenden",
+    "sendTypingNotifications": "Toon 'aan het typen'-meldingen",
     "chatPermissions": "Chatrechten",
     "chatDescription": "Onderwerp",
     "chatDescriptionHasBeenChanged": "Onderwerp gewijzigd",
@@ -2161,7 +1904,6 @@
             }
         }
     },
-    "directChat": "Directe chat",
     "setChatDescription": "Onderwerp instellen",
     "setColorTheme": "Kleurthema instellen:",
     "invite": "Uitnodigen",
@@ -2199,16 +1941,11 @@
     "roomUpgradeDescription": "De chat zal dan opnieuw gemaakt worden met de nieuwe kamerversie. Alle deelnemers worden geïnformeerd dat ze moeten overstappen naar de nieuwe chat. Je kan meer lezen over kamerversies op https://spec.matrix.org/latest/rooms/",
     "pleaseEnterANumber": "Vul een getal in groter dan 0",
     "kickUserDescription": "De persoon is verwijderd uit de chat, maar is niet verbannen. In publieke chats kan de persoon op elk moment opnieuw deelnemen.",
-    "alwaysUse24HourFormat": "true",
-    "@alwaysUse24HourFormat": {
-        "description": "Set to true to always display time of day in 24 hour format."
-    },
     "joinSpace": "Toetreden tot de space",
     "block": "Blokkeren",
     "blockedUsers": "Geblokkeerde personen",
     "searchChatsRooms": "Zoek #chats, @personen...",
     "swipeRightToLeftToReply": "Veeg van rechts naar links om te reageren",
-    "calls": "Gesprekken",
     "customEmojisAndStickers": "Aangepaste emoji's en stickers",
     "accessAndVisibilityDescription": "Wie mag toetreden tot deze chat en hoe de chat ontdekt kan worden.",
     "customEmojisAndStickersBody": "Voeg toe of deel aangepaste emoji's en stickers die in elke chat gebruikt kunnen worden.",
@@ -2217,21 +1954,11 @@
     "hideInvalidOrUnknownMessageFormats": "Ongeldige of onbekende berichtformaten verbergen",
     "passwordRecoverySettings": "Wachtwoordherstel-instellingen",
     "knock": "Klop",
-    "overview": "Overzicht",
-    "hidePresences": "Verberg statuslijst?",
     "noOneCanJoin": "Niemand kan deelnemen",
     "yourGlobalUserIdIs": "Je Matrix-ID is: ",
     "appLockDescription": "Vergendel de app wanneer het niet gebruikt wordt met een pincode",
     "globalChatId": "Globale chat ID",
     "accessAndVisibility": "Toegang en zichtbaarheid",
-    "invitedBy": "📩 Uitgenodigd door: {user}",
-    "@invitedBy": {
-        "placeholders": {
-            "user": {
-                "type": "String"
-            }
-        }
-    },
     "publicSpaces": "Publieke spaces",
     "blockUsername": "Negeer inlognaam",
     "publicChatAddresses": "Publieke chat adressen",
@@ -2239,14 +1966,11 @@
     "noMoreChatsFound": "Geen chats gevonden...",
     "knocking": "Kloppen",
     "space": "Space",
-    "spaces": "Spaces",
     "unread": "Ongelezen",
     "groupName": "Groepsnaam",
     "changeGeneralChatSettings": "Algemene chat instellingen wijzigen",
-    "restricted": "Beperkt",
     "searchForUsers": "Zoek @personen...",
     "searchMore": "Zoek meer...",
-    "groupCanBeFoundViaSearch": "Groep kan gevonden worden via zoeken",
     "searchIn": "Zoek in chat \"{chat}\"...",
     "@searchIn": {
         "type": "String",
@@ -2306,7 +2030,6 @@
     "stickers": "Stickers",
     "nothingFound": "Niets gevonden...",
     "gallery": "Galerij",
-    "transparent": "Transparant",
     "incomingMessages": "Inkomende berichten",
     "discover": "Ontdek",
     "commandHint_ignore": "Negeer de gegeven Matrix-ID",
@@ -2340,11 +2063,6 @@
             }
         }
     },
-    "presencesToggle": "Statusberichten van andere personen tonen",
-    "@presencesToggle": {
-        "type": "String",
-        "placeholders": {}
-    },
     "website": "Website",
     "usersMustKnock": "Personen moeten kloppen",
     "noUsersFoundWithQuery": "Helaas kan er geen persoon gevonden worden met \"{query}\". Controleer of je een typfout hebt gemaakt.",
@@ -2356,7 +2074,6 @@
             }
         }
     },
-    "createGroupAndInviteUsers": "Maak groep en nodig personen uit",
     "chatCanBeDiscoveredViaSearchOnServer": "Chat kan worden gevonden via een zoekopdracht op {server}",
     "@chatCanBeDiscoveredViaSearchOnServer": {
         "type": "String",
@@ -2384,7 +2101,6 @@
     "pleaseChooseAStrongPassword": "Kies a.j.b. een sterk wachtwoord",
     "select": "Selecteer",
     "leaveEmptyToClearStatus": "Laat leeg om jouw status te herstellen.",
-    "addChatOrSubSpace": "Voeg chat of subspace toe",
     "pleaseEnterYourCurrentPassword": "Vul je huidige wachtwoord in",
     "passwordsDoNotMatch": "Wachtwoorden komen niet overeen",
     "thisDevice": "Dit apparaat:",
@@ -2423,7 +2139,7 @@
     "sendTypingNotificationsDescription": "Andere deelnemers in de chat kunnen zien wanneer je een bericht aan het typen bent.",
     "sendCanceled": "Versturen geannuleerd",
     "opacity": "Doorzichtigheid:",
-    "verifyOtherUserDescription": "Als je een persoon verifieert ben je er zeker van dat je echt met haar contact hebt. 💪\n\nWanneer je een verificatie start ziet de persoon een popup in de app. Hier staat een serie van emoji's of getallen die je met elkaar moet vergelijken.\n\nDe beste manier om dit te doen is in persoon of met een videogesprek. 👭",
+    "verifyOtherUserDescription": "Als je een persoon verifieert ben je er zeker van dat je echt met haar contact hebt. 💪\n\nWanneer je een verificatie start ziet de persoon een popup in de app. Hier staat een serie van emoji's of getallen die je met elkaar moet vergelijken.\n\nDe beste manier om dit te doen is in persoon of met een video oproep. 👭",
     "changeTheVisibilityOfChatHistory": "Zichtbaarheid van de chat-geschiedenis wijzigen",
     "sendRoomNotifications": "@room-meldingen versturen",
     "noticeChatBackupDeviceVerification": "Opmerking: Als al je apparaten zijn verbonden met de chat back-up worden ze automatisch geverifieerd.",
@@ -2479,12 +2195,6 @@
             }
         }
     },
-    "knockRestricted": "Kloppen is beperkt",
-    "goToSpace": "Ga naar space: {space}",
-    "@goToSpace": {
-        "type": "String",
-        "space": {}
-    },
     "contactServerSecurity": "Contact opnemen met serverbeveiliger",
     "newChatRequest": "📩 Nieuw chat verzoek",
     "updateInstalled": "🎉 Update {version} geïnstalleerd!",
@@ -2499,19 +2209,6 @@
     "changelog": "Wijzigingengeschiedenis",
     "loginWithMatrixId": "Inloggen met Matrix-ID",
     "calculatingFileSize": "Bestandsgrootte berekenen...",
-    "sendingAttachment": "Bijlage versturen...",
-    "generatingVideoThumbnail": "Video-voorbeeld genereren...",
-    "prepareSendingAttachment": "Bijlage versturen voorbereiden...",
-    "compressVideo": "Video comprimeren...",
-    "serverLimitReached": "Server limiet bereikt! Wacht {seconds} seconden...",
-    "@serverLimitReached": {
-        "type": "integer",
-        "placeholders": {
-            "seconds": {
-                "type": "int"
-            }
-        }
-    },
     "version": "Versie",
     "supportPage": "Supportpagina",
     "serverInformation": "Server-informatie:",
@@ -2539,20 +2236,7 @@
     "verifyOtherUser": "🔐 Persoon verifiëren",
     "verifyOtherDevice": "🔐 Ander apparaat verifiëren",
     "doesNotSeemToBeAValidHomeserver": "Dit lijkt geen ondersteunde server. Verkeerde URL?",
-    "sendingAttachmentCountOfCount": "Bijlage versturen {index} van {length}...",
-    "@sendingAttachmentCountOfCount": {
-        "type": "integer",
-        "placeholders": {
-            "index": {
-                "type": "int"
-            },
-            "length": {
-                "type": "int"
-            }
-        }
-    },
     "continueText": "Doorgaan",
-    "welcomeText": "Hallo hallo 👋 Dit is FluffyChat. Je kan inloggen op elke server die werkt met https://matrix.org. En dan chat je met iedereen. Het is een groot decentraal chat-netwerk!",
     "appWantsToUseForLogin": "Inloggen met '{server}'",
     "@appWantsToUseForLogin": {
         "type": "String",
@@ -2625,7 +2309,6 @@
     "optionalMessage": "(Optioneel) bericht...",
     "notSupportedOnThisDevice": "Niet ondersteund op dit apparaat",
     "commandHint_roomupgrade": "Upgradeer deze chat naar de aangegeven kamerversie",
-    "ignoreUser": "Persoon negeren",
     "pleaseWaitUntilInvited": "Wacht even alsjeblieft tot iemand van de chat je uitnodigt.",
     "approve": "Goedkeuren",
     "youHaveKnocked": "Je hebt geklopt",
@@ -2689,16 +2372,6 @@
             }
         }
     },
-    "startedAPoll": "{username} is een peiling begonnen.",
-    "@startedAPoll": {
-        "type": "String",
-        "placeholders": {
-            "username": {
-                "type": "String"
-            }
-        }
-    },
-    "poll": "Peiling",
     "startPoll": "Peiling starten",
     "endPoll": "Peiling beëindigen",
     "answersVisible": "Zichtbaar invullen",
@@ -2739,8 +2412,6 @@
     "attribution": "Toeschrijving",
     "skipChatBackup": "Chatback-up overslaan",
     "skipChatBackupWarning": "Weet je het zeker? Zonder chat back-up verlies je toegang tot je berichten als je van apparaat wisselt.",
-    "loadingMessages": "Berichten laden",
-    "setupChatBackup": "Chatback-up instellen",
     "changedTheChatDescription": "{username} heeft het onderwerp gewijzigd",
     "changedTheChatName": "{username} heeft de chatnaam gewijzigd",
     "noMoreResultsFound": "Geen resultaten meer gevonden",
@@ -2773,9 +2444,7 @@
     "createNewAccount": "Registreer nieuw account",
     "signUpGreeting": "FluffyChat is decentraal! Kies een server waar je wil voor jouw account en laten we gaan!",
     "signInGreeting": "Heb je al een Matrix account? Welkom terug! Kies jouw server en log in.",
-    "appIntro": "Met FluffyChat kan je chatten met je vrienden. Het is een veilige en decentrale [matrix] app! Lees meer op https://matrix.org als je wilt of kies registreren.",
     "theProcessWasCanceled": "Het proces is geannuleerd.",
-    "join": "Deelnemen",
     "searchOrEnterHomeserverAddress": "Zoek of voer serveradres in",
     "matrixId": "Matrix-ID",
     "setPowerLevel": "Rechtenniveau instellen",
@@ -2791,13 +2460,418 @@
         "description": "This should be a very short string because there is not much space in the button!"
     },
     "createNewChat": "Creëer nieuw chat",
-    "reset": "Herstellen",
-    "fluffyChatSupportBannerMessage": "Fluffy Chat heeft JOUW hulp nodig. _\n❤️❤️❤️\nFluffyChat zal altijd gratis zijn, maar ontwikkeling en hosting kost geld.\nDe toekomst van het project hangt af van steun van mensen zoals jij.",
-    "skipSupportingFluffyChat": "FluffyChat steunen overslaan",
-    "iDoNotWantToSupport": "Ik wil niet ondersteunen",
-    "iAlreadySupportFluffyChat": "Ik steun FluffyChat al",
+    "reset": "Resetten",
     "supportFluffyChat": "FluffyChat steunen",
     "support": "Steunen",
     "setLowPriority": "Lage prioriteit instellen",
-    "unsetLowPriority": "Lage prioriteit uitschakelen"
+    "unsetLowPriority": "Lage prioriteit uitschakelen",
+    "playSoundOnNotification": "Meldingsgeluid afspelen",
+    "addTag": "Tag toevoegen",
+    "removeTag": "Tag verwijderen",
+    "tagName": "Tagnaam",
+    "createNewTag": "Nieuwe tag maken",
+    "discardEdits": "Je hebt wijzigingen die nog niet zijn opgeslagen. Wil je de wijzigingen ongedaan maken?",
+    "@discardEdits": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "hideRoomsInSpaces": "Kamers in een space verbergen",
+    "possibleByYou": "Deze versie was alleen mogelijk dankzij jullie steun. FluffyChat blijft gratis, open source en volledig door de community gedreven.",
+    "showThumbnailsInTimeline": "Miniatuurafbeeldingen van foto’s en video’s weergeven",
+    "appSubtitle": "Veilige [matrix]-communicatie",
+    "appDescription": "Communiceer op een eenvoudige en voor iedereen toegankelijke manier via het gedecentraliseerde [matrix]-netwerk.",
+    "interactiveVerification": "Interactieve verificatie",
+    "interactiveVerificationDescription": "Als jullie naast elkaar zitten of via een beveiligd kanaal communiceren, kun je alle apparaten in één keer verifiëren door een beveiligingscode of emoji’s te vergelijken.",
+    "countUnverifiedDevices": "{count} niet-geverifieerde apparaten in de chat.",
+    "@countUnverifiedDevices": {
+        "type": "int",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "encryptedMessage": "Versleuteld bericht",
+    "unencryptedMessage": "Niet-versleuteld bericht",
+    "publicKey": "Publieke sleutel: {key}",
+    "@publicKey": {
+        "type": "String",
+        "placeholders": {
+            "key": {
+                "type": "String"
+            }
+        }
+    },
+    "deviceIdentityKey": "Apparaatidentificatiesleutel",
+    "showMore": "Toon meer",
+    "showLess": "Toon minder",
+    "messageCanOnlyBeReadByUser": "Je bericht is eind-tot-eind versleuteld en kan alleen gelezen worden door deze persoon:",
+    "messageCanOnlyBeReadByUsers": "Je bericht eind-tot-eind versleuteld en kan alleen gelezen worden door deze personen:",
+    "restoreBootstrapEmptyDevicesDescription": "Voer je wachtwoordzin of herstelsleutel in om dit apparaat te verifiëren en krijg toegang tot je berichten back-up.",
+    "@restoreBootstrapEmptyDevicesDescription": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "restoreBootstrapDevicesDescription": "Kies een van je andere apparaten om deze sessie te verifiëren:",
+    "@restoreBootstrapDevicesDescription": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "resetAccount": "Account resetten",
+    "@resetAccount": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "restoreCryptoIdentity": "Crypto-identiteit herstellen",
+    "@restoreCryptoIdentity": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "resetCryptoIdentity": "Crypto-identiteit resetten",
+    "@resetCryptoIdentity": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "setUpCryptoIdentity": "Crypto-identiteit instellen",
+    "@setUpCryptoIdentity": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "waitingForKeys": "Wachten op sleutels... Houd het andere apparaat alsjeblieft actief.",
+    "@waitingForKeys": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "noKeysTransmitted": "Er zijn geen sleutels verzonden. Probeer het opnieuw.",
+    "@noKeysTransmitted": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "unlock": "Ontgrendelen",
+    "@unlock": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "openFile": "Bestand openen",
+    "@openFile": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "resetAccountWarning": "Als je je account reset, verlies je voor altijd de toegang tot je oude berichten. Alle huidige apparaten moeten ook opnieuw geverifieerd worden. Voer deze actie alleen uit als je geen andere apparaten meer hebt om je sessie mee te verifiëren én je je herstelsleutel en wachtwoordzin kwijt bent!",
+    "@resetAccountWarning": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "newPassphraseDescription": "FluffyChat gebruikt eind-tot-eind versleuteling. Om je berichten niet te verliezen, kies alsjeblieft een sterke wachtwoordzin. Hiermee beveilig je je crypto-identiteit en je versleutelde berichten back-up.",
+    "@newPassphraseDescription": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "newPassphrase": "Nieuwe wachtwoordzin",
+    "@newPassphrase": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "repeatPassphrase": "Herhaal wachtwoordzin",
+    "@repeatPassphrase": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "passphrasesMatch": "Wachtwoordzinnen komen overeen",
+    "@passphrasesMatch": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "passphraseLengthRequirement": "Minstens 12 tekens lang.",
+    "@passphraseLengthRequirement": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "passphraseUpperAndLowerCaseRequirement": "Bevat hoofdletter en kleine letters.",
+    "@passphraseUpperAndLowerCaseRequirement": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "passphraseSpecialCharactersRequirement": "Bevat speciale tekens.",
+    "@passphraseSpecialCharactersRequirement": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "passphraseNumberRequirement": "Bevat een nummer.",
+    "@passphraseNumberRequirement": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "storeRecoveryKeyDescription": "Let op, bewaar je herstelsleutel zorgvuldig zodat je je versleutelde berichten en crypto-identiteit kan herstellen.",
+    "@storeRecoveryKeyDescription": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "saveAsFile": "Bewaar als bestand",
+    "@saveAsFile": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "youAreReadyToStart": "Je bent klaar om te beginnen!",
+    "noUserKeyFound": "Geen persoonssleutel gevonden",
+    "@noUserKeyFound": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "knownSince": "Bekend sinds: {date}",
+    "@knownSince": {
+        "type": "String",
+        "placeholders": {
+            "date": {
+                "type": "String"
+            }
+        }
+    },
+    "unsignedDevice": "Apparaat zonder verificatie",
+    "@unsignedDevice": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "signedDevice": "Geverifieerd apparaat",
+    "@signedDevice": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "noCurve25519KeyFound": "Geen curve25519-sleutel gevonden",
+    "@noCurve25519KeyFound": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "messageNotDecryptable": "Bericht niet te ontsleutelen",
+    "today": "Vandaag",
+    "sending": "Verzenden",
+    "generatingThumbnail": "Miniatuur-afbeelding genereren",
+    "encrypting": "Versleutelen",
+    "uploading": "Uploaden",
+    "edited": "(bewerkt)",
+    "couldNotBeSent": "Kan niet worden gestuurd",
+    "yesterday": "Gisteren",
+    "resetRecoveryKey": "Herstelsleutel resetten",
+    "pleaseEnter6Digits": "Voer 6 getallen in om de app-vergrendeling in te schakelen.",
+    "disableAppLock": "App-vergrendeling uitschakelen",
+    "disableAppLockAreYouSure": "Weet je zeker dat je de app-vergrendeling wilt uitschakelen?",
+    "enableBiometrics": "Biometrische authenticatie inschakelen",
+    "disableBiometrics": "Biomedische authenticatie uitschakelen",
+    "biometricsDescription": "Met biometrische authenticatie kan je de app ontgrendelen met je gezicht of vingerafdruk. De mogelijkheden hangen af van je apparaat.",
+    "useAppLock": "App-vergrendeling gebruiken",
+    "unlockWithBiometrics": "Met biometrische authenticatie ontgrendelen",
+    "resetPin": "Pincode resetten",
+    "forwardCountMessages": "{count, plural, =1{Een bericht} other{{count} berichten}} doorsturen?",
+    "@forwardCountMessages": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "editImage": "Afbeelding wijzigen",
+    "@editImage": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "rotateLeft": "Linksom draaien",
+    "@rotateLeft": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "rotateRight": "Rechtsom draaien",
+    "@rotateRight": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "mirror": "Spiegelen",
+    "@mirror": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "save": "Opslaan",
+    "@save": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "draw": "Tekenen",
+    "@draw": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "undo": "Herstel",
+    "@undo": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "clear": "Ongedaan maken",
+    "@clear": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "eraser": "Gummen",
+    "@eraser": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "crop": "Bijsnijden",
+    "@crop": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "loadingMessages": "Berichten laden...",
+    "buildDoesNotSupportFirebase": "Deze versie ondersteunt geen firebase cloud messaging.",
+    "unableToRegisterDeviceForFirebase": "Niet in staat om het apparaat te registreren voor firebase cloud messaging.",
+    "unifiedPushDistributors": "Unified Push diensten:",
+    "accountsAndSettings": "Accounts en instellingen",
+    "@accountsAndSettings": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "sendingFilesDoNotExit": "{count} bestanden sturen... Even geduld ajb!",
+    "@sendingFilesDoNotExit": {
+        "type": "String",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "compressingVideo": "Video comprimeren...",
+    "doubleTapToReact": "Dubbele tik om te reageren",
+    "doubleTapToReactDescription": "Dubbele tik op een bericht om te reageren of tekst te selecteren",
+    "doubleTapReaction": "Dubbele tik reactie",
+    "shareCrashReports": "Foutmeldingen delen",
+    "shareCrashReportsDescription": "Automatisch foutmeldingen delen met de ontwikkelaars?",
+    "countActiveCallMembers": "{count} actieve oproep deelnemers",
+    "@countActiveCallMembers": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "enterCall": "Oproep opnemen",
+    "videoCallsBetaWarning": "Video oproepen zijn een beta functie. Er zijn mogelijk fouten of onverwachte reacties. We horen graag je feedback.",
+    "noDevicesFound": "Geen apparaten gevonden",
+    "incomingCall": "Inkomende oproep",
+    "videoCall": "Video oproepen",
+    "voiceCall": "Spraakoproep",
+    "missedCall": "Oproep gemist",
+    "callBack": "Terugbellen",
+    "hangUp": "Ophangen",
+    "waitingForParticipant": "Wachten op deelnemer...",
+    "decline": "Weigeren",
+    "startCall": "Start een oproep",
+    "selectCamera": "Camera selecteren",
+    "selectMicrophone": "Microfoon selecteren",
+    "selectSpeaker": "Speaker selecteren",
+    "toggleMicrophone": "Microfoon aan/uit",
+    "toggleCamera": "Camera aan/uit",
+    "startScreensharing": "Schermdelen starten",
+    "stopScreensharing": "Schermdelen stoppen",
+    "raiseHand": "Hand opsteken",
+    "stopRaiseHand": "Hand omlaag",
+    "preferSpeaker": "Voorkeur aan speaker",
+    "unexpectedErrorOccurded": "Helaas is er een onverwachte fout opgetreden: {msg}",
+    "@unexpectedErrorOccurded": {
+        "placeholders": {
+            "msg": {
+                "type": "String"
+            }
+        }
+    },
+    "incomingCallFrom": "Inkomende oproep van {user}",
+    "@incomingCallFrom": {
+        "placeholders": {
+            "user": {
+                "type": "String"
+            }
+        }
+    },
+    "serverRespondedWithError": "De server geeft een foutmelding: {error}",
+    "@serverRespondedWithError": {
+        "placeholders": {
+            "error": {
+                "type": "String"
+            }
+        }
+    },
+    "updateAvailable": "Update {version} beschikbaar",
+    "@updateAvailable": {
+        "type": "String",
+        "placeholders": {
+            "version": {
+                "type": "String"
+            }
+        }
+    },
+    "download": "Downloaden",
+    "sharedLocation": "Gedeelde locatie",
+    "pasteImage": "Afbeelding plakken",
+    "noImageInClipboard": "Geen afbeelding op het klembord",
+    "doYouAlsoWantToBlock": "Wil je deze persoon ook blokkeren?",
+    "declineAndBlock": "Afwijzen en blokkeren",
+    "senderHasInvitedYouToTheChat": "{sender} heeft je uitgenodigd voor de chat '{nameOrAlias}'.",
+    "@senderHasInvitedYouToTheChat": {
+        "placeholders": {
+            "sender": {
+                "type": "String"
+            },
+            "nameOrAlias": {
+                "type": "String"
+            }
+        }
+    },
+    "senderHasInvitedYouToTheSpace": "{sender} heeft je uitgenodigd voor de space '{nameOrAlias}'.",
+    "@senderHasInvitedYouToTheSpace": {
+        "placeholders": {
+            "sender": {
+                "type": "String"
+            },
+            "nameOrAlias": {
+                "type": "String"
+            }
+        }
+    },
+    "senderMessage": "{sender}: {message}",
+    "@senderMessage": {
+        "placeholders": {
+            "sender": {
+                "type": "String"
+            },
+            "message": {
+                "type": "String"
+            }
+        }
+    },
+    "spoiler": "Spoiler",
+    "startedAPoll": "{username} is een poll begonnen",
+    "@startedAPoll": {
+        "type": "String",
+        "placeholders": {
+            "username": {
+                "type": "String"
+            }
+        }
+    },
+    "votedInAPoll": "{username} heeft gestemd in een poll",
+    "@votedInAPoll": {
+        "type": "String",
+        "placeholders": {
+            "username": {
+                "type": "String"
+            }
+        }
+    },
+    "add": "Toevoegen",
+    "willBeCreatedInSpace": "Zal worden gemaakt in de space {space}.",
+    "@willBeCreatedInSpace": {
+        "placeholders": {
+            "space": {
+                "type": "String"
+            }
+        }
+    },
+    "newGroup": "Nieuwe groep"
 }

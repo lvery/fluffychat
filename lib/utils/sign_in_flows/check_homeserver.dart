@@ -1,9 +1,7 @@
-import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
-
-import 'package:go_router/go_router.dart';
-import 'package:matrix/matrix.dart';
-import 'package:url_launcher/url_launcher_string.dart';
+// SPDX-FileCopyrightText: 2019-Present Christian Kußowski
+// SPDX-FileCopyrightText: 2019-Present Contributors to FluffyChat
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
 
 import 'package:fluffychat/config/setting_keys.dart';
 import 'package:fluffychat/l10n/l10n.dart';
@@ -14,6 +12,11 @@ import 'package:fluffychat/utils/sign_in_flows/oidc_login.dart';
 import 'package:fluffychat/utils/sign_in_flows/sso_login.dart';
 import 'package:fluffychat/widgets/adaptive_dialogs/show_ok_cancel_alert_dialog.dart';
 import 'package:fluffychat/widgets/matrix.dart';
+import 'package:flutter/foundation.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:matrix/matrix.dart';
+import 'package:url_launcher/url_launcher_string.dart';
 
 Future<void> connectToHomeserverFlow(
   PublicHomeserverData homeserverData,
@@ -40,6 +43,7 @@ Future<void> connectToHomeserverFlow(
 
     if ((kIsWeb || PlatformInfos.isLinux) &&
         (supportsSso || authMetadata != null || (signUp && regLink != null))) {
+      if (!context.mounted) return;
       final consent = await showOkCancelAlertDialog(
         context: context,
         title: l10n.appWantsToUseForLogin(homeserverInput),
@@ -47,7 +51,9 @@ Future<void> connectToHomeserverFlow(
         okLabel: l10n.continueText,
       );
       if (consent != OkCancelResult.ok) return;
+      if (!context.mounted) return;
     }
+    if (!context.mounted) return;
 
     if (authMetadata != null && AppSettings.enableMatrixNativeOIDC.value) {
       await oidcLoginFlow(client, context, signUp);
@@ -57,12 +63,13 @@ Future<void> connectToHomeserverFlow(
       if (signUp && regLink != null) {
         await launchUrlString(regLink);
       }
+      if (!context.mounted) return;
       final pathSegments = List.of(
         GoRouter.of(context).routeInformationProvider.value.uri.pathSegments,
       );
-      pathSegments.removeLast();
+      if (pathSegments.last != 'home') pathSegments.removeLast();
       pathSegments.add('login');
-      context.go('/${pathSegments.join('/')}', extra: client);
+      context.push('/${pathSegments.join('/')}', extra: client);
       setState(AsyncSnapshot.withData(ConnectionState.done, true));
       return;
     }

@@ -6,27 +6,40 @@ on:
 
 jobs:
   code_tests:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
-      - uses: actions/checkout@v6
-      - uses: webiny/action-conventional-commits@v1.3.1
+      - uses: actions/checkout@v7
+      - uses: webiny/action-conventional-commits@v1.4.2
+      - name: Check licenses
+        uses: fsfe/reuse-action@v6
       - run: ./scripts/generate-locale-config.sh
+      - run: ./scripts/sync-ios-localizations.sh
       - run: git diff --exit-code
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version-file: .tool_versions.yaml
+          flutter-version-file: .fvmrc
           cache: true
-      - name: Check for unused translations
-        run: flutter pub run translations_cleaner list-unused-terms -a
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Check for empty translations
+        run: |
+          if grep -rn '": ""' lib/l10n/*.arb; then
+            echo "❌ Found empty translation strings."
+            exit 1
+          fi
       - run: flutter pub get
       - name: Check if pubspec.lock is up to date
         run: git diff --exit-code pubspec.lock
       - name: Check formatting
         run: dart format lib/ test/ --set-exit-if-changed
-      - name: Check import formatting
-        run: dart run import_sorter:main --no-comments --exit-if-changed
       - name: Check license compliance
         run: dart run license_checker check-licenses -c licenses.yaml --problematic
+      - name: Check for unused translations
+        run: |
+          dart pub global activate sweeper
+          # sweeper only scans Dart, so keep the keys the iOS Notification Service Extension uses:
+          ios_keys=$(grep -ohE 'String\(localized: "[A-Za-z0-9]+", defaultValue:' "ios/Notification Service Extension/"*.swift |
+            sed -E 's/^String\(localized: "([A-Za-z0-9]+)".*/\1/' | sort -u | paste -sd, -)
+          dart pub global run sweeper check --keep "$ios_keys"
       - run: flutter analyze
       - name: Search unused dependencies
         run: |
@@ -43,26 +56,51 @@ jobs:
             echo "❌ Found commented-out Dart code ending with semicolon."
             exit 1
           fi
+      - name: Check for checked in google services
+        run: |
+          if grep -niE 'firebase|fcm_shared_isolate' pubspec.lock; then
+            echo "❌ Found Firebase in pubspec.lock. Did you commit the result of add-firebase-messaging.sh?"
+            exit 1
+          fi
       - name: Add Firebase Messaging
         run: ./scripts/add-firebase-messaging.sh
       - run: flutter analyze
+
+  flutter_tests:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version-file: .fvmrc
+          cache: true
+      - uses: dtolnay/rust-toolchain@stable
+      - run: flutter pub get
+      - run: dart run golden_screenshot:download_apple_fonts
       - run: flutter test
+      - name: Update goldens
+        if: failure()
+        run: flutter test test/screenshots --update-goldens
+      - name: Upload updated goldens
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: goldens
+          path: test/metadata/
 
   build_debug_apk:
     needs: [ code_tests ]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free_up_space
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version-file: .tool_versions.yaml
+          flutter-version-file: .fvmrc
           cache: true
-      - uses: moonrepo/setup-rust@v1
-        with:
-          cache: true
+      - uses: dtolnay/rust-toolchain@stable
       - name: Cache Gradle
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: |
             ~/.gradle/caches
@@ -79,19 +117,18 @@ jobs:
 
   build_debug_web:
     needs: [ code_tests ]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version-file: .tool_versions.yaml
+          flutter-version-file: .fvmrc
           cache: true
-      - uses: moonrepo/setup-rust@v1
-      - run: rustup component add rust-src --toolchain nightly-x86_64-unknown-linux-gnu
       - run: flutter pub get
       - name: Prepare web
         run: ./scripts/prepare-web.sh
-      - run: flutter build web --dart-define=WITH_SEMANTICS=true
+      - run: git diff --exit-code
+      - run: flutter build web
       - name: Upload Web Build
         uses: actions/upload-artifact@v7
         with:
@@ -103,17 +140,17 @@ jobs:
     strategy:
       matrix:
         arch: [ x64, arm64 ]
-    runs-on: ${{ matrix.arch == 'arm64' && 'ubuntu-24.04-arm' || 'ubuntu-latest'}}
+    runs-on: ${{ matrix.arch == 'arm64' && 'ubuntu-26.04-arm' || 'ubuntu-26.04'}}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Install dependencies
-        run: sudo apt-get update && sudo apt-get install git wget curl clang cmake ninja-build pkg-config libgtk-3-dev libblkid-dev liblzma-dev libjsoncpp-dev cmake-data libsecret-1-dev libsecret-1-0 librhash0 libwebkit2gtk-4.1-dev -y
-      - run: echo "FLUTTER_VERSION=$(yq '.environment.flutter' < .tool_versions.yaml)" >> $GITHUB_ENV
+        run: sudo apt-get update && sudo apt-get install git wget curl clang cmake ninja-build pkg-config libgtk-3-dev libblkid-dev liblzma-dev libjsoncpp-dev cmake-data libsecret-1-dev libsecret-1-0 librhash1 libssl-dev libwebkit2gtk-4.1-dev libpulse-dev -y
+      - run: echo "FLUTTER_VERSION=$(yq '.flutter' < .fvmrc)" >> $GITHUB_ENV
       - name: Install Flutter
         run: |
           git clone --branch ${{ env.FLUTTER_VERSION }} https://github.com/flutter/flutter.git
           ./flutter/bin/flutter doctor
-      - uses: moonrepo/setup-rust@v1
+      - uses: dtolnay/rust-toolchain@stable
       - run: ./flutter/bin/flutter pub get
       - run: ./flutter/bin/flutter build linux --target-platform linux-${{ matrix.arch }}
 
@@ -121,26 +158,65 @@ jobs:
     needs: [ code_tests ]
     runs-on: macos-15
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version-file: .tool_versions.yaml
+          flutter-version-file: .fvmrc
           cache: true
-      - name: Use Xcode 16.4
-        run: sudo xcode-select --switch /Applications/Xcode_16.4.app
-      - run: brew install sqlcipher
-      - uses: moonrepo/setup-rust@v1
-      - name: Add Firebase Messaging
-        run: |
-          flutter pub add fcm_shared_isolate:0.1.0
-          sed -i '' 's,//<GOOGLE_SERVICES>,,g' lib/utils/background_push.dart
+      - name: Use specific XCode version
+        run: sudo xcode-select --switch /Applications/Xcode_26.3.app
+      - run: ./scripts/add-firebase-messaging.sh
       - run: flutter pub get
       - run: flutter build ios --no-codesign
 
+  build_debug_macos:
+    needs: [ code_tests ]
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version-file: .fvmrc
+          cache: true
+      - name: Use specific XCode version
+        run: sudo xcode-select --switch /Applications/Xcode_26.3.app
+      - name: Use ad-hoc code signing
+        run: |
+          sed -i '' \
+            -e 's/CODE_SIGN_IDENTITY = "Apple Development";/CODE_SIGN_IDENTITY = "-";/' \
+            -e 's/CODE_SIGN_STYLE = Automatic;/CODE_SIGN_STYLE = Manual;/' \
+            -e 's/DEVELOPMENT_TEAM = [A-Z0-9]*;/DEVELOPMENT_TEAM = "";/' \
+            macos/Runner.xcodeproj/project.pbxproj
+          /usr/libexec/PlistBuddy -c "Delete :keychain-access-groups" macos/Runner/DebugProfile.entitlements
+      - run: flutter pub get
+      - run: flutter build macos --debug
+
+  build_debug_windows:
+    needs: [ code_tests ]
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      # Workaround for https://github.com/subosito/flutter-action/issues/408
+      - run: choco install unzip -y 
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version-file: .fvmrc
+          cache: true
+      - uses: dtolnay/rust-toolchain@stable
+      - run: choco install innosetup -y
+      - run: flutter pub get
+      - run: flutter build windows --debug
+      - run: ./scripts/package-windows.ps1 -BuildMode Debug
+      - name: Upload Debug Installer
+        uses: actions/upload-artifact@v7
+        with:
+          name: debug-windows-x64-setup
+          path: build/windows/installer/fluffychat-windows-x64-setup.exe
+
   integration_test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     timeout-minutes: 60
-    needs: [ build_debug_apk ]
+    needs: [ code_tests ]
     strategy:
       matrix:
         api-level: [34]
@@ -150,11 +226,7 @@ jobs:
       ANDROID_AVD_HOME: /home/runner/.android/avd
       AVD_CONFIG_PATH: "~/.android/avd/test.avd/config.ini"
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/download-artifact@v8
-        with:
-          name: debug-apk-x64
-          path: .
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free_up_space
       # https://github.blog/changelog/2023-02-23-hardware-accelerated-android-virtualization-on-actions-windows-and-linux-larger-hosted-runners/
       - name: Enable KVM group perms
@@ -163,7 +235,7 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
       - name: AVD cache
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         id: avd-cache
         with:
           path: ~/.android/*
@@ -175,7 +247,7 @@ jobs:
           api-level: ${{ matrix.api-level }}
           target: google_apis
           arch: x86_64
-          cores: 16
+          cores: 4
           ndk: 28.2.13676358
           force-avd-creation: false
           disk-size: 4096M
@@ -198,28 +270,19 @@ jobs:
             echo "Generated AVD snapshot for caching."
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version-file: .tool_versions.yaml
+          flutter-version-file: .fvmrc
           cache: true
-      - uses: remarkablemark/setup-maestro-cli@v1
-      - name: Load integration test env
-        run: cat integration_test/data/integration_users.env >> $GITHUB_ENV
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Cache Gradle
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
+          restore-keys: gradle-${{ runner.os }}-
       - name: Prepare Homeserver
-        run: |
-          docker run -d --name synapse --tmpfs /data \
-          --volume="$(pwd)/integration_test/synapse/data/homeserver.yaml":/data/homeserver.yaml:rw \
-          --volume="$(pwd)/integration_test/synapse/data/localhost.log.config":/data/localhost.log.config:rw \
-          -p 80:80 matrixdotorg/synapse:latest
-          while ! curl -XGET "http://$HOMESERVER/_matrix/client/v3/login" >/dev/null 2>/dev/null; do
-          echo "Waiting for homeserver to be available... (GET http://$HOMESERVER/_matrix/client/v3/login)"
-            sleep 2
-          done
-
-          echo "Homeserver is online!"
-
-          # create users
-          curl -fS --retry 3 -XPOST -d "{\"username\":\"$USER1_NAME\", \"password\":\"$USER1_PW\", \"inhibit_login\":true, \"auth\": {\"type\":\"m.login.dummy\"}}" "http://$HOMESERVER/_matrix/client/r0/register"
-          curl -fS --retry 3 -XPOST -d "{\"username\":\"$USER2_NAME\", \"password\":\"$USER2_PW\", \"inhibit_login\":true, \"auth\": {\"type\":\"m.login.dummy\"}}" "http://$HOMESERVER/_matrix/client/r0/register"
-
+        run: ./scripts/prepare_integration_test.sh
       - name: Integration tests
         id: integration_tests
         uses: reactivecircus/android-emulator-runner@v2
@@ -234,16 +297,4 @@ jobs:
           ram-size: 4096M
           sdcard-path-or-size: 4096M
           emulator-options: -no-snapshot-save -no-window -wipe-data -accel on -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-          script: |
-            flutter run --use-application-binary=$PWD/app-debug.apk > flutter_logs.txt 2>&1 &
-            FLUTTER_PID=$!
-            maestro test integration_test/login.yaml --env HOMESERVER=10.0.2.2 --env USER1_NAME=${USER1_NAME} --env USER1_PW=${USER1_PW}
-            kill $FLUTTER_PID 2>/dev/null || true
-            cp flutter_logs.txt ~/.maestro/tests/
-      - name: Upload Flutter and Maestro logs
-        if: failure()
-        uses: actions/upload-artifact@v7
-        with:
-          name: maestro-logs
-          path: ~/.maestro/tests
-          if-no-files-found: ignore
+          script: flutter test integration_test/mobile_test.dart

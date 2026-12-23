@@ -15,30 +15,94 @@
 
 default_platform(:ios)
 
-platform :ios do
-  desc "Push a new beta build to TestFlight"
-  lane :beta do
+def setup_signing()
+    setup_ci
     increment_build_number(
       xcodeproj: "Runner.xcodeproj",
       build_number: latest_testflight_build_number + 1
     )
-    re = /version:\s([0-9]*\.[0-9]*\.[0-9]*)\+[0-9]*/i
-    config = File.read("../../pubspec.yaml")
-    version_name = config.match(re).captures[0]
-    increment_version_number(version_number: version_name)
-    build_app(workspace: "Runner.xcworkspace", scheme: "Runner")
-    upload_to_testflight(
-      distribute_external: true,
-      groups: "FluffyChat Betatest",
-      changelog: "This is a release candidate for FluffyChat. Please test if the app is overall in a good condition before we push this to production.",
+    match(type: 'appstore', readonly: true)
+
+    # we need to manually set the profiles and disable automatic signing to use the files from fastlane match
+    update_code_signing_settings(
+      use_automatic_signing: false,
+      path: "Runner.xcodeproj",
+      targets: "Runner",
+      profile_name: "match AppStore im.fluffychat.app",
+      code_sign_identity: "Apple Distribution",
+      build_configurations: "Release"
     )
-  end
+    update_code_signing_settings(
+      use_automatic_signing: false,
+      path: "Runner.xcodeproj",
+      targets: "FluffyChat Share",
+      profile_name: "match AppStore im.fluffychat.app.FluffyChat-Share",
+      code_sign_identity: "Apple Distribution",
+      build_configurations: "Release"
+    )
+    update_code_signing_settings(
+      use_automatic_signing: false,
+      path: "Runner.xcodeproj",
+      targets: "Notification Service Extension",
+      profile_name: "match AppStore im.fluffychat.app.Notification-Service-Extension",
+      code_sign_identity: "Apple Distribution",
+      build_configurations: "Release"
+    )
 end
 
-lane :release do
-  capture_screenshots                  # generate new screenshots for the App Store
-  sync_code_signing(type: "appstore")  # see code signing guide for more information
-  build_app(scheme: "Runner")
-  upload_to_app_store                  # upload your app to App Store Connect
-  slack(message: "Successfully uploaded a new App Store build")
+def prepare_flutter()
+    sh("../../scripts/add-firebase-messaging.sh")
+    sh("flutter", "clean")
+    sh("flutter", "pub", "get")
+    sh("flutter", "build", "ios", "--config-only", "--no-codesign", "--release")
+end
+
+platform :ios do
+  desc "Push a new release candidate to TestFlight"
+  lane :rc do
+    app_store_connect_api_key(
+      key_id: "DZ7AV6DHSV",
+      issuer_id: "6297c3b0-c8cf-4c26-a447-cad744461fa8",
+      key_content: ENV['APP_STORE_API_KEY'],
+      in_house: false
+    )
+    setup_signing()
+    prepare_flutter()
+    build_app(
+      workspace: "Runner.xcworkspace",
+      scheme: "Runner",
+      export_method: "app-store",
+      export_options: { manageAppVersionAndBuildNumber: false }
+    )
+    upload_to_testflight(
+      distribute_external: true,
+      groups: "Beta",
+      changelog: "Please search for regressions and report them on: https://github.com/krille-chan/fluffychat/issues"
+    )
+  end
+
+  desc "Releases to the AppStore"
+  lane :release do
+    app_store_connect_api_key(
+      key_id: "DZ7AV6DHSV",
+      issuer_id: "6297c3b0-c8cf-4c26-a447-cad744461fa8",
+      key_content: ENV['APP_STORE_API_KEY'],
+      in_house: false
+    )
+    setup_signing()
+    prepare_flutter()
+    build_app(
+      workspace: "Runner.xcworkspace",
+      scheme: "Runner",
+      export_method: "app-store",
+      export_options: { manageAppVersionAndBuildNumber: false }
+    )
+    upload_to_app_store(
+      submit_for_review: true,
+      automatic_release: true,
+      force: true,
+      skip_screenshots: true,
+      run_precheck_before_submit: false,
+    )
+  end
 end

@@ -1,9 +1,7 @@
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-
-import 'package:flutter_linkify/flutter_linkify.dart';
-import 'package:go_router/go_router.dart';
-import 'package:matrix/matrix.dart';
+// SPDX-FileCopyrightText: 2019-Present Christian Kußowski
+// SPDX-FileCopyrightText: 2019-Present Contributors to FluffyChat
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
 
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/l10n/l10n.dart';
@@ -13,6 +11,12 @@ import 'package:fluffychat/widgets/adaptive_dialogs/adaptive_dialog_action.dart'
 import 'package:fluffychat/widgets/adaptive_dialogs/show_text_input_dialog.dart';
 import 'package:fluffychat/widgets/avatar.dart';
 import 'package:fluffychat/widgets/presence_builder.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_linkify/flutter_linkify.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:matrix/matrix.dart';
+
 import '../../utils/url_launcher.dart';
 import '../future_loading_dialog.dart';
 import '../hover_builder.dart';
@@ -42,10 +46,7 @@ class UserDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     final client = Matrix.of(context).client;
     final directChatRoomId = client.getDirectChatFromUserId(profile.userId);
-    final displayname =
-        profile.displayName ??
-        profile.userId.localpart ??
-        L10n.of(context).user;
+    final displayname = profile.displayName ?? profile.userId.localpart;
     var copied = false;
     final theme = Theme.of(context);
     final avatar = profile.avatarUrl;
@@ -65,7 +66,7 @@ class UserDialog extends StatelessWidget {
                 ).lastActiveAgo(lastActiveTimestamp.localizedTimeShort(context))
               : null;
           return Column(
-            spacing: 16,
+            spacing: 8,
             mainAxisSize: .min,
             crossAxisAlignment: .stretch,
             children: [
@@ -76,6 +77,7 @@ class UserDialog extends StatelessWidget {
                     mxContent: avatar,
                     name: displayname,
                     size: Avatar.defaultSize * 1.5,
+                    animated: true,
                     onTap: avatar != null
                         ? () => showDialog(
                             context: context,
@@ -177,6 +179,7 @@ class UserDialog extends StatelessWidget {
                         ).scale(1),
                         textAlign: TextAlign.start,
                         options: const LinkifyOptions(humanize: false),
+                        style: TextStyle(color: theme.colorScheme.onSurface),
                         linkStyle: TextStyle(
                           color: theme.colorScheme.primary,
                           decoration: TextDecoration.underline,
@@ -221,6 +224,7 @@ class UserDialog extends StatelessWidget {
                               hintText: L10n.of(context).reason,
                             );
                             if (reason == null || reason.isEmpty) return;
+                            if (!context.mounted) return;
                             await showFutureLoadingDialog(
                               context: context,
                               future: () => Matrix.of(
@@ -246,7 +250,8 @@ class UserDialog extends StatelessWidget {
                         final router = GoRouter.of(context);
                         final roomIdResult = await showFutureLoadingDialog(
                           context: context,
-                          future: () => client.startDirectChat(profile.userId),
+                          future: () =>
+                              client.startDirectChat(UserId(profile.userId)),
                         );
                         final roomId = roomIdResult.result;
                         if (roomId == null) return;

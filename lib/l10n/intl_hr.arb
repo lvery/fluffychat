@@ -78,7 +78,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "areGuestsAllowedToJoin": "Smiju li se gosti pridružiti",
+    "areGuestsAllowedToJoin": "Smiju li se gosti pridružiti?",
     "@areGuestsAllowedToJoin": {
         "type": "String",
         "placeholders": {}
@@ -175,30 +175,6 @@
         "type": "String",
         "placeholders": {
             "username": {
-                "type": "String"
-            }
-        }
-    },
-    "changedTheChatDescriptionTo": "{username} je promijenio/la opis chata u: '{description}'",
-    "@changedTheChatDescriptionTo": {
-        "type": "String",
-        "placeholders": {
-            "username": {
-                "type": "String"
-            },
-            "description": {
-                "type": "String"
-            }
-        }
-    },
-    "changedTheChatNameTo": "{username} je promijenio/la ime chata u: '{chatname}'",
-    "@changedTheChatNameTo": {
-        "type": "String",
-        "placeholders": {
-            "username": {
-                "type": "String"
-            },
-            "chatname": {
                 "type": "String"
             }
         }
@@ -351,11 +327,6 @@
     },
     "chatBackup": "Sigurnosna kopija chata",
     "@chatBackup": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "chatBackupDescription": "Tvoje poruke su osigurane s ključem za obnavljanje. Pazi da ga ne izgubiš.",
-    "@chatBackupDescription": {
         "type": "String",
         "placeholders": {}
     },
@@ -513,7 +484,7 @@
             }
         }
     },
-    "countParticipants": "Broj sudionika: {count}",
+    "countParticipants": "{count, plural, =1{1 sudionik} few{{count} sudionika} other{{count} sudionika}}",
     "@countParticipants": {
         "type": "String",
         "placeholders": {
@@ -588,23 +559,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "device": "Uređaj",
-    "@device": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "deviceId": "ID oznaka uređaja",
-    "@deviceId": {
-        "type": "String",
-        "placeholders": {}
-    },
     "devices": "Uređaji",
     "@devices": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "directChats": "Izravni chatovi",
-    "@directChats": {
         "type": "String",
         "placeholders": {}
     },
@@ -650,16 +606,6 @@
     },
     "emoteInvalid": "Neispravna kratica emotikona!",
     "@emoteInvalid": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "emotePacks": "Paketi emotikona za sobu",
-    "@emotePacks": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "emoteSettings": "Postavke emotikona",
-    "@emoteSettings": {
         "type": "String",
         "placeholders": {}
     },
@@ -717,26 +663,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "everythingReady": "Sve je spremno!",
-    "@everythingReady": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "extremeOffensive": "Izrazito uvredljiv",
-    "@extremeOffensive": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "fileName": "Ime datoteke",
-    "@fileName": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "fluffychat": "FluffyChat",
-    "@fluffychat": {
-        "type": "String",
-        "placeholders": {}
-    },
     "fontSize": "Veličina fonta",
     "@fontSize": {
         "type": "String",
@@ -759,11 +685,6 @@
     },
     "group": "Grupiraj",
     "@group": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "groupIsPublic": "Grupa je javna",
-    "@groupIsPublic": {
         "type": "String",
         "placeholders": {}
     },
@@ -808,23 +729,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "hideRedactedEvents": "Sakrij promijenjene događaje",
-    "@hideRedactedEvents": {
-        "type": "String",
-        "placeholders": {}
-    },
     "hideUnknownEvents": "Sakrij nepoznate događaje",
     "@hideUnknownEvents": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "howOffensiveIsThisContent": "Koliko je ovaj sadržaj uvredljiv?",
-    "@howOffensiveIsThisContent": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "id": "ID",
-    "@id": {
         "type": "String",
         "placeholders": {}
     },
@@ -845,11 +751,6 @@
     },
     "incorrectPassphraseOrKey": "Neispravna lozinka ili ključ za obnavljanje",
     "@incorrectPassphraseOrKey": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "inoffensive": "Neuvredljiv",
-    "@inoffensive": {
         "type": "String",
         "placeholders": {}
     },
@@ -1031,11 +932,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "needPantalaimonWarning": "Za trenutačno korištenje obostranog šifriranja trebaš Pantalaimon.",
-    "@needPantalaimonWarning": {
-        "type": "String",
-        "placeholders": {}
-    },
     "newChat": "Novi chat",
     "@newChat": {
         "type": "String",
@@ -1076,11 +972,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "none": "Ništa",
-    "@none": {
-        "type": "String",
-        "placeholders": {}
-    },
     "noPasswordRecoveryDescription": "Još nisi dodao/la način za obnavljanje lozinke.",
     "@noPasswordRecoveryDescription": {
         "type": "String",
@@ -1110,23 +1001,8 @@
             }
         }
     },
-    "offensive": "Uvredljiv",
-    "@offensive": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "offline": "Nepovezano s internetom",
-    "@offline": {
-        "type": "String",
-        "placeholders": {}
-    },
     "ok": "U redu",
     "@ok": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "online": "Povezano s internetom",
-    "@online": {
         "type": "String",
         "placeholders": {}
     },
@@ -1190,24 +1066,10 @@
         "type": "String",
         "placeholders": {}
     },
-    "pickImage": "Odaberi sliku",
-    "@pickImage": {
-        "type": "String",
-        "placeholders": {}
-    },
     "pin": "Prikvači",
     "@pin": {
         "type": "String",
         "placeholders": {}
-    },
-    "play": "Sviraj {fileName}",
-    "@play": {
-        "type": "String",
-        "placeholders": {
-            "fileName": {
-                "type": "String"
-            }
-        }
     },
     "pleaseChooseAPasscode": "Odaberi lozinku",
     "@pleaseChooseAPasscode": {
@@ -1216,11 +1078,6 @@
     },
     "pleaseClickOnLink": "Pritisni poveznicu u e-mailu i zatim nastavi.",
     "@pleaseClickOnLink": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "pleaseEnter4Digits": "Upiši 4 znamenke ili ostavi prazno, za deaktiviranje zaključavanja programa.",
-    "@pleaseEnter4Digits": {
         "type": "String",
         "placeholders": {}
     },
@@ -1254,18 +1111,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pushRules": "Pravila slanja",
-    "@pushRules": {
-        "type": "String",
-        "placeholders": {}
-    },
     "reason": "Razlog",
     "@reason": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "recording": "Snimanje",
-    "@recording": {
         "type": "String",
         "placeholders": {}
     },
@@ -1280,11 +1127,6 @@
     },
     "redactMessage": "Ispravi poruku",
     "@redactMessage": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "register": "Registracija",
-    "@register": {
         "type": "String",
         "placeholders": {}
     },
@@ -1312,15 +1154,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "removedBy": "Uklonjeno od {username}",
-    "@removedBy": {
-        "type": "String",
-        "placeholders": {
-            "username": {
-                "type": "String"
-            }
-        }
-    },
     "unbanFromChat": "Ponovo uključi u chat",
     "@unbanFromChat": {
         "type": "String",
@@ -1343,11 +1176,6 @@
     },
     "reportMessage": "Prijavi poruku",
     "@reportMessage": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "requestPermission": "Zatraži dozvolu",
-    "@requestPermission": {
         "type": "String",
         "placeholders": {}
     },
@@ -1498,11 +1326,6 @@
             }
         }
     },
-    "showPassword": "Pokaži lozinku",
-    "@showPassword": {
-        "type": "String",
-        "placeholders": {}
-    },
     "skip": "Preskoči",
     "@skip": {
         "type": "String",
@@ -1510,11 +1333,6 @@
     },
     "sourceCode": "Izvorni kȏd",
     "@sourceCode": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "spaceIsPublic": "Prostor je javan",
-    "@spaceIsPublic": {
         "type": "String",
         "placeholders": {}
     },
@@ -1567,29 +1385,13 @@
         "type": "String",
         "placeholders": {}
     },
-    "title": "FluffyChat",
-    "@title": {
-        "description": "Title for the application",
-        "type": "String",
-        "placeholders": {}
-    },
     "tooManyRequestsWarning": "Previše zahtjeva. Pokušaj ponovo kasnije!",
     "@tooManyRequestsWarning": {
         "type": "String",
         "placeholders": {}
     },
-    "transferFromAnotherDevice": "Prenesi s jednog drugog uređaja",
-    "@transferFromAnotherDevice": {
-        "type": "String",
-        "placeholders": {}
-    },
     "tryToSendAgain": "Pokušaj ponovo poslati",
     "@tryToSendAgain": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "unavailable": "Nedostupno",
-    "@unavailable": {
         "type": "String",
         "placeholders": {}
     },
@@ -1607,11 +1409,6 @@
     },
     "unblockDevice": "Deblokiraj uređaj",
     "@unblockDevice": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "unknownDevice": "Nepoznat uređaj",
-    "@unknownDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -1681,11 +1478,6 @@
             }
         }
     },
-    "username": "Korisničko ime",
-    "@username": {
-        "type": "String",
-        "placeholders": {}
-    },
     "userSentUnknownEvent": "{username} ja poslao/la {type} događaj",
     "@userSentUnknownEvent": {
         "type": "String",
@@ -1703,11 +1495,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "verify": "Potvrdi",
-    "@verify": {
-        "type": "String",
-        "placeholders": {}
-    },
     "verifyStart": "Pokreni potvrđivanje",
     "@verifyStart": {
         "type": "String",
@@ -1720,11 +1507,6 @@
     },
     "verifyTitle": "Potvrđivanje drugog računa",
     "@verifyTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "videoCall": "Video poziv",
-    "@videoCall": {
         "type": "String",
         "placeholders": {}
     },
@@ -1788,11 +1570,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "wipeChatBackup": "Izbrisati sigurnosnu kopiju chata za stvaranje novog sigurnosnog ključa za obnavljanje?",
-    "@wipeChatBackup": {
-        "type": "String",
-        "placeholders": {}
-    },
     "withTheseAddressesRecoveryDescription": "Lozinku možeš obnoviti pomoću ovih adresa.",
     "@withTheseAddressesRecoveryDescription": {
         "type": "String",
@@ -1815,11 +1592,6 @@
     },
     "youAreNoLongerParticipatingInThisChat": "Više ne sudjeluješ u ovom chatu",
     "@youAreNoLongerParticipatingInThisChat": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "youHaveBeenBannedFromThisChat": "Isključen/a si iz ovog chata",
-    "@youHaveBeenBannedFromThisChat": {
         "type": "String",
         "placeholders": {}
     },
@@ -1879,18 +1651,10 @@
         "type": "String",
         "placeholder": {}
     },
-    "allChats": "Svi chatovi",
-    "@allChats": {
-        "type": "String",
-        "placeholders": {}
-    },
     "addToSpace": "Dodaj u prostor",
-    "serverRequiresEmail": "Za registraciju ovaj server mora potvrditi tvoju e-mail adresu.",
     "scanQrCode": "Snimi QR kod",
-    "homeserver": "Homeserver",
     "sendOnEnter": "Pošalji pritiskom tipke enter",
     "link": "Poveznica",
-    "enableMultiAccounts": "(BETA) Omogući korištenje više računa na ovom uređaju",
     "bundleName": "Ime paketa",
     "removeFromBundle": "Ukloni iz ovog paketa",
     "addToBundle": "Dodaj u paket",
@@ -1898,15 +1662,12 @@
     "addAccount": "Dodaj račun",
     "oneClientLoggedOut": "Jedan od tvojih klijenata je odjavljen",
     "unverified": "Nepotvrđeno",
-    "yourChatBackupHasBeenSetUp": "Sigurnosna kopija tvog chata je postavljena.",
     "repeatPassword": "Ponovi lozinku",
     "messageInfo": "Informacija poruke",
-    "messageType": "Vrsta poruke",
     "sender": "Pošiljatelj",
     "openGallery": "Otvori galeriju",
     "time": "Vrijeme",
     "removeFromSpace": "Ukloni iz prostora",
-    "start": "Početak",
     "commandHint_clearcache": "Isprazni predmemoriju",
     "@commandHint_clearcache": {
         "type": "String",
@@ -1929,12 +1690,8 @@
     },
     "markAsRead": "Označi kao pročitano",
     "reportUser": "Prijavi korisnika",
-    "openChat": "Otvori chat",
-    "dismiss": "Odbaci",
     "unsupportedAndroidVersion": "Nepodržana Android verzija",
     "unsupportedAndroidVersionLong": "Ova funkcija zahtijeva noviju verziju Androida. Provjeri, postoje li nove verzije ili podrška za Lineage OS.",
-    "recoveryKey": "Ključ za obnavljanje",
-    "recoveryKeyLost": "Izgubio/la si ključ za obnavljanje?",
     "youKickedAndBanned": "🙅 Izbacio/la i isključio/la si korisnika {user}",
     "@youKickedAndBanned": {
         "placeholders": {
@@ -1968,10 +1725,6 @@
     },
     "pinMessage": "Prikvači na sobu",
     "confirmEventUnpin": "Stvarno želiš trajno otkvačiti događaj?",
-    "voiceCall": "Glasovni poziv",
-    "placeCall": "Nazovi",
-    "videoCallsBetaWarning": "Napominjemo da se funkcija videopoziva trenutačno nalazi u beta stanju. Možda neće raditi ispravno ili uopće neće raditi na svim platformama.",
-    "experimentalVideoCalls": "Eksperimentalni videopozivi",
     "youRejectedTheInvitation": "Odbio/la si poziv",
     "youJoinedTheChat": "Pridružio/la si se chatu",
     "youAcceptedTheInvitation": "👍 Prihvatio/la si poziv",
@@ -2016,13 +1769,9 @@
         }
     },
     "dehydrate": "Izvezi sesiju i izbriši uređaj",
-    "unlockOldMessages": "Otključaj stare poruke",
-    "storeInSecureStorageDescription": "Ključ za obnavljanje spremi u sigurno spremište na ovom uređaju.",
-    "saveKeyManuallyDescription": "Spremi ovaj ključ ručno pokretanjem dijaloga za dijeljenje sustava ili međuspremnika.",
     "storeInAndroidKeystore": "Spremi u Android KeyStore",
     "hydrate": "Obnovi pomoću sigurnosne kopije",
     "users": "Korisnici",
-    "pleaseEnterRecoveryKeyDescription": "Za otključavanje starih poruka upiši ključ za obnavljanje koji je generiran u prethodnoj sesiji. Tvoj ključ za obnavljanje NIJE tvoja lozinka.",
     "youBannedUser": "Isključio/la si korisnika {user}",
     "@youBannedUser": {
         "placeholders": {
@@ -2064,8 +1813,6 @@
     "jump": "Skoči",
     "newSpaceDescription": "Prostori omogućuju konsolidiranje tvojih chatova i izgradnju privatne ili javne zajednice.",
     "encryptThisChat": "Šifiraj ovaj chat",
-    "deviceKeys": "Ključevi uređaja:",
-    "foregroundServiceRunning": "Ova se obavijest pojavljuje kada se pokreće usluga u prvom planu.",
     "commandHint_hug": "Pošalji grljenje",
     "commandHint_googly": "Pošalji kotrljajuće oči",
     "commandHint_cuddle": "Pošalji maženje",
@@ -2079,10 +1826,6 @@
             }
         }
     },
-    "screenSharingDetail": "Dijeliš svoj ekran u FuffyChatu",
-    "newGroup": "Nova grupa",
-    "allSpaces": "Svi prostori",
-    "screenSharingTitle": "dijeljenje ekrana",
     "newSpace": "Novi prostor",
     "sorryThatsNotPossible": "Žao nam je … to nije moguće",
     "disableEncryptionWarning": "Iz sigurnosnih razloga ne možeš deaktivirati šifriranje u chatu u kojem je prije bilo aktivirano.",
@@ -2155,7 +1898,6 @@
         }
     },
     "redactMessageDescription": "Poruka će se redigirati za sve sudionike u ovoj konverzaciji. To je nepovratna radnja.",
-    "directChat": "Izravni chat",
     "inviteGroupChat": "📨 Pozivnica u grupni chat",
     "noChatDescriptionYet": "Opis chata još nije stvoren.",
     "chatDescriptionHasBeenChanged": "Opis chata je promijenjen",
@@ -2168,7 +1910,7 @@
     "createGroup": "Stvori grupu",
     "invite": "Pozovi",
     "invalidInput": "Neispravan unos!",
-    "wrongPinEntered": "Unesen je pogrešan PIN! Pokušaj ponovo za {seconds} sekunde …",
+    "wrongPinEntered": "Unesen je pogrešan PIN! Pokušaj ponovo za {seconds} s …",
     "@wrongPinEntered": {
         "type": "String",
         "placeholders": {
@@ -2188,9 +1930,7 @@
     "pleaseEnterANumber": "Upiši broj veći od 0",
     "pushNotificationsNotAvailable": "Automatsko slanje obavijesti nije dostupno",
     "learnMore": "Saznaj više",
-    "createGroupAndInviteUsers": "Stvori grupu i pozovi korisnike",
     "blockedUsers": "Blokirani korisnici",
-    "groupCanBeFoundViaSearch": "Grupa se može pronaći putem pretrage",
     "block": "Blokiraj",
     "yourGlobalUserIdIs": "Tvoj globalni korisnički ID je: ",
     "commandHint_sendraw": "Pošalji neobrađeni json",
@@ -2200,12 +1940,10 @@
     "databaseMigrationTitle": "Baza podataka je optimirana",
     "searchChatsRooms": "Traži #chats, @users …",
     "databaseMigrationBody": "Pričekaj. Ovo može potrajati.",
-    "transparent": "Prozirno",
     "formattedMessages": "Formatirane poruke",
     "incomingMessages": "Dolazne poruke",
     "passwordsDoNotMatch": "Lozinke se ne poklapaju",
     "accessAndVisibility": "Pristup i vidljivost",
-    "calls": "Pozivi",
     "customEmojisAndStickers": "Prilagođeni emojiji i naljepnice",
     "customEmojisAndStickersBody": "Dodaj ili dijeli prilagođene emojije ili naljepnice koje se mogu koristiti u bilo kojem chatu.",
     "accessAndVisibilityDescription": "Tko se smije pridružiti ovom chatu i kako se chat može otkriti.",
@@ -2218,23 +1956,15 @@
     "unbanUserDescription": "Korisnik će se ponovo moći pridružiti chatu ako pokuša.",
     "publicSpaces": "Javni prostori",
     "thisDevice": "Ovaj uređaj:",
-    "presencesToggle": "Prikaži poruke stanja od drugih korisnika",
-    "@presencesToggle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "hidePresences": "Sakriti popis stanja?",
     "pleaseEnterYourCurrentPassword": "Upiši svoju trenutačnu lozinku",
     "passwordIsWrong": "Tvoja upisana lozinka je kriva",
     "initAppError": "Dogodila se greška prilikom inicijaliziranja aplikacije",
     "hideRedactedMessagesBody": "Ako netko redigira poruku, ta poruka više neće biti vidljiva u chatu.",
     "kickUserDescription": "Korisnik je izbačen iz chata, ali nije isključen. U javnim chatovima se korisnik može ponovo pridružiti u bilo kojem trenutku.",
-    "addChatOrSubSpace": "Dodaj chat ili podpodručje",
-    "appLockDescription": "Zaključaj aplikaciju kada je ne koristiš s PIN kodom",
+    "appLockDescription": "Kada je ne koristiš, zaključaj aplikaciju s PIN kodom",
     "globalChatId": "Globalni ID chata",
     "hideRedactedMessages": "Sakrij redigirane poruke",
     "hideInvalidOrUnknownMessageFormats": "Sakrij nevažeće ili nepoznate formate poruka",
-    "overview": "Pregled",
     "passwordRecoverySettings": "Postavke za obnavljanje lozinke",
     "usersMustKnock": "Korisnici moraju pokucati",
     "noOneCanJoin": "Nitko se ne može pridružiti",
@@ -2347,7 +2077,6 @@
             }
         }
     },
-    "restricted": "Ograničeni",
     "roomUpgradeDescription": "Chat će se tada ponovo stvoriti s novom verzijom sobe. Svi sudionici će biti obaviješteni da se moraju prebaciti na novi chat. Više o verzijama soba možeš saznati na https://spec.matrix.org/latest/rooms/",
     "noGoogleServicesWarning": "Čini se da Firebase Cloud Messaging nije dostupan na tvom uređaju. Za daljnje primanje push obavijesti, preporučujemo da instaliraš ntfy. S ntfy ili drugim pružateljem Unified Push usluge možeš primati push obavijesti na podatkovno siguran način. Ntfy možeš preuzeti s PlayStorea ili s F-Droida.",
     "@noGoogleServicesWarning": {
@@ -2356,7 +2085,6 @@
     },
     "verifyOtherDeviceDescription": "Kada potvrdiš jedan drugi uređaj, ti uređaji mogu razmjenjivati ključeve, povećavajući tvoju ukupnu sigurnost. 💪 Kada pokreneš provjeru, pojavit će se skočni prozor u aplikaciji na oba uređaja. Tamo ćeš tada vidjeti niz emojija ili brojeve koje moraš međusobno usporediti. Najbolje je imati oba uređaja pri ruci prije nego što započneš provjeru. 🤳",
     "verifyOtherUserDescription": "Ako potvrdiš jednog drugog korisnika, možeš biti siguran/na da znaš kome zapravo pišeš. 💪\n\nKada pokreneš provjeru, vi i drugi korisnik vidjet ćete skočni prozor u aplikaciji. Tamo ćeš tada vidjeti niz emojija ili brojeve koje morate međusobno usporediti.\n\nNajbolji način za to je da se nađete zajedno ili započnete videopoziv. 👭",
-    "knockRestricted": "Pokucaj na ograničene sobe",
     "makeAdminDescription": "Nakon postavljanja ovog korisnika kao administratora, to možda nećeš moći poništiti jer će on tada imati iste dozvole kao i ti.",
     "leaveEmptyToClearStatus": "Ostavi prazno za brisanje tvog stanja.",
     "sendReadReceipts": "Šalji potvrde o čitanju",
@@ -2395,25 +2123,6 @@
         "count": {}
     },
     "swipeRightToLeftToReply": "Za odgovaranje povuci prstom zdesna ulijevo",
-    "alwaysUse24HourFormat": "true",
-    "@alwaysUse24HourFormat": {
-        "description": "Set to true to always display time of day in 24 hour format."
-    },
-    "prepareSendingAttachment": "Pripremi slanje priloga …",
-    "sendingAttachment": "Slanje priloga …",
-    "sendingAttachmentCountOfCount": "Slanje priloga {index} od {length} …",
-    "@sendingAttachmentCountOfCount": {
-        "type": "integer",
-        "placeholders": {
-            "index": {
-                "type": "int"
-            },
-            "length": {
-                "type": "int"
-            }
-        }
-    },
-    "ignoreUser": "Zanemari korisnika",
     "aboutHomeserver": "Informacije o {homeserver}",
     "@aboutHomeserver": {
         "type": "String",
@@ -2428,7 +2137,6 @@
     "noChatsFoundHere": "Ovdje još nisu pronađeni chatovi. Započni novi chat s nekime pomoću donjeg gumba. ⤵️",
     "unread": "Nepročitano",
     "space": "Prostor",
-    "spaces": "Prostori",
     "changedTheChatDescription": "{username} je promijenio/la opis chata",
     "changedTheChatName": "{username} je promijenio/la ime chata",
     "checkList": "Kontrolni popis",
@@ -2458,19 +2166,6 @@
                 "type": "String"
             }
         }
-    },
-    "invitedBy": "📩 Pozvan/a si od korisnika {user}",
-    "@invitedBy": {
-        "placeholders": {
-            "user": {
-                "type": "String"
-            }
-        }
-    },
-    "goToSpace": "Idi u prostor: {space}",
-    "@goToSpace": {
-        "type": "String",
-        "space": {}
     },
     "markAsUnread": "Označi kao nepročitano",
     "userLevel": "{level} – Korisnik",
@@ -2522,21 +2217,9 @@
     "loginWithMatrixId": "Prijava pomoću Matrix-ID-a",
     "doesNotSeemToBeAValidHomeserver": "Čini se da nije kompatibilan homeserver. Pogrešan URL?",
     "calculatingFileSize": "Izračunavanje veličine datoteke …",
-    "generatingVideoThumbnail": "Generiranje minijatura videa …",
-    "compressVideo": "Komprimiranje videa …",
-    "serverLimitReached": "Granica servera je dosegnuta! Čeka {seconds} s …",
-    "@serverLimitReached": {
-        "type": "integer",
-        "placeholders": {
-            "seconds": {
-                "type": "int"
-            }
-        }
-    },
     "oneOfYourDevicesIsNotVerified": "Jedan od tvojih uređaja nije potvrđen",
     "noticeChatBackupDeviceVerification": "Napomena: Kada spojiš sve svoje uređaje na sigurnosnu kopiju chata, oni se automatski potvrđuju.",
     "continueText": "Nastavi",
-    "welcomeText": "Hej, hej 👋, ovdje FluffyChat. Možeš se prijaviti na bilo koji homeserver koji je kompatibilan s https://matrix.org. I onda razgovaraj s bilo kim. To je ogromna decentralizirana mreža za razmjenu poruka!",
     "blur": "Zamućenost:",
     "opacity": "Neprozirnost:",
     "setWallpaper": "Postavi sliku pozadine",
@@ -2692,16 +2375,6 @@
             }
         }
     },
-    "startedAPoll": "{username} je pokrenuo/la anketu.",
-    "@startedAPoll": {
-        "type": "String",
-        "placeholders": {
-            "username": {
-                "type": "String"
-            }
-        }
-    },
-    "poll": "Anketa",
     "startPoll": "Početak ankete",
     "endPoll": "Kraj ankete",
     "answersVisible": "Odgovori vidljivi",
@@ -2742,8 +2415,6 @@
     "attribution": "Atribucija",
     "skipChatBackup": "Preskoči sigurnosno kopiranje chata",
     "skipChatBackupWarning": "Sigurno? Bez aktiviranja sigurnosne kopije chata možeš izgubiti pristup svojim porukama ako promijeniš uređaj.",
-    "loadingMessages": "Učitavanje poruka",
-    "setupChatBackup": "Postavi sigurnosno kopiranje chata",
     "noMoreResultsFound": "Nema više rezultata",
     "chatSearchedUntil": "Chat je pretražen do {time}",
     "@chatSearchedUntil": {
@@ -2769,5 +2440,6 @@
     },
     "logs": "Zapisi",
     "advancedConfigs": "Napredne konfiguracije",
-    "advancedConfigurations": "Napredne konfiguracije"
+    "advancedConfigurations": "Napredne konfiguracije",
+    "matrixId": "Matrix ID"
 }

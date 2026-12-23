@@ -1,15 +1,18 @@
+// SPDX-FileCopyrightText: 2019-Present Christian Kußowski
+// SPDX-FileCopyrightText: 2019-Present Contributors to FluffyChat
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 import 'dart:convert';
 
-import 'package:flutter/widgets.dart';
-
 import 'package:collection/collection.dart';
-import 'package:matrix/matrix_api_lite/utils/logs.dart';
-
 import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/config/setting_keys.dart';
 import 'package:fluffychat/pages/sign_in/view_model/model/public_homeserver_data.dart';
 import 'package:fluffychat/pages/sign_in/view_model/sign_in_state.dart';
 import 'package:fluffychat/widgets/matrix.dart';
+import 'package:flutter/widgets.dart';
+import 'package:matrix/matrix_api_lite/utils/logs.dart';
 
 class SignInViewModel extends ValueNotifier<SignInState> {
   final MatrixState matrixService;
@@ -25,6 +28,7 @@ class SignInViewModel extends ValueNotifier<SignInState> {
   @override
   void dispose() {
     filterTextController.removeListener(_filterHomeservers);
+    filterTextController.dispose();
     super.dispose();
   }
 
@@ -39,21 +43,20 @@ class SignInViewModel extends ValueNotifier<SignInState> {
             .toList() ??
         [];
     if (filterText.length >= 3 &&
-        (filterText.contains('.') || filterText == 'localhost') &&
+        (filterText.contains('.') || filterText.endsWith('localhost')) &&
         Uri.tryParse(filterText) != null &&
         !filteredPublicHomeservers.any(
           (homeserver) => homeserver.name == filterText,
         )) {
       filteredPublicHomeservers.add(PublicHomeserverData(name: filterText));
     }
-
-    value = value.copyWith(
-      filteredPublicHomeservers: filteredPublicHomeservers,
-    );
+    value.filteredPublicHomeservers = filteredPublicHomeservers;
+    notifyListeners();
   }
 
   Future<void> refreshPublicHomeservers() async {
-    value = value.copyWith(publicHomeservers: AsyncSnapshot.waiting());
+    notifyListeners();
+    value.publicHomeservers = AsyncSnapshot.waiting();
     final defaultHomeserverData = PublicHomeserverData(
       name: AppSettings.defaultHomeserver.value,
     );
@@ -81,30 +84,31 @@ class SignInViewModel extends ValueNotifier<SignInState> {
         publicHomeservers.insert(0, defaultHomeserverData);
       }
 
-      value = value.copyWith(
-        selectedHomeserver: value.selectedHomeserver ?? publicHomeservers.first,
-        publicHomeservers: AsyncSnapshot.withData(
-          ConnectionState.done,
-          publicHomeservers,
-        ),
+      value.selectedHomeserver =
+          value.selectedHomeserver ?? publicHomeservers.first;
+      value.publicHomeservers = AsyncSnapshot.withData(
+        ConnectionState.done,
+        publicHomeservers,
       );
+      notifyListeners();
     } catch (e, s) {
       Logs().w('Unable to fetch public homeservers...', e, s);
-      value = value.copyWith(
-        selectedHomeserver: defaultHomeserverData,
-        publicHomeservers: AsyncSnapshot.withData(ConnectionState.done, [
-          defaultHomeserverData,
-        ]),
-      );
+      value.selectedHomeserver = defaultHomeserverData;
+      value.publicHomeservers = AsyncSnapshot.withData(ConnectionState.done, [
+        defaultHomeserverData,
+      ]);
+      notifyListeners();
     }
     _filterHomeservers();
   }
 
   void selectHomeserver(PublicHomeserverData? publicHomeserverData) {
-    value = value.copyWith(selectedHomeserver: publicHomeserverData);
+    value.selectedHomeserver = publicHomeserverData;
+    notifyListeners();
   }
 
   void setLoginLoading(AsyncSnapshot<bool> loginLoading) {
-    value = value.copyWith(loginLoading: loginLoading);
+    value.loginLoading = loginLoading;
+    notifyListeners();
   }
 }

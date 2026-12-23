@@ -1,28 +1,28 @@
+// SPDX-FileCopyrightText: 2019-Present Christian Kußowski
+// SPDX-FileCopyrightText: 2019-Present Contributors to FluffyChat
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 import 'dart:ui' as ui;
 
-import 'package:flutter/material.dart';
-
-import 'package:badges/badges.dart';
 import 'package:desktop_drop/desktop_drop.dart';
-import 'package:matrix/matrix.dart';
-
-import 'package:fluffychat/config/setting_keys.dart';
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pages/chat/chat.dart';
 import 'package:fluffychat/pages/chat/chat_app_bar_list_tile.dart';
 import 'package:fluffychat/pages/chat/chat_app_bar_title.dart';
 import 'package:fluffychat/pages/chat/chat_event_list.dart';
-import 'package:fluffychat/pages/chat/encryption_button.dart';
 import 'package:fluffychat/pages/chat/pinned_events.dart';
 import 'package:fluffychat/pages/chat/reply_display.dart';
 import 'package:fluffychat/utils/account_config.dart';
-import 'package:fluffychat/utils/localized_exception_extension.dart';
+import 'package:fluffychat/utils/matrix_live_kit_calls/matrix_live_kit_call.dart';
 import 'package:fluffychat/widgets/chat_settings_popup_menu.dart';
-import 'package:fluffychat/widgets/future_loading_dialog.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import 'package:fluffychat/widgets/mxc_image.dart';
-import 'package:fluffychat/widgets/unread_rooms_badge.dart';
+import 'package:fluffychat/widgets/pulsating_widget.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:matrix/matrix.dart';
+
 import '../../utils/stream_extension.dart';
 import 'chat_emoji_picker.dart';
 import 'chat_input_row.dart';
@@ -37,13 +37,8 @@ class ChatView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    if (controller.room.membership == Membership.invite) {
-      showFutureLoadingDialog(
-        context: context,
-        future: () => controller.room.join(),
-        exceptionContext: ExceptionContext.joinRoom,
-      );
-    }
+    final hasActiveGroupCall = controller.room.hasActiveMatrixRtcCall;
+
     final bottomSheetPadding = FluffyThemes.isColumnMode(context) ? 16.0 : 8.0;
     final scrollUpBannerEventId = controller.scrollUpBannerEventId;
 
@@ -84,7 +79,14 @@ class ChatView extends StatelessWidget {
               appbarBottomHeight += ChatAppBarListTile.fixedHeight;
             }
             return Scaffold(
+              key: Key('chat_page'),
+              extendBodyBehindAppBar: true,
               appBar: AppBar(
+                shape: FluffyThemes.isColumnMode(context)
+                    ? Border(
+                        bottom: BorderSide(color: theme.dividerColor, width: 1),
+                      )
+                    : null,
                 actionsIconTheme: IconThemeData(
                   color: controller.selectedEvents.isEmpty
                       ? null
@@ -93,7 +95,7 @@ class ChatView extends StatelessWidget {
                 backgroundColor: controller.selectedEvents.isEmpty
                     ? controller.activeThreadId != null
                           ? theme.colorScheme.secondaryContainer
-                          : null
+                          : theme.colorScheme.surface.withAlpha(240)
                     : theme.colorScheme.tertiaryContainer,
                 automaticallyImplyLeading: false,
                 leading: controller.selectMode
@@ -112,16 +114,7 @@ class ChatView extends StatelessWidget {
                       )
                     : FluffyThemes.isColumnMode(context)
                     ? null
-                    : StreamBuilder<Object>(
-                        stream: Matrix.of(context).client.onSync.stream.where(
-                          (syncUpdate) => syncUpdate.hasRoomUpdate,
-                        ),
-                        builder: (context, _) => UnreadRoomsBadge(
-                          filter: (r) => r.id != controller.roomId,
-                          badgePosition: BadgePosition.topEnd(end: 8, top: 4),
-                          child: const Center(child: BackButton()),
-                        ),
-                      ),
+                    : const Center(child: BackButton()),
                 titleSpacing: FluffyThemes.isColumnMode(context) ? 24 : 0,
                 title: ChatAppBarTitle(controller),
                 actions: [
@@ -224,15 +217,41 @@ class ChatView extends StatelessWidget {
                         ],
                       ),
                   ] else if (!controller.room.isArchived) ...[
-                    if (AppSettings.experimentalVoip.value &&
-                        Matrix.of(context).voipPlugin != null &&
-                        controller.room.isDirectChat)
+                    if (hasActiveGroupCall)
+                      PulsatingWidget(
+                        color: theme.colorScheme.error,
+                        child: Padding(
+                          padding: const EdgeInsets.all(4.0),
+                          child: TextButton.icon(
+                            icon: Icon(switch (controller
+                                .room
+                                .activeMatrixRtcCallIntent) {
+                              .voice => Icons.video_call_outlined,
+                              _ => Icons.mic_outlined,
+                            }),
+                            label: Text(
+                              controller.room
+                                  .getActiveMatrixRtcMembers()
+                                  .length
+                                  .toString(),
+                            ),
+                            onPressed:
+                                controller.room.hasPermissionForMatrixRtcCall
+                                ? controller.startOrJoinVideoCall
+                                : null,
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: theme.colorScheme.error,
+                              foregroundColor: theme.colorScheme.onError,
+                            ),
+                          ),
+                        ),
+                      )
+                    else if (controller.room.hasPermissionForMatrixRtcCall &&
+                        controller.supportLiveKitCalls)
                       IconButton(
-                        onPressed: controller.onPhoneButtonTap,
-                        icon: const Icon(Icons.call_outlined),
-                        tooltip: L10n.of(context).placeCall,
+                        icon: Icon(Icons.call_outlined),
+                        onPressed: controller.startOrJoinVideoCall,
                       ),
-                    EncryptionButton(controller.room),
                     ChatSettingsPopupMenu(controller.room, true),
                   ],
                 ],
@@ -290,7 +309,9 @@ class ChatView extends StatelessWidget {
                   controller.showScrollDownButton &&
                       controller.selectedEvents.isEmpty
                   ? Padding(
-                      padding: const EdgeInsets.only(bottom: 56.0),
+                      padding: EdgeInsets.only(
+                        bottom: theme.appBarTheme.toolbarHeight ?? 56,
+                      ),
                       child: FloatingActionButton(
                         onPressed: controller.scrollDown,
                         heroTag: null,
@@ -301,116 +322,211 @@ class ChatView extends StatelessWidget {
                       ),
                     )
                   : null,
-              body: DropTarget(
-                onDragDone: controller.onDragDone,
-                onDragEntered: controller.onDragEntered,
-                onDragExited: controller.onDragExited,
-                child: Stack(
-                  children: <Widget>[
-                    if (accountConfig.wallpaperUrl != null)
-                      Opacity(
-                        opacity: accountConfig.wallpaperOpacity ?? 0.5,
-                        child: ImageFiltered(
-                          imageFilter: ui.ImageFilter.blur(
-                            sigmaX: accountConfig.wallpaperBlur ?? 0.0,
-                            sigmaY: accountConfig.wallpaperBlur ?? 0.0,
-                          ),
-                          child: MxcImage(
-                            cacheKey: accountConfig.wallpaperUrl.toString(),
-                            uri: accountConfig.wallpaperUrl,
-                            fit: BoxFit.cover,
-                            height: MediaQuery.sizeOf(context).height,
-                            width: MediaQuery.sizeOf(context).width,
-                            isThumbnail: false,
-                            placeholder: (_) => Container(),
-                          ),
-                        ),
-                      ),
-                    SafeArea(
-                      child: Column(
-                        children: <Widget>[
-                          Expanded(
-                            child: GestureDetector(
-                              onTap: controller.clearSingleSelectedEvent,
-                              child: ChatEventList(controller: controller),
+              body: NotificationListener<SizeChangedLayoutNotification>(
+                onNotification: (SizeChangedLayoutNotification notification) {
+                  WidgetsBinding.instance.addPostFrameCallback(
+                    (_) => controller.updateInputBarHeight(),
+                  );
+                  return true;
+                },
+                child: DropTarget(
+                  onDragDone: controller.onDragDone,
+                  onDragEntered: controller.onDragEntered,
+                  onDragExited: controller.onDragExited,
+                  child: SafeArea(
+                    top: false,
+                    bottom: !FluffyThemes.isColumnMode(context),
+                    child: Stack(
+                      children: <Widget>[
+                        if (accountConfig.wallpaperUrl != null)
+                          Opacity(
+                            opacity: accountConfig.wallpaperOpacity ?? 0.5,
+                            child: ImageFiltered(
+                              imageFilter: ui.ImageFilter.blur(
+                                sigmaX: accountConfig.wallpaperBlur ?? 0.0,
+                                sigmaY: accountConfig.wallpaperBlur ?? 0.0,
+                              ),
+                              child: MxcImage(
+                                cacheKey: accountConfig.wallpaperUrl.toString(),
+                                uri: accountConfig.wallpaperUrl,
+                                fit: BoxFit.cover,
+                                height: MediaQuery.sizeOf(context).height,
+                                width: MediaQuery.sizeOf(context).width,
+                                isThumbnail: false,
+                                placeholder: (_) => Container(),
+                              ),
                             ),
                           ),
-                          if (controller.showScrollDownButton)
-                            Divider(height: 1, color: theme.dividerColor),
-                          if (controller.room.isExtinct)
-                            Container(
-                              margin: EdgeInsets.all(bottomSheetPadding),
-                              width: double.infinity,
-                              child: ElevatedButton.icon(
-                                icon: const Icon(Icons.chevron_right),
-                                label: Text(L10n.of(context).enterNewChat),
-                                onPressed: controller.goToNewRoomAction,
-                              ),
-                            )
-                          else if (controller.room.canSendDefaultMessages &&
-                              controller.room.membership == Membership.join)
-                            Container(
-                              margin: EdgeInsets.all(bottomSheetPadding),
-                              constraints: const BoxConstraints(
-                                maxWidth: FluffyThemes.maxTimelineWidth,
+                        GestureDetector(
+                          onTap: controller.clearSingleSelectedEvent,
+                          child: ChatEventList(controller: controller),
+                        ),
+                        Positioned(
+                          bottom: 0,
+                          left: 0,
+                          right: 0,
+                          child: SizeChangedLayoutNotifier(
+                            child: Container(
+                              key: controller.inputBarKey,
+                              decoration: BoxDecoration(
+                                gradient: LinearGradient(
+                                  colors: [
+                                    theme.colorScheme.surface.withAlpha(0),
+                                    theme.colorScheme.surface,
+                                    theme.colorScheme.surface,
+                                  ],
+                                  begin: Alignment.topCenter,
+                                  end: Alignment.bottomCenter,
+                                ),
                               ),
                               alignment: Alignment.center,
-                              child: Material(
-                                clipBehavior: Clip.hardEdge,
-                                color: controller.selectedEvents.isNotEmpty
-                                    ? theme.colorScheme.tertiaryContainer
-                                    : theme.colorScheme.surfaceContainerHigh,
-                                borderRadius: BorderRadius.circular(32),
-                                child: controller.room.isAbandonedDMRoom == true
-                                    ? Row(
-                                        mainAxisAlignment: .spaceEvenly,
-                                        children: [
-                                          TextButton.icon(
-                                            style: TextButton.styleFrom(
-                                              padding: const EdgeInsets.all(16),
-                                              foregroundColor:
-                                                  theme.colorScheme.error,
-                                            ),
-                                            icon: const Icon(
-                                              Icons.archive_outlined,
-                                            ),
-                                            onPressed: controller.leaveChat,
-                                            label: Text(L10n.of(context).leave),
-                                          ),
-                                          TextButton.icon(
-                                            style: TextButton.styleFrom(
-                                              padding: const EdgeInsets.all(16),
-                                            ),
-                                            icon: const Icon(
-                                              Icons.forum_outlined,
-                                            ),
-                                            onPressed: controller.recreateChat,
-                                            label: Text(
-                                              L10n.of(context).reopenChat,
-                                            ),
-                                          ),
-                                        ],
+                              child: Container(
+                                margin: EdgeInsets.all(bottomSheetPadding),
+                                constraints: const BoxConstraints(
+                                  maxWidth: FluffyThemes.maxTimelineWidth,
+                                ),
+                                child: controller.room.isExtinct
+                                    ? ElevatedButton.icon(
+                                        icon: const Icon(Icons.chevron_right),
+                                        label: Text(
+                                          L10n.of(context).enterNewChat,
+                                        ),
+                                        onPressed: controller.goToNewRoomAction,
                                       )
-                                    : Column(
-                                        mainAxisSize: .min,
-                                        children: [
-                                          ReplyDisplay(controller),
-                                          ChatInputRow(controller),
-                                          ChatEmojiPicker(controller),
-                                        ],
+                                    : !controller.room.canSendDefaultMessages &&
+                                          controller.room.membership !=
+                                              Membership.invite
+                                    ? const SizedBox.shrink()
+                                    : Material(
+                                        clipBehavior: Clip.hardEdge,
+                                        color:
+                                            controller.selectedEvents.isNotEmpty
+                                            ? theme
+                                                  .colorScheme
+                                                  .tertiaryContainer
+                                            : theme
+                                                  .colorScheme
+                                                  .surfaceContainer,
+                                        borderRadius: BorderRadius.circular(32),
+                                        child:
+                                            controller.room.membership ==
+                                                .invite
+                                            ? Row(
+                                                children: [
+                                                  Expanded(
+                                                    child: TextButton.icon(
+                                                      style: TextButton.styleFrom(
+                                                        padding:
+                                                            const EdgeInsets.all(
+                                                              16,
+                                                            ),
+                                                        foregroundColor: theme
+                                                            .colorScheme
+                                                            .error,
+                                                      ),
+                                                      icon: const Icon(
+                                                        Icons.cancel_outlined,
+                                                      ),
+                                                      onPressed:
+                                                          controller.leaveChat,
+                                                      label: Text(
+                                                        L10n.of(
+                                                          context,
+                                                        ).decline,
+                                                      ),
+                                                    ),
+                                                  ),
+                                                  Expanded(
+                                                    child: TextButton.icon(
+                                                      style: TextButton.styleFrom(
+                                                        padding:
+                                                            const EdgeInsets.all(
+                                                              16,
+                                                            ),
+                                                      ),
+                                                      icon: const Icon(
+                                                        Icons.check_outlined,
+                                                      ),
+                                                      onPressed:
+                                                          controller.joinChat,
+                                                      label: Text(
+                                                        L10n.of(context).accept,
+                                                      ),
+                                                    ),
+                                                  ),
+                                                ],
+                                              )
+                                            : controller
+                                                      .room
+                                                      .isAbandonedDMRoom ==
+                                                  true
+                                            ? Row(
+                                                children: [
+                                                  Expanded(
+                                                    child: TextButton.icon(
+                                                      style: TextButton.styleFrom(
+                                                        padding:
+                                                            const EdgeInsets.all(
+                                                              16,
+                                                            ),
+                                                        foregroundColor: theme
+                                                            .colorScheme
+                                                            .error,
+                                                      ),
+                                                      icon: const Icon(
+                                                        Icons.archive_outlined,
+                                                      ),
+                                                      onPressed:
+                                                          controller.leaveChat,
+                                                      label: Text(
+                                                        L10n.of(context).leave,
+                                                      ),
+                                                    ),
+                                                  ),
+                                                  Expanded(
+                                                    child: TextButton.icon(
+                                                      style: TextButton.styleFrom(
+                                                        padding:
+                                                            const EdgeInsets.all(
+                                                              16,
+                                                            ),
+                                                      ),
+                                                      icon: const Icon(
+                                                        Icons.forum_outlined,
+                                                      ),
+                                                      onPressed: controller
+                                                          .recreateChat,
+                                                      label: Text(
+                                                        L10n.of(
+                                                          context,
+                                                        ).reopenChat,
+                                                      ),
+                                                    ),
+                                                  ),
+                                                ],
+                                              )
+                                            : Column(
+                                                mainAxisSize: .min,
+                                                children: [
+                                                  ReplyDisplay(controller),
+                                                  ChatInputRow(controller),
+                                                  ChatEmojiPicker(controller),
+                                                ],
+                                              ),
                                       ),
                               ),
                             ),
-                        ],
-                      ),
+                          ),
+                        ),
+                        if (controller.dragging)
+                          Container(
+                            color: theme.scaffoldBackgroundColor.withAlpha(230),
+                            alignment: Alignment.center,
+                            child: const Icon(Icons.upload_outlined, size: 100),
+                          ),
+                      ],
                     ),
-                    if (controller.dragging)
-                      Container(
-                        color: theme.scaffoldBackgroundColor.withAlpha(230),
-                        alignment: Alignment.center,
-                        child: const Icon(Icons.upload_outlined, size: 100),
-                      ),
-                  ],
+                  ),
                 ),
               ),
             );

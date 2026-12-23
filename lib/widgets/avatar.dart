@@ -1,10 +1,13 @@
-import 'package:flutter/material.dart';
-
-import 'package:matrix/matrix.dart';
+// SPDX-FileCopyrightText: 2019-Present Christian Kußowski
+// SPDX-FileCopyrightText: 2019-Present Contributors to FluffyChat
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
 
 import 'package:fluffychat/utils/string_color.dart';
 import 'package:fluffychat/widgets/mxc_image.dart';
 import 'package:fluffychat/widgets/presence_builder.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:matrix/matrix.dart';
 
 class Avatar extends StatelessWidget {
   final Uri? mxContent;
@@ -20,6 +23,7 @@ class Avatar extends StatelessWidget {
   final ShapeBorder? shapeBorder;
   final Color? backgroundColor;
   final Color? textColor;
+  final bool animated;
 
   const Avatar({
     this.mxContent,
@@ -34,17 +38,23 @@ class Avatar extends StatelessWidget {
     this.icon,
     this.backgroundColor,
     this.textColor,
+    this.animated = false,
     super.key,
   });
+
+  String _calcFallbackLetters() {
+    final name = this.name?.trim();
+    if (name == null || name.isEmpty) return '@';
+    final words = name.split(' ');
+    if (words.length <= 1) return name.characters.first;
+    return '${words.first.characters.first}${words.last.characters.first}';
+  }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
-    final name = this.name;
-    final fallbackLetters = name == null || name.isEmpty
-        ? '@'
-        : name.substring(0, 1);
+    final fallbackLetters = _calcFallbackLetters();
 
     final noPic =
         mxContent == null ||
@@ -72,15 +82,20 @@ class Avatar extends StatelessWidget {
               client: client,
               borderRadius: borderRadius,
               key: ValueKey(mxContent.toString()),
-              cacheKey: '${mxContent}_$size',
+              cacheKey:
+                  '${mxContent}_${size}_${animated ? 'animated' : 'static'}',
               uri: mxContent,
+              isThumbnail: !animated,
+              animated: animated,
               fit: BoxFit.cover,
               width: size,
               height: size,
               placeholder: (_) => noPic
                   ? Container(
                       decoration: BoxDecoration(
-                        color: backgroundColor ?? name?.lightColorAvatar,
+                        color:
+                            backgroundColor ??
+                            fallbackLetters.colorScheme.primaryContainer,
                       ),
                       alignment: Alignment.center,
                       child: Text(
@@ -88,7 +103,9 @@ class Avatar extends StatelessWidget {
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontFamily: 'RobotoMono',
-                          color: textColor ?? Colors.white,
+                          color:
+                              textColor ??
+                              fallbackLetters.colorScheme.onPrimaryContainer,
                           fontWeight: FontWeight.bold,
                           fontSize: (size / 2.5).roundToDouble(),
                         ),

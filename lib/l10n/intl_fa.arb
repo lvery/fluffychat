@@ -36,11 +36,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "allChats": "همه گپ‌ها",
-    "@allChats": {
-        "type": "String",
-        "placeholders": {}
-    },
     "addEmail": "افزودن رایانامه",
     "@addEmail": {
         "type": "String",
@@ -121,7 +116,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "banFromChat": "محروم کردن از گپ",
+    "banFromChat": "بن کردن از چت",
     "@banFromChat": {
         "type": "String",
         "placeholders": {}
@@ -135,7 +130,7 @@
             }
         }
     },
-    "areGuestsAllowedToJoin": "آیا مهمانان اجازه پیوستن دارند",
+    "areGuestsAllowedToJoin": "آیا مهمانان اجازه پیوستن دارند؟",
     "@areGuestsAllowedToJoin": {
         "type": "String",
         "placeholders": {}
@@ -151,35 +146,11 @@
         "type": "String",
         "placeholders": {}
     },
-    "changedTheChatDescriptionTo": "{username} توضیح گپ را به '{description}' تغییر داد",
-    "@changedTheChatDescriptionTo": {
-        "type": "String",
-        "placeholders": {
-            "username": {
-                "type": "String"
-            },
-            "description": {
-                "type": "String"
-            }
-        }
-    },
-    "changedTheChatPermissions": "{username} دسترسی‌های گپ را تغییر داد",
+    "changedTheChatPermissions": "{username} دسترسی‌های چت را تغییر داد",
     "@changedTheChatPermissions": {
         "type": "String",
         "placeholders": {
             "username": {
-                "type": "String"
-            }
-        }
-    },
-    "changedTheChatNameTo": "{username} نام گپ را به '{chatname}' تغییر داد",
-    "@changedTheChatNameTo": {
-        "type": "String",
-        "placeholders": {
-            "username": {
-                "type": "String"
-            },
-            "chatname": {
                 "type": "String"
             }
         }
@@ -232,7 +203,7 @@
             }
         }
     },
-    "changedTheChatAvatar": "{username} نماد گپ را تغییر داد",
+    "changedTheChatAvatar": "{username} نماد چت را تغییر داد",
     "@changedTheChatAvatar": {
         "type": "String",
         "placeholders": {
@@ -259,7 +230,7 @@
             }
         }
     },
-    "chats": "گپ‌ها",
+    "chats": "چت ها",
     "@chats": {
         "type": "String",
         "placeholders": {}
@@ -362,7 +333,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "yourChatBackupHasBeenSetUp": "پشتیبان گپ شما تنظیم شد.",
     "changeTheme": "تغییر پوسته",
     "@changeTheme": {
         "type": "String",
@@ -384,12 +354,12 @@
         "placeholders": {}
     },
     "clearArchive": "پاک کردن بایگانی",
-    "commandHint_create": "ساختن یک گپ گروهی خالی\nاز «--no-encryption» برای غیرفعال کردن رمزنگاری استفاده کنید",
+    "commandHint_create": "ساختن یک چت گروهی خالی\nاز «--no-encryption» برای غیرفعال کردن رمزنگاری استفاده کنید",
     "@commandHint_create": {
         "type": "String",
         "description": "Usage hint for the command /create"
     },
-    "commandHint_dm": "شروع یک گپ مستقیم\nاز «--no-encryption» برای غیرفعال کردن رمزنگاری استفاده کنید",
+    "commandHint_dm": "شروع یک چت مستقیم\nاز «--no-encryption» برای غیرفعال کردن رمزنگاری استفاده کنید",
     "@commandHint_dm": {
         "type": "String",
         "description": "Usage hint for the command /dm"
@@ -409,7 +379,7 @@
             }
         }
     },
-    "chatDetails": "جزئیات گپ",
+    "chatDetails": "جزئیات چت",
     "@chatDetails": {
         "type": "String",
         "placeholders": {}
@@ -490,12 +460,12 @@
         "type": "String",
         "placeholders": {}
     },
-    "chat": "گپ",
+    "chat": "چت",
     "@chat": {
         "type": "String",
         "placeholders": {}
     },
-    "chatBackup": "پشتیبان گپ",
+    "chatBackup": "پشتیبان چت",
     "@chatBackup": {
         "type": "String",
         "placeholders": {}
@@ -600,7 +570,6 @@
             }
         }
     },
-    "allSpaces": "همه فضاها",
     "commandHint_ban": "محروم کردن کاربر مشخص‌شده از این اتاق",
     "@commandHint_ban": {
         "type": "String",
@@ -620,11 +589,6 @@
     "@commandHint_unban": {
         "type": "String",
         "description": "Usage hint for the command /unban"
-    },
-    "device": "دستگاه",
-    "@device": {
-        "type": "String",
-        "placeholders": {}
     },
     "copy": "رونوشت",
     "@copy": {
@@ -715,11 +679,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "deviceId": "شناسه دستگاه",
-    "@deviceId": {
-        "type": "String",
-        "placeholders": {}
-    },
     "devices": "دستگاه‌ها",
     "@devices": {
         "type": "String",
@@ -765,7 +724,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "emptyChat": "گپ خالی",
+    "emptyChat": "چت خالی",
     "@emptyChat": {
         "type": "String",
         "placeholders": {}
@@ -775,7 +734,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "createdTheChat": "💬 {username} گپ را ساخت",
+    "createdTheChat": "💬 {username} چت را ساخت",
     "@createdTheChat": {
         "type": "String",
         "placeholders": {
@@ -786,21 +745,6 @@
     },
     "darkTheme": "تیره",
     "@darkTheme": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "directChats": "گپ‌های مستقیم",
-    "@directChats": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "emotePacks": "بسته‌های شکلک برای اتاق",
-    "@emotePacks": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "emoteSettings": "تنظیمات شکلک",
-    "@emoteSettings": {
         "type": "String",
         "placeholders": {}
     },
@@ -828,11 +772,6 @@
             }
         }
     },
-    "chatBackupDescription": "پیام‌های شما با کلید بازیابی محافظت می‌شوند. حتماً آن را نزد خود نگه دارید.",
-    "@chatBackupDescription": {
-        "type": "String",
-        "placeholders": {}
-    },
     "deactivateAccountWarning": "این کار حساب شما را غیرفعال می‌کند. این کنش برگشت‌ناپذیر است! آیا مطمئن هستید؟",
     "@deactivateAccountWarning": {
         "type": "String",
@@ -848,7 +787,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "configureChat": "پیکربندی گپ",
+    "configureChat": "تنظیمات چت",
     "@configureChat": {
         "type": "String",
         "placeholders": {}
@@ -875,11 +814,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "id": "شناسه",
-    "@id": {
-        "type": "String",
-        "placeholders": {}
-    },
     "hasWithdrawnTheInvitationFor": "{username} دعوت {targetName} را پس گرفت",
     "@hasWithdrawnTheInvitationFor": {
         "type": "String",
@@ -894,11 +828,6 @@
     },
     "guestsAreForbidden": "مهمان‌ها ممنوع هستند",
     "@guestsAreForbidden": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "hideRedactedEvents": "پنهان کردن رویدادهای ویرایش‌شده",
-    "@hideRedactedEvents": {
         "type": "String",
         "placeholders": {}
     },
@@ -927,11 +856,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "groupIsPublic": "گروه عمومی است",
-    "@groupIsPublic": {
-        "type": "String",
-        "placeholders": {}
-    },
     "groupWith": "گروه با {displayname}",
     "@groupWith": {
         "type": "String",
@@ -940,11 +864,6 @@
                 "type": "String"
             }
         }
-    },
-    "howOffensiveIsThisContent": "این محتوا چقدر توهین‌آمیز است؟",
-    "@howOffensiveIsThisContent": {
-        "type": "String",
-        "placeholders": {}
     },
     "enableEmotesGlobally": "فعال کردن بسته شکلک به‌صورت سراسری",
     "@enableEmotesGlobally": {
@@ -990,7 +909,6 @@
             }
         }
     },
-    "homeserver": "سرور خانگی",
     "errorObtainingLocation": "خطا در به‌دست آوردن مکان: {error}",
     "@errorObtainingLocation": {
         "type": "String",
@@ -999,26 +917,6 @@
                 "type": "String"
             }
         }
-    },
-    "everythingReady": "همه‌چیز آماده است!",
-    "@everythingReady": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "extremeOffensive": "بسیار توهین‌آمیز",
-    "@extremeOffensive": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "fileName": "نام پرونده",
-    "@fileName": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "fluffychat": "فلافی‌چت",
-    "@fluffychat": {
-        "type": "String",
-        "placeholders": {}
     },
     "fontSize": "اندازه قلم",
     "@fontSize": {
@@ -1091,12 +989,12 @@
         "type": "String",
         "placeholders": {}
     },
-    "muteChat": "بی‌صدا کردن گپ",
+    "muteChat": "بی‌صدا کردن چت",
     "@muteChat": {
         "type": "String",
         "placeholders": {}
     },
-    "newChat": "گپ جدید",
+    "newChat": "چت جدید",
     "@newChat": {
         "type": "String",
         "placeholders": {}
@@ -1156,20 +1054,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "play": "پخش {fileName}",
-    "@play": {
-        "type": "String",
-        "placeholders": {
-            "fileName": {
-                "type": "String"
-            }
-        }
-    },
-    "pleaseEnter4Digits": "لطفاً ۴ رقم وارد کنید یا خالی بگذارید تا قفل برنامه غیرفعال شود.",
-    "@pleaseEnter4Digits": {
-        "type": "String",
-        "placeholders": {}
-    },
     "pleaseEnterYourPin": "لطفاً رمز کوتاه خود را وارد کنید",
     "@pleaseEnterYourPin": {
         "type": "String",
@@ -1217,11 +1101,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "inoffensive": "بی‌ضرر",
-    "@inoffensive": {
-        "type": "String",
-        "placeholders": {}
-    },
     "inviteContactToGroup": "دعوت مخاطب به {groupName}",
     "@inviteContactToGroup": {
         "type": "String",
@@ -1258,12 +1137,12 @@
             }
         }
     },
-    "kickFromChat": "بیرون کردن از گپ",
+    "kickFromChat": "بیرون کردن از چت",
     "@kickFromChat": {
         "type": "String",
         "placeholders": {}
     },
-    "leftTheChat": "گپ را ترک کرد",
+    "leftTheChat": "چت را ترک کرد",
     "@leftTheChat": {
         "type": "String",
         "placeholders": {}
@@ -1313,16 +1192,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "offline": "آفلاین",
-    "@offline": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "online": "آنلاین",
-    "@online": {
-        "type": "String",
-        "placeholders": {}
-    },
     "oopsPushError": "اوه! خطایی در تنظیم آگاه‌سازها رخ داد.",
     "@oopsPushError": {
         "type": "String",
@@ -1334,11 +1203,6 @@
         "placeholders": {}
     },
     "addAccount": "افزودن حساب",
-    "pickImage": "انتخاب تصویر",
-    "@pickImage": {
-        "type": "String",
-        "placeholders": {}
-    },
     "pleaseChooseAPasscode": "لطفاً یک رمز کوتاه انتخاب کنید",
     "@pleaseChooseAPasscode": {
         "type": "String",
@@ -1380,7 +1244,7 @@
             }
         }
     },
-    "joinedTheChat": "👋 {username} به گپ پیوست",
+    "joinedTheChat": "👋 {username} به چت پیوست",
     "@joinedTheChat": {
         "type": "String",
         "placeholders": {
@@ -1404,11 +1268,6 @@
     "dehydrateWarning": "این کنش برگشت‌ناپذیر است. مطمئن شوید پرونده پشتیبان را به‌صورت امن ذخیره می‌کنید.",
     "locationDisabledNotice": "مکان‌یاب غیرفعال است. لطفاً آن را فعال کنید تا بتوانید مکان خود را هم‌رسانی کنید.",
     "@locationDisabledNotice": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "needPantalaimonWarning": "لطفاً توجه کنید که برای رمزنگاری سرتاسر به Pantalaimon نیاز دارید.",
-    "@needPantalaimonWarning": {
         "type": "String",
         "placeholders": {}
     },
@@ -1437,7 +1296,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "enableMultiAccounts": "(آزمایشی) فعال کردن چند حساب در این دستگاه",
     "pleaseClickOnLink": "لطفاً روی پیوند در رایانامه کلیک کنید و ادامه دهید.",
     "@pleaseClickOnLink": {
         "type": "String",
@@ -1469,7 +1327,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "serverRequiresEmail": "برای ثبت‌نام، این سرور باید نشانی رایانامه شما را تأیید کند.",
     "inviteText": "{username} شما را به فلافی‌چت دعوت کرد.\n۱. به fluffychat.im بروید و برنامه را نصب کنید\n۲. ثبت‌نام کنید یا وارد شوید\n۳. پیوند دعوت را باز کنید:\n {link}",
     "@inviteText": {
         "type": "String",
@@ -1484,16 +1341,6 @@
     },
     "leave": "ترک کردن",
     "@leave": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "none": "هیچ",
-    "@none": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "offensive": "توهین‌آمیز",
-    "@offensive": {
         "type": "String",
         "placeholders": {}
     },
@@ -1532,11 +1379,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "register": "ثبت‌نام",
-    "@register": {
-        "type": "String",
-        "placeholders": {}
-    },
     "reject": "رد کردن",
     "@reject": {
         "type": "String",
@@ -1551,18 +1393,13 @@
             }
         }
     },
-    "unbanFromChat": "لغو محرومیت از گپ",
+    "unbanFromChat": "لغو محرومیت از چت",
     "@unbanFromChat": {
         "type": "String",
         "placeholders": {}
     },
     "reply": "پاسخ",
     "@reply": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "requestPermission": "درخواست دسترسی",
-    "@requestPermission": {
         "type": "String",
         "placeholders": {}
     },
@@ -1591,11 +1428,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "recording": "در حال ضبط",
-    "@recording": {
-        "type": "String",
-        "placeholders": {}
-    },
     "redactedAnEvent": "{username} یک رویداد را ویرایش کرد",
     "@redactedAnEvent": {
         "type": "String",
@@ -1615,15 +1447,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "removedBy": "پاک‌شده توسط {username}",
-    "@removedBy": {
-        "type": "String",
-        "placeholders": {
-            "username": {
-                "type": "String"
-            }
-        }
-    },
     "reportMessage": "گزارش پیام",
     "@reportMessage": {
         "type": "String",
@@ -1631,12 +1454,6 @@
     },
     "saveFile": "ذخیره پرونده",
     "@saveFile": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "recoveryKey": "کلید بازیابی",
-    "pushRules": "قوانین آگاه‌ساز",
-    "@pushRules": {
         "type": "String",
         "placeholders": {}
     },
@@ -1655,7 +1472,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "recoveryKeyLost": "کلید بازیابی گم شد؟",
     "fileHasBeenSavedAt": "پرونده در {path} ذخیره شد",
     "@fileHasBeenSavedAt": {
         "type": "String",
@@ -1665,7 +1481,7 @@
             }
         }
     },
-    "wasDirectChatDisplayName": "گپ خالی (پیش‌تر {oldDisplayName} بود)",
+    "wasDirectChatDisplayName": "چت خالی (قبلا {oldDisplayName} بود)",
     "@wasDirectChatDisplayName": {
         "type": "String",
         "placeholders": {
@@ -1674,15 +1490,14 @@
             }
         }
     },
-    "newSpaceDescription": "فضاها امکان یکپارچه‌سازی گپ‌ها و ساخت جوامع خصوصی یا عمومی را فراهم می‌کنند.",
-    "encryptThisChat": "رمزنگاری این گپ",
+    "newSpaceDescription": "فضاها امکان یکپارچه‌سازی چت ها و ساخت جوامع خصوصی یا عمومی را فراهم می‌کنند.",
+    "encryptThisChat": "رمزنگاری این چت",
     "sorryThatsNotPossible": "متأسفیم... این ممکن نیست",
-    "deviceKeys": "کلیدهای دستگاه:",
     "fileIsTooBigForServer": "نمیتوان فرستاد! سرور تنها از پیوست های تا {max} پشتیبانی میکند.",
     "jumpToLastReadMessage": "پرش به آخرین پیام خوانده‌شده",
     "doNotShowAgain": "دوباره نمایش نده",
     "readUpToHere": "خوانده‌شده تا اینجا",
-    "noBackupWarning": "هشدار! بدون فعال کردن پشتیبان گپ، دسترسی به پیام‌های رمزنگاری‌شده خود را از دست خواهید داد. پیشنهاد می‌شود پیش از خروج، پشتیبان گپ را فعال کنید.",
+    "noBackupWarning": "هشدار! بدون فعال کردن پشتیبان چت، دسترسی به پیام‌های رمزنگاری‌شده خود را از دست خواهید داد. پیشنهاد می‌شود پیش از خروج، پشتیبان چت را فعال کنید.",
     "noOtherDevicesFound": "دستگاه دیگری پیدا نشد",
     "countFiles": "{count} پرونده",
     "@countFiles": {
@@ -1692,27 +1507,21 @@
             }
         }
     },
-    "noKeyForThisMessage": "اگر پیام پیش از ورود به حساب در این دستگاه فرستاده شده باشد، این مشکل ممکن است رخ دهد.\n\nهمچنین ممکن است فرستنده دستگاه شما را مسدود کرده باشد یا مشکلی در اتصال اینترنت وجود داشته باشد.\n\nآیا می‌توانید پیام را در نشست دیگری بخوانید؟ در این صورت، می‌توانید آن را منتقل کنید! به تنظیمات > دستگاه‌ها بروید و مطمئن شوید دستگاه‌هایتان یکدیگر را بازبینی کرده‌اند. هنگام باز کردن دوباره اتاق و فعال بودن هر دو نشست، کلیدها به‌صورت خودکار منتقل می‌شوند.\n\nآیا نمی‌خواهید هنگام خروج یا تغییر دستگاه کلیدها را گم کنید؟ مطمئن شوید پشتیبان گپ را در تنظیمات فعال کرده‌اید.",
-    "disableEncryptionWarning": "به دلایل امنیتی نمی‌توانید رمزنگاری را در گپی که فعال شده غیرفعال کنید.",
-    "newGroup": "گروه جدید",
-    "foregroundServiceRunning": "این آگاه‌ساز زمانی ظاهر می‌شود که خدمت پیش‌زمینه فعال است.",
+    "noKeyForThisMessage": "اگر پیام پیش از ورود به حساب در این دستگاه فرستاده شده باشد، این مشکل ممکن است رخ دهد.\n\nهمچنین ممکن است فرستنده دستگاه شما را مسدود کرده باشد یا مشکلی در اتصال اینترنت وجود داشته باشد.\n\nآیا می‌توانید پیام را در نشست دیگری بخوانید؟ در این صورت، می‌توانید آن را منتقل کنید! به تنظیمات > دستگاه‌ها بروید و مطمئن شوید دستگاه‌هایتان یکدیگر را بازبینی کرده‌اند. هنگام باز کردن دوباره اتاق و فعال بودن هر دو نشست، کلیدها به‌صورت خودکار منتقل می‌شوند.\n\nآیا نمی‌خواهید هنگام خروج یا تغییر دستگاه کلیدها را گم کنید؟ مطمئن شوید پشتیبان چت را در تنظیمات فعال کرده‌اید.",
+    "disableEncryptionWarning": "به دلایل امنیتی نمی‌توانید رمزنگاری را در چتی که فعال شده غیرفعال کنید.",
     "storeSecurlyOnThisDevice": "ذخیره امن در این دستگاه",
-    "screenSharingDetail": "شما در حال هم‌رسانی صفحه‌نمایش خود در فلافی‌چت هستید",
     "newSpace": "فضای جدید",
-    "saveKeyManuallyDescription": "این کلید را با استفاده از هم‌رسانی یا بریده‌دان به‌طور دستی ذخیره کنید.",
     "storeInAndroidKeystore": "ذخیره در Android KeyStore",
     "storeInAppleKeyChain": "ذخیره در Apple KeyChain",
     "user": "کاربر",
     "custom": "سفارشی",
-    "screenSharingTitle": "هم‌رسانی صفحه‌نمایش",
     "whyIsThisMessageEncrypted": "چرا این پیام خوانا نیست؟",
-    "reopenChat": "باز کردن دوباره گپ",
-    "unmuteChat": "فعال کردن صدای گپ",
+    "reopenChat": "باز کردن دوباره چت",
+    "unmuteChat": "فعال کردن صدای چت",
     "@unmuteChat": {
         "type": "String",
         "placeholders": {}
     },
-    "unlockOldMessages": "گشودن پیام‌های قدیمی",
     "share": "هم‌رسانی",
     "@share": {
         "type": "String",
@@ -1730,11 +1539,6 @@
     },
     "theyDontMatch": "هم‌خوانی ندارند",
     "@theyDontMatch": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "unavailable": "در دسترس نیست",
-    "@unavailable": {
         "type": "String",
         "placeholders": {}
     },
@@ -1768,11 +1572,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "youHaveBeenBannedFromThisChat": "شما از این گپ محروم شده‌اید",
-    "@youHaveBeenBannedFromThisChat": {
-        "type": "String",
-        "placeholders": {}
-    },
     "setStatus": "تنظیم وضعیت",
     "@setStatus": {
         "type": "String",
@@ -1783,11 +1582,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "showPassword": "نمایش گذرواژه",
-    "@showPassword": {
-        "type": "String",
-        "placeholders": {}
-    },
     "spaceName": "نام فضا",
     "@spaceName": {
         "type": "String",
@@ -1795,12 +1589,6 @@
     },
     "theyMatch": "هم‌خوانی دارند",
     "@theyMatch": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "title": "فلافی‌چت",
-    "@title": {
-        "description": "Title for the application",
         "type": "String",
         "placeholders": {}
     },
@@ -1843,11 +1631,6 @@
             }
         }
     },
-    "videoCall": "تماس تصویری",
-    "@videoCall": {
-        "type": "String",
-        "placeholders": {}
-    },
     "visibleForAllParticipants": "قابل‌دید برای همه شرکت‌کنندگان",
     "@visibleForAllParticipants": {
         "type": "String",
@@ -1873,15 +1656,13 @@
         "type": "String",
         "placeholders": {}
     },
-    "youAreNoLongerParticipatingInThisChat": "شما دیگر در این گپ شرکت نمی‌کنید",
+    "youAreNoLongerParticipatingInThisChat": "شما دیگر در این چت شرکت نمی‌کنید",
     "@youAreNoLongerParticipatingInThisChat": {
         "type": "String",
         "placeholders": {}
     },
     "messageInfo": "اطلاعات پیام",
     "time": "زمان",
-    "messageType": "نوع پیام",
-    "start": "آغاز",
     "userIsTyping": "{username} در حال نوشتن…",
     "@userIsTyping": {
         "type": "String",
@@ -1890,11 +1671,6 @@
                 "type": "String"
             }
         }
-    },
-    "username": "نام کاربری",
-    "@username": {
-        "type": "String",
-        "placeholders": {}
     },
     "yes": "بله",
     "@yes": {
@@ -1920,13 +1696,6 @@
         }
     },
     "unverified": "تأییدنشده",
-    "verify": "بازبینی",
-    "@verify": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "openChat": "باز کردن گپ",
-    "dismiss": "رد کردن",
     "unsupportedAndroidVersion": "نسخه اندروید پشتیبانی‌نشده",
     "youUnbannedUser": "شما محرومیت {user} را برداشتید",
     "@youUnbannedUser": {
@@ -1956,11 +1725,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "spaceIsPublic": "فضا عمومی است",
-    "@spaceIsPublic": {
-        "type": "String",
-        "placeholders": {}
-    },
     "synchronizingPleaseWait": "در حال همگام‌سازی... لطفا صبر کنید.",
     "@synchronizingPleaseWait": {
         "type": "String",
@@ -1987,7 +1751,7 @@
             }
         }
     },
-    "userLeftTheChat": "👋 {username} گپ را ترک کرد",
+    "userLeftTheChat": "👋 {username} چت را ترک کرد",
     "@userLeftTheChat": {
         "type": "String",
         "placeholders": {
@@ -2001,7 +1765,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "visibilityOfTheChatHistory": "قابلیت دیدن تاریخچه گپ",
+    "visibilityOfTheChatHistory": "قابلیت دیدن تاریخچه چت",
     "@visibilityOfTheChatHistory": {
         "type": "String",
         "placeholders": {}
@@ -2016,11 +1780,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "wipeChatBackup": "برای ایجاد کلید بازیابی جدید، پشتیبان گپ خود را پاک می‌کنید؟",
-    "@wipeChatBackup": {
-        "type": "String",
-        "placeholders": {}
-    },
     "withTheseAddressesRecoveryDescription": "با این آدرس‌ها می‌توانید رمز خود را بازیابی کنید.",
     "@withTheseAddressesRecoveryDescription": {
         "type": "String",
@@ -2028,7 +1787,6 @@
     },
     "openGallery": "بازکردن گالری",
     "removeFromSpace": "حذف از فضا",
-    "pleaseEnterRecoveryKeyDescription": "برای گشودن قفل پیام‌های قدیمیتان، لطفا کلید بازیابی‌ای که در یک نشست پیشین تولید شده را وارد کنید. کلید بازیابی شما، رمز عبور شما نیست.",
     "confirmEventUnpin": "آیا از برداشتن سنجاق رویداد به صورت دائمی مطمئن هستید؟",
     "youKickedAndBanned": "🙅 شما {user} را بیرون و محروم کردید",
     "@youKickedAndBanned": {
@@ -2050,14 +1808,6 @@
     },
     "youRejectedTheInvitation": "شما دعوت را رد کردید",
     "youAcceptedTheInvitation": "👍 شما دعوت را پذیرفتید",
-    "transferFromAnotherDevice": "انتقال از دستگاهی دیگر",
-    "@transferFromAnotherDevice": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "videoCallsBetaWarning": "لطفا توجه داشته باشید که تماس‌های تصویری در حال حاضر آزمایشی هستند. ممکن است طبق انتظار کار نکنند یا روی همه پلتفرم‌ها اصلا کار نکنند.",
-    "experimentalVideoCalls": "تماس‌های تصویری آزمایشی",
-    "placeCall": "برقراری تماس",
     "unsupportedAndroidVersionLong": "این ویژگی به نسخه تازه‌تری از اندروید نیاز دارد. لطفا به‌روزرسانی یا پشتیبانی لینیج‌اواس(LineageOS) را بررسی کنید.",
     "sharedTheLocation": "{username} وضعیت مکانی خود را به اشتراک گذاشت",
     "@sharedTheLocation": {
@@ -2073,17 +1823,11 @@
         "type": "String",
         "placeholders": {}
     },
-    "unknownDevice": "دستگاه ناشناس",
-    "@unknownDevice": {
-        "type": "String",
-        "placeholders": {}
-    },
     "markAsRead": "علامت‌گذاشتن به عنوان خوانده شده",
     "reportUser": "گزارش دادن کاربر",
     "pinMessage": "سنجاق کردن به اتاق",
     "emojis": "شکلک‌ها",
-    "voiceCall": "تماس صوتی",
-    "youJoinedTheChat": "شما به گپ پیوستید",
+    "youJoinedTheChat": "شما به چت پیوستید",
     "youBannedUser": "شما {user} را محروم کردید",
     "@youBannedUser": {
         "placeholders": {
@@ -2117,17 +1861,11 @@
         }
     },
     "users": "کاربرها",
-    "storeInSecureStorageDescription": "کلید بازیابی را در محل ذخیره‌سازی امن این دستگاه ذخیره کنید.",
     "jump": "پرش",
     "report": "گزارش",
     "openLinkInBrowser": "بازکردن پیوند در مرورگر",
     "reportErrorDescription": "اوه نه. اشتباهی رخ داد. اگر تمایل دارید، می‌توانید این اشکال را با توسعه‌دهندگان گزارش دهید.",
     "notAnImage": "یک فایل تصویری نیست.",
-    "alwaysUse24HourFormat": "false",
-    "@alwaysUse24HourFormat": {
-        "description": "Set to true to always display time of day in 24 hour format."
-    },
-    "ignoreUser": "چشم‌پوشی از کاربر",
     "importNow": "اکنون وارد کنید",
     "importEmojis": "وارد کردن شکلک‌ها",
     "importFromZipFile": "وارد کردن از پرونده زیپ",
@@ -2146,11 +1884,10 @@
     "appLockDescription": "قفل کردن برنامه با رمز کوتاه هنگام عدم استفاده",
     "sendTypingNotifications": "فرستادن آگاه‌سازهای نوشتن",
     "swipeRightToLeftToReply": "کشیدن از راست به چپ برای پاسخ",
-    "noMoreChatsFound": "گپ دیگری پیدا نشد...",
-    "noChatsFoundHere": "اینجا هنوز گپی پیدا نشد. با استفاده از دکمه زیر گپ جدیدی با کسی شروع کنید. ⤵️",
+    "noMoreChatsFound": "چت دیگری پیدا نشد...",
+    "noChatsFoundHere": "اینجا هنوز چتی پیدا نشد. با استفاده از دکمه زیر چت جدیدی با کسی شروع کنید. ⤵️",
     "unread": "خوانده‌نشده",
     "space": "فضا",
-    "spaces": "فضاها",
     "checkList": "فهرست بررسی",
     "countInvited": "{count} دعوت‌شده",
     "@countInvited": {
@@ -2162,35 +1899,33 @@
         }
     },
     "createGroup": "ساختن گروه",
-    "chatPermissions": "دسترسی‌های گپ",
+    "chatPermissions": "دسترسی‌های چت",
     "emoteKeyboardNoRecents": "شکلک‌هایی که به تازگی استفاده‌شده اینجا نمایش داده میشوند...",
     "@emoteKeyboardNoRecents": {
         "type": "String",
         "placeholders": {}
     },
-    "globalChatId": "شناسه گپ سراسری",
+    "globalChatId": "شناسه سراسری چت",
     "accessAndVisibility": "دسترسی و قابلیت دید",
-    "accessAndVisibilityDescription": "چه کسی اجازه پیوستن به این گپ را دارد و گپ چگونه قابل کشف است.",
-    "calls": "تماس‌ها",
+    "accessAndVisibilityDescription": "چه کسی اجازه پیوستن به این چت را دارد و چت چگونه قابل پیدا شدن است.",
     "customEmojisAndStickers": "شکلک‌ها و برچسب‌های سفارشی",
-    "customEmojisAndStickersBody": "افزودن یا هم‌رسانی شکلک‌ها یا برچسب‌های سفارشی که در هر گپ قابل استفاده‌اند.",
-    "chatDescription": "توضیح گپ",
-    "chatDescriptionHasBeenChanged": "توضیح گپ تغییر کرد",
+    "customEmojisAndStickersBody": "افزودن یا اشتراک گذاری ایموجی ها یا استیکر های سفارشی که در هر چت قابل استفاده‌اند.",
+    "chatDescription": "توضیحات چت",
+    "chatDescriptionHasBeenChanged": "توضیحات چت تغییر کرد",
     "hideRedactedMessages": "پنهان کردن پیام‌های ویرایش‌شده",
-    "hideRedactedMessagesBody": "اگر کسی پیامی را ویرایش کند، دیگر نمیتوان آن پیام را در گپ دید.",
+    "hideRedactedMessagesBody": "اگر کسی پیامی را ویرایش کند، دیگر نمیتوان آن پیام را در چت دید.",
     "hideInvalidOrUnknownMessageFormats": "پنهان کردن قالب‌های پیام نامعتبر یا ناشناخته",
     "block": "مسدود کردن",
     "blockedUsers": "کاربران مسدود‌شده",
     "blockListDescription": "میتوانید کاربرانی که مزاحم شما هستند را مسدود کنید. از کاربران موجود در فهرست مسدود شخصی، پیام یا دعوت به اتاق دریافت نخواهید کرد.",
     "blockUsername": "چشم‌پوشی از نام کاربری",
-    "noChatDescriptionYet": "هنوز توضیح گپی ساخته نشده است.",
+    "noChatDescriptionYet": "هنوز توضیحات چتی نوشته نشده است.",
     "tryAgain": "تلاش دوباره",
     "invalidServerName": "نام سرور نامعتبر",
     "redactMessageDescription": "پیام برای همه شرکت‌کنندگان در این گفتگو ویرایش خواهد شد. این کار برگشت‌ناپذیر است.",
     "optionalRedactReason": "(اختیاری) دلیل ویرایش این پیام...",
     "messagesStyle": "پیام‌ها:",
     "shareInviteLink": "هم‌رسانی پیوند دعوت",
-    "overview": "دید کلی",
     "passwordRecoverySettings": "تنظیمات بازیابی گذرواژه",
     "redactedBy": "ویرایش‌شده به‌دست {username}",
     "@redactedBy": {
@@ -2201,7 +1936,6 @@
             }
         }
     },
-    "directChat": "گپ مستقیم",
     "redactedByBecause": "ویرایش‌شده به‌دست {username} زیرا: «{reason}»",
     "@redactedByBecause": {
         "type": "String",
@@ -2223,25 +1957,12 @@
             }
         }
     },
-    "setChatDescription": "تنظیم توضیح گپ",
-    "presencesToggle": "نمایش پیام‌های وضعیت از دیگر کاربران",
-    "@presencesToggle": {
-        "type": "String",
-        "placeholders": {}
-    },
+    "setChatDescription": "تنظیم توضیحات چت",
     "synchronizingPleaseWaitCounter": " در حال همگام‌سازی... ({percentage}%)",
     "@synchronizingPleaseWaitCounter": {
         "type": "String",
         "placeholders": {
             "percentage": {
-                "type": "String"
-            }
-        }
-    },
-    "invitedBy": "📩 دعوت‌شده توسط {user}",
-    "@invitedBy": {
-        "placeholders": {
-            "user": {
                 "type": "String"
             }
         }
@@ -2257,10 +1978,9 @@
     "usersMustKnock": "کاربران باید در بزنند",
     "noOneCanJoin": "هیچ‌کس نمیتواند بپیوندد",
     "knock": "در زدن",
-    "hidePresences": "پنهان کردن فهرست وضعیت؟",
     "setColorTheme": "تنظیم پوسته رنگی:",
     "invite": "دعوت",
-    "inviteGroupChat": "📨 دعوت به گپ گروهی",
+    "inviteGroupChat": "📨 دعوت به چت گروهی",
     "invalidInput": "ورودی نامعتبر!",
     "wrongPinEntered": "رمز کوتاه نادرست وارد شد! {seconds} ثانیه دیگر دوباره تلاش کنید...",
     "@wrongPinEntered": {
@@ -2272,12 +1992,12 @@
         }
     },
     "pleaseEnterANumber": "لطفاً عددی بزرگ‌تر از ۰ وارد کنید",
-    "archiveRoomDescription": "گپ به بایگانی خواهد رفت. کاربران دیگر میتوانند ببینند که شما گپ را ترک کرده‌اید.",
-    "roomUpgradeDescription": "گپ با نگارش جدید اتاق بازسازی خواهد شد. به همه شرکت‌کنندگان آگاهی‌رسانی میشود که باید به گپ جدید بروند. داده‌های بیشتر درباره نگارش‌های اتاق در https://spec.matrix.org/latest/rooms/",
+    "archiveRoomDescription": "چت به بایگانی خواهد رفت. کاربران دیگر میتوانند ببینند که شما چت را ترک کرده‌اید.",
+    "roomUpgradeDescription": "چت با نگارش جدید اتاق بازسازی خواهد شد. به همه شرکت‌کنندگان آگاهی‌رسانی میشود که باید به چت جدید بروند. داده‌های بیشتر درباره نگارش‌های اتاق در https://spec.matrix.org/latest/rooms/",
     "removeDevicesDescription": "از این دستگاه خارج خواهید شد و دیگر نمیتوانید پیام دریافت کنید.",
-    "banUserDescription": "کاربر از گپ محروم خواهد شد و تا زمانی که محرومیت برداشته نشود، نمیتواند دوباره وارد گپ شود.",
-    "unbanUserDescription": "کاربر در صورت تلاش دوباره میتواند وارد گپ شود.",
-    "kickUserDescription": "کاربر از گپ بیرون میشود اما محروم نمیشود. در گپ‌های عمومی، کاربر میتواند هر زمان دوباره بپیوندد.",
+    "banUserDescription": "کاربر از چت محروم خواهد شد و تا زمانی که محرومیت برداشته نشود، نمیتواند دوباره وارد چت شود.",
+    "unbanUserDescription": "کاربر در صورت تلاش دوباره میتواند وارد چت شود.",
+    "kickUserDescription": "کاربر از چت بیرون میشود اما محروم نمیشود. در چت های عمومی، کاربر میتواند هر زمان دوباره بپیوندد.",
     "makeAdminDescription": "پس از مدیر کردن این کاربر، ممکن است نتوانید این کار را لغو کنید، زیرا آن‌ها همان دسترسی‌های شما را خواهند داشت.",
     "pushNotificationsNotAvailable": "آگاه‌سازهای فشاری در دسترس نیستند",
     "learnMore": "بیشتر بدانید",
@@ -2292,7 +2012,7 @@
         }
     },
     "knocking": "در زدن",
-    "chatCanBeDiscoveredViaSearchOnServer": "گپ با جستجو در {server} قابل کشف است",
+    "chatCanBeDiscoveredViaSearchOnServer": "چت با جستجو در {server} قابل کشف است",
     "@chatCanBeDiscoveredViaSearchOnServer": {
         "type": "String",
         "placeholders": {
@@ -2301,13 +2021,11 @@
             }
         }
     },
-    "searchChatsRooms": "جستجو برای #گپ‌ها، @کاربران...",
+    "searchChatsRooms": "جستجو برای #چت ها، @کاربران...",
     "nothingFound": "چیزی پیدا نشد...",
     "groupName": "نام گروه",
-    "createGroupAndInviteUsers": "ساختن گروه و دعوت کاربران",
-    "groupCanBeFoundViaSearch": "گروه با جستجو قابل یافتن است",
     "wrongRecoveryKey": "متأسفیم... به نظر میرسد این کلید بازیابی درست نباشد.",
-    "commandHint_sendraw": "فرستادن JSON خام",
+    "commandHint_sendraw": "فرستادن json خام",
     "databaseMigrationTitle": "پایگاه داده بهینه‌سازی شد",
     "databaseMigrationBody": "لطفاً صبر کنید. این ممکن است لحظه‌ای طول بکشد.",
     "leaveEmptyToClearStatus": "برای پاک کردن وضعیت، خالی بگذارید.",
@@ -2318,13 +2036,12 @@
     "pleaseChooseAStrongPassword": "لطفاً یک گذرواژه قوی انتخاب کنید",
     "passwordsDoNotMatch": "گذرواژه‌ها هم‌خوانی ندارند",
     "passwordIsWrong": "گذرواژه واردشده نادرست است",
-    "publicChatAddresses": "نشانی‌های گپ عمومی",
+    "publicChatAddresses": "آدرس های چت عمومی",
     "createNewAddress": "ساختن نشانی جدید",
     "joinSpace": "پیوستن به فضا",
     "publicSpaces": "فضاهای عمومی",
-    "addChatOrSubSpace": "افزودن گپ یا زیرفضا",
     "thisDevice": "این دستگاه:",
-    "searchIn": "جستجو در گپ «{chat}»...",
+    "searchIn": "جستجو در چت «{chat}»...",
     "@searchIn": {
         "type": "String",
         "placeholders": {
@@ -2361,8 +2078,8 @@
         }
     },
     "sendReadReceipts": "فرستادن رسیدهای خواندن",
-    "sendTypingNotificationsDescription": "دیگر شرکت‌کنندگان در گپ میتوانند ببینند که شما در حال تایپ پیام جدید هستید.",
-    "sendReadReceiptsDescription": "دیگر شرکت‌کنندگان در گپ میتوانند ببینند که شما پیام را خوانده‌اید.",
+    "sendTypingNotificationsDescription": "دیگر شرکت‌کنندگان در چت میتوانند ببینند که شما در حال تایپ پیام جدید هستید.",
+    "sendReadReceiptsDescription": "دیگر شرکت‌کنندگان در چت میتوانند ببینند که شما پیام را خوانده‌اید.",
     "formattedMessages": "پیام‌های قالب‌بندی‌شده",
     "formattedMessagesDescription": "نمایش محتوای پیام غنی مانند متن پررنگ با استفاده از مارک‌داون.",
     "verifyOtherUser": "🔐 بازبینی کاربر دیگر",
@@ -2423,13 +2140,12 @@
             }
         }
     },
-    "transparent": "شفاف",
     "incomingMessages": "پیام‌های دریافتی",
     "stickers": "برچسب‌ها",
     "discover": "کشف",
     "commandHint_ignore": "چشم‌پوشی از شناسه ماتریکس داده‌شده",
     "commandHint_unignore": "لغو چشم‌پوشی از شناسه ماتریکس داده‌شده",
-    "unreadChatsInApp": "{appname}: {unread} گپ خوانده‌نشده",
+    "unreadChatsInApp": "{appname}: {unread} چت خوانده‌نشده",
     "@unreadChatsInApp": {
         "type": "String",
         "placeholders": {
@@ -2446,13 +2162,6 @@
     "@thereAreCountUsersBlocked": {
         "type": "String",
         "count": {}
-    },
-    "restricted": "محدودشده",
-    "knockRestricted": "در زدن محدود",
-    "goToSpace": "رفتن به فضا: {space}",
-    "@goToSpace": {
-        "type": "String",
-        "space": {}
     },
     "markAsUnread": "علامت‌گذاری به‌عنوان خوانده‌نشده",
     "userLevel": "{level} - کاربر",
@@ -2482,14 +2191,14 @@
             }
         }
     },
-    "changeGeneralChatSettings": "تغییر تنظیمات عمومی گپ",
-    "inviteOtherUsers": "دعوت کاربران دیگر به این گپ",
-    "changeTheChatPermissions": "تغییر دسترسی‌های گپ",
-    "changeTheVisibilityOfChatHistory": "تغییر قابلیت دید تاریخچه گپ",
-    "changeTheCanonicalRoomAlias": "تغییر نشانی اصلی گپ عمومی",
+    "changeGeneralChatSettings": "تغییر تنظیمات عمومی چت",
+    "inviteOtherUsers": "دعوت کاربران دیگر به این چت",
+    "changeTheChatPermissions": "تغییر دسترسی‌های چت",
+    "changeTheVisibilityOfChatHistory": "تغییر قابلیت دید تاریخچه چت",
+    "changeTheCanonicalRoomAlias": "تغییر نشانی اصلی چت عمومی",
     "sendRoomNotifications": "فرستادن آگاه‌سازهای @room",
-    "changeTheDescriptionOfTheGroup": "تغییر توضیح گپ",
-    "chatPermissionsDescription": "مشخص کنید کدام سطح دسترسی برای اقدامات خاصی در این گپ لازم است. سطح‌های دسترسی ۰، ۵۰ و ۱۰۰ معمولاً نشان‌دهنده کاربران، ناظران و مدیران هستند، اما هر درجه‌بندی ممکن است.",
+    "changeTheDescriptionOfTheGroup": "تغییر توضیح چت",
+    "chatPermissionsDescription": "مشخص کنید کدام سطح دسترسی برای اقدامات خاصی در این چت لازم است. سطح‌های دسترسی ۰، ۵۰ و ۱۰۰ معمولاً نشان‌دهنده کاربران، ناظران و مدیران هستند، اما هر درجه‌بندی ممکن است.",
     "updateInstalled": "🎉 به‌روزرسانی {version} نصب شد!",
     "@updateInstalled": {
         "type": "String",
@@ -2504,35 +2213,9 @@
     "loginWithMatrixId": "ورود با شناسه ماتریکس",
     "doesNotSeemToBeAValidHomeserver": "به نظر نمیرسد سرور خانگی سازگاری داشته باشد. نشانی اشتباه است؟",
     "calculatingFileSize": "در حال محاسبه اندازه پرونده...",
-    "prepareSendingAttachment": "آماده‌سازی برای فرستادن پیوست...",
-    "sendingAttachment": "در حال فرستادن پیوست...",
-    "generatingVideoThumbnail": "در حال تولید تصویر کوچک ویدئو...",
-    "compressVideo": "در حال فشرده‌سازی ویدئو...",
-    "sendingAttachmentCountOfCount": "در حال فرستادن پیوست {index} از {length}...",
-    "@sendingAttachmentCountOfCount": {
-        "type": "integer",
-        "placeholders": {
-            "index": {
-                "type": "int"
-            },
-            "length": {
-                "type": "int"
-            }
-        }
-    },
-    "serverLimitReached": "محدودیت سرور رسیده است! {seconds} ثانیه صبر کنید...",
-    "@serverLimitReached": {
-        "type": "integer",
-        "placeholders": {
-            "seconds": {
-                "type": "int"
-            }
-        }
-    },
     "oneOfYourDevicesIsNotVerified": "یکی از دستگاه‌های شما بازبینی نشده است",
-    "noticeChatBackupDeviceVerification": "توجه: وقتی همه دستگاه‌های خود را به پشتیبان گپ متصل کنید، به‌صورت خودکار بازبینی میشوند.",
+    "noticeChatBackupDeviceVerification": "توجه: وقتی همه دستگاه‌های خود را به پشتیبان چت متصل کنید، به‌صورت خودکار بازبینی میشوند.",
     "continueText": "ادامه",
-    "welcomeText": "درود درود 👋 این فلافی‌چت است. میتوانید به هر سرور خانگی سازگار با https://matrix.org وارد شوید و با هر کسی گپ بزنید. این یک شبکه پیام‌رسانی غیرمتمرکز بزرگ است!",
     "blur": "محو کردن:",
     "opacity": "شفافیت:",
     "setWallpaper": "تنظیم کاغذدیواری",
@@ -2552,7 +2235,7 @@
     "pleaseFillOut": "لطفاً پر کنید",
     "invalidUrl": "نشانی نامعتبر",
     "addLink": "افزودن پیوند",
-    "unableToJoinChat": "ناتوانی در پیوستن به گپ. شاید طرف مقابل گفتگو را بسته است.",
+    "unableToJoinChat": "ناتوانی در پیوستن به چت. شاید طرف مقابل گفتگو را بسته است.",
     "previous": "پیشین",
     "otherPartyNotLoggedIn": "طرف مقابل اکنون وارد نشده است و بنابراین نمیتواند پیام دریافت کند!",
     "appWantsToUseForLogin": "برای ورود از '{server}' استفاده کنید",
@@ -2567,7 +2250,7 @@
     "appWantsToUseForLoginDescription": "شما بدین‌وسیله به برنامه و وبگاه اجازه میدهید اطلاعات شما را هم‌رسانی کنند.",
     "open": "باز کردن",
     "waitingForServer": "در انتظار سرور...",
-    "newChatRequest": "📩 درخواست گپ جدید",
+    "newChatRequest": "📩 درخواست چت جدید",
     "contentNotificationSettings": "تنظیمات آگاه‌ساز محتوا",
     "generalNotificationSettings": "تنظیمات آگاه‌ساز عمومی",
     "roomNotificationSettings": "تنظیمات آگاه‌ساز اتاق",
@@ -2637,7 +2320,7 @@
     "deletePushRuleCanNotBeUndone": "اگر این تنظیم آگاه‌ساز را پاک کنید، این کار برگشت‌ناپذیر است.",
     "more": "بیشتر",
     "shareKeysWith": "هم‌رسانی کلیدها با...",
-    "shareKeysWithDescription": "کدام دستگاه‌ها باید مورد اعتماد باشند تا بتوانند پیام‌های شما را در گپ‌های رمزنگاری‌شده بخوانند؟",
+    "shareKeysWithDescription": "کدام دستگاه‌ها باید مورد اعتماد باشند تا بتوانند پیام‌های شما را در چت های رمزنگاری‌شده بخوانند؟",
     "allDevices": "همه دستگاه‌ها",
     "crossVerifiedDevicesIfEnabled": "دستگاه‌های بازبینی‌شده متقابل اگر فعال باشد",
     "crossVerifiedDevices": "دستگاه‌های بازبینی‌شده متقابل",
@@ -2646,7 +2329,7 @@
     "recordAVideo": "ضبط ویدئو",
     "optionalMessage": "(اختیاری) پیام...",
     "notSupportedOnThisDevice": "در این دستگاه پشتیبانی نمیشود",
-    "enterNewChat": "ورود به گپ جدید",
+    "enterNewChat": "ورود به چت جدید",
     "approve": "پذیرفتن",
     "youHaveKnocked": "شما در زده‌اید",
     "pleaseWaitUntilInvited": "لطفاً اکنون صبر کنید تا کسی از اتاق شما را دعوت کند.",
@@ -2656,9 +2339,130 @@
     "customReaction": "واکنش سفارشی",
     "moreEvents": "رویدادهای بیشتر",
     "initAppError": "خطایی هنگام آغاز برنامه رخ داد",
-    "changedTheChatDescription": "‮‭‭‮‭‬‫{username} توضیحات گپ را تغییر داد",
-    "changedTheChatName": "{username} نام گپ را تغییر داد",
+    "changedTheChatDescription": "‮‭‭‮‭‬‫{username} توضیحات چت را تغییر داد",
+    "changedTheChatName": "{username} نام چت را تغییر داد",
     "declineInvitation": "رد کردن دعوت",
     "noMessagesYet": "پیامی وجود ندارد",
-    "longPressToRecordVoiceMessage": "برای ضبط پیام صوتی، انگشت خود را نگه دارید."
+    "longPressToRecordVoiceMessage": "برای ضبط پیام صوتی، انگشت خود را نگه دارید.",
+    "pause": "توقف",
+    "resume": "ادامه",
+    "removeFromSpaceDescription": "این چت از این فضا حذف خواهد شد اما همچنان در لیست چت های شما نمایش داده میشود.",
+    "countChats": "{chats} چت",
+    "@countChats": {
+        "type": "String",
+        "placeholders": {
+            "chats": {
+                "type": "int"
+            }
+        }
+    },
+    "spaceMemberOf": "عضو فضای {spaces}",
+    "@spaceMemberOf": {
+        "type": "String",
+        "placeholders": {
+            "spaces": {
+                "type": "String"
+            }
+        }
+    },
+    "spaceMemberOfCanKnock": "عضو فضای {spaces} میتواند در بزند",
+    "@spaceMemberOfCanKnock": {
+        "type": "String",
+        "placeholders": {
+            "spaces": {
+                "type": "String"
+            }
+        }
+    },
+    "startPoll": "آغاز نظرسنجی",
+    "endPoll": "پایان نظرسنجی",
+    "answersVisible": "پاسخ ها قابل رویت",
+    "pollQuestion": "سوال نظرسنجی",
+    "answerOption": "گزینه جواب",
+    "addAnswerOption": "اضافه کردن گزینه جواب",
+    "allowMultipleAnswers": "اجازه دادن چند جواب",
+    "pollHasBeenEnded": "این نظرسنجی پایان یافته است",
+    "answersWillBeVisibleWhenPollHasEnded": "پاسخ ها وقتی نظرسنجی به پایان برسد نمایش داده خواهند شد",
+    "replyInThread": "پاسخ در رشته",
+    "countReplies": "{count} پاسخ دیگر",
+    "@countReplies": {
+        "type": "int",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "thread": "رشته",
+    "backToMainChat": "بازگشت به چت اصلی",
+    "saveChanges": "ذخیره تغییرات",
+    "createSticker": "ساخت استیکر یا ایموجی",
+    "useAsSticker": "استفاده به عنوان استیکر",
+    "useAsEmoji": "استفاده به عنوان ایموجی",
+    "stickerPackNameAlreadyExists": "نام استیکرپک تکراری است",
+    "newStickerPack": "استیکر پک جدید",
+    "stickerPackName": "نام استیکر پک",
+    "attribution": "نسبت دادن",
+    "skipChatBackup": "صرف نظر از پشتیبان گیری چت",
+    "skipChatBackupWarning": "آیا مطمئنید؟ بدون فعال کردن پشتیبان گیری چت ممکن است در صورت تغییر دستگاه دسترسی خود به پیام هایتان را از دست بدهید.",
+    "noMoreResultsFound": "نتایج دیگری یافت نشد",
+    "chatSearchedUntil": "چت تا {time} جستجو شد",
+    "@chatSearchedUntil": {
+        "type": "String",
+        "placeholders": {
+            "time": {
+                "type": "String"
+            }
+        }
+    },
+    "federationBaseUrl": "پایه آدرس فدریشن",
+    "clientWellKnownInformation": "اطلاعات Client-Well-Known:",
+    "baseUrl": "پایه آدرس",
+    "identityServer": "سرور احراز هویت:",
+    "versionWithNumber": "ورژن: {version}",
+    "@versionWithNumber": {
+        "type": "String",
+        "placeholders": {
+            "version": {
+                "type": "String"
+            }
+        }
+    },
+    "logs": "لاگ ها",
+    "advancedConfigs": "تنظیمات پیشرفته",
+    "advancedConfigurations": "تنظیمات پیشرفته",
+    "signIn": "ورود",
+    "createNewAccount": "ساخت حساب جدید",
+    "signUpGreeting": "فلافی چت غیرمتمرکز است! یک سرور که میخواهید در آن حسابتان را بسازید را انتخاب کنید و شروع کنید!",
+    "signInGreeting": "از قبل در ماتریکس حساب کاربری دارید؟ خوش برگشتید! سرور خانه خود را انتخاب و لاگین کنید.",
+    "theProcessWasCanceled": "فرآیند لغو شد.",
+    "searchOrEnterHomeserverAddress": "جستجو یا وارد کردن آدرس سرور خانه",
+    "matrixId": "شناسه ماتریکس",
+    "setPowerLevel": "انتخاب سطح قدرت",
+    "makeModerator": "انتخاب به عنوان ناظر",
+    "makeAdmin": "انتخاب به عنوان مدیر",
+    "removeModeratorRights": "حذف دسترسی های نظارتی",
+    "removeAdminRights": "حذف دسترسی های مدیریتی",
+    "powerLevel": "سطح قدرت",
+    "setPowerLevelDescription": "سطح قدرت مشخص میکند که یک کاربر قادر به انجام چه کارهایی در این اتاق است. معمولا یک عدد بین ۰ تا ۱۰۰ می باشد.",
+    "owner": "صاحب",
+    "mute": "ساکت",
+    "@mute": {
+        "description": "This should be a very short string because there is not much space in the button!"
+    },
+    "createNewChat": "ساخت چت جدید",
+    "reset": "ریست کردن",
+    "supportFluffyChat": "حمایت از فلافی چت",
+    "support": "پشتیبانی",
+    "setLowPriority": "تنظیم اولویت پایین",
+    "unsetLowPriority": "لغو تنظیم اولویت پایین",
+    "countVotes": "{count} رای دیگر",
+    "@countVotes": {
+        "type": "int",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    }
 }
