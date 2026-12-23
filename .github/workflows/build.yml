@@ -1,0 +1,96 @@
+name: Build FluffyChat
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build_android:
+    name: Build Android APK
+    runs-on: ubuntu-26.04
+    timeout-minutes: 60
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+
+      - name: Free disk space
+        uses: ./.github/actions/free_up_space
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version-file: .fvmrc
+          cache: true
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Gradle
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
+          restore-keys: |
+            gradle-${{ runner.os }}-
+
+      - name: Get Flutter dependencies
+        run: flutter pub get
+
+      - name: Add Firebase Messaging sources
+        run: ./scripts/add-firebase-messaging.sh
+
+      - name: Build universal debug APK
+        run: flutter build apk --debug --target-platform android-arm,android-arm64,android-x64
+
+      - name: Upload Android APK
+        uses: actions/upload-artifact@v7
+        with:
+          name: fluffychat-android-debug
+          path: build/app/outputs/flutter-apk/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
+
+  build_web:
+    name: Build Web
+    runs-on: ubuntu-26.04
+    timeout-minutes: 60
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version-file: .fvmrc
+          cache: true
+
+      - name: Get Flutter dependencies
+        run: flutter pub get
+
+      - name: Prepare web assets
+        run: ./scripts/prepare-web.sh
+
+      - name: Remove Vodozemac gitignore for web build
+        run: rm -f ./assets/vodozemac/.gitignore
+
+      - name: Build release web app
+        run: flutter build web --release
+
+      - name: Upload Web build
+        uses: actions/upload-artifact@v7
+        with:
+          name: fluffychat-web
+          path: build/web/
+          if-no-files-found: error
+          retention-days: 14
