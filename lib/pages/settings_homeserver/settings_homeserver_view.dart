@@ -60,13 +60,12 @@ class SettingsHomeserverView extends StatelessWidget {
                   final error = snapshot.error;
                   final data = snapshot.data;
                   if (error != null) {
+                    // Support information is optional. A missing endpoint
+                    // must not make the homeserver look unavailable.
                     return ListTile(
-                      leading: const Icon(Icons.error_outlined),
+                      leading: const Icon(Icons.info_outline),
                       title: Text(
-                        error.toLocalizedString(
-                          context,
-                          ExceptionContext.checkServerSupportInfo,
-                        ),
+                        L10n.of(context).noContactInformationProvided,
                         style: const TextStyle(fontSize: 14),
                       ),
                     );
@@ -80,7 +79,7 @@ class SettingsHomeserverView extends StatelessWidget {
                   final contacts = data.contacts;
                   if (supportPage == null && contacts == null) {
                     return ListTile(
-                      leading: const Icon(Icons.error_outlined),
+                      leading: const Icon(Icons.info_outline),
                       title: Text(
                         L10n.of(context).noContactInformationProvided,
                         style: const TextStyle(fontSize: 14),
