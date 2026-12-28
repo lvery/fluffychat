@@ -37,42 +37,44 @@ class SendLocationDialogState extends State<SendLocationDialog> {
   }
 
   Future<void> requestLocation() async {
-    if (!(await Geolocator.isLocationServiceEnabled())) {
-      setState(() => disabled = true);
-      return;
-    }
-    var permission = await Geolocator.checkPermission();
-    if (permission == LocationPermission.denied) {
-      permission = await Geolocator.requestPermission();
+    try {
+      if (!(await Geolocator.isLocationServiceEnabled())) {
+        if (mounted) setState(() => disabled = true);
+        return;
+      }
+
+      var permission = await Geolocator.checkPermission();
       if (permission == LocationPermission.denied) {
+        permission = await Geolocator.requestPermission();
+      }
+      if (!mounted) return;
+
+      if (permission == LocationPermission.denied ||
+          permission == LocationPermission.deniedForever) {
         setState(() => denied = true);
         return;
       }
-    }
-    if (permission == LocationPermission.deniedForever) {
-      setState(() => denied = true);
-      return;
-    }
-    try {
-      Position position;
+
+      Position currentPosition;
       try {
-        position = await Geolocator.getCurrentPosition(
+        currentPosition = await Geolocator.getCurrentPosition(
           locationSettings: const LocationSettings(
             accuracy: LocationAccuracy.best,
             timeLimit: Duration(seconds: 30),
           ),
         );
       } on TimeoutException {
-        position = await Geolocator.getCurrentPosition(
+        currentPosition = await Geolocator.getCurrentPosition(
           locationSettings: const LocationSettings(
             accuracy: LocationAccuracy.medium,
             timeLimit: Duration(seconds: 30),
           ),
         );
       }
-      setState(() => this.position = position);
+
+      if (mounted) setState(() => position = currentPosition);
     } catch (e) {
-      setState(() => error = e);
+      if (mounted) setState(() => error = e);
     }
   }
 
