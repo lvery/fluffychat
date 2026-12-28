@@ -82,6 +82,7 @@ class ChatView extends StatelessWidget {
               key: Key('chat_page'),
               extendBodyBehindAppBar: true,
               appBar: AppBar(
+                forceMaterialTransparency: true,
                 shape: FluffyThemes.isColumnMode(context)
                     ? Border(
                         bottom: BorderSide(color: theme.dividerColor, width: 1),
