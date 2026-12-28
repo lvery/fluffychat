@@ -7,7 +7,7 @@ on:
       - main
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: build-${{ github.ref }}
@@ -115,6 +115,24 @@ jobs:
           path: build/app/outputs/bundle/release/app-release.aab
           if-no-files-found: error
           retention-days: 14
+
+      - name: Prepare GitHub Release assets
+        if: steps.signing_check.outputs.enabled == 'true'
+        run: |
+          mkdir -p release-assets
+          cp build/app/outputs/flutter-apk/app-release.apk release-assets/FluffyChat-Android.apk
+          cp build/app/outputs/bundle/release/app-release.aab release-assets/FluffyChat-Android.aab
+
+      - name: Publish GitHub Release
+        if: steps.signing_check.outputs.enabled == 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: FluffyChat build ${{ github.run_number }}
+          make_latest: true
+          files: |
+            release-assets/FluffyChat-Android.apk
+            release-assets/FluffyChat-Android.aab
 
       - name: Remove signing material
         if: always()
