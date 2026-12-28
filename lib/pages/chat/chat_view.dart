@@ -92,11 +92,10 @@ class ChatView extends StatelessWidget {
                       ? null
                       : theme.colorScheme.onTertiaryContainer,
                 ),
-                backgroundColor: controller.selectedEvents.isEmpty
-                    ? controller.activeThreadId != null
-                          ? theme.colorScheme.secondaryContainer
-                          : theme.colorScheme.surface.withAlpha(240)
-                    : theme.colorScheme.tertiaryContainer,
+                backgroundColor: Colors.transparent,
+                elevation: 0,
+                scrolledUnderElevation: 0,
+                surfaceTintColor: Colors.transparent,
                 automaticallyImplyLeading: false,
                 leading: controller.selectMode
                     ? IconButton(
@@ -399,14 +398,10 @@ class ChatView extends StatelessWidget {
                                     ? const SizedBox.shrink()
                                     : Material(
                                         clipBehavior: Clip.hardEdge,
-                                        color:
-                                            controller.selectedEvents.isNotEmpty
-                                            ? theme
-                                                  .colorScheme
-                                                  .tertiaryContainer
-                                            : theme
-                                                  .colorScheme
-                                                  .surfaceContainer,
+                                        color: (controller.selectedEvents.isNotEmpty
+                                                ? theme.colorScheme.tertiaryContainer
+                                                : theme.colorScheme.surfaceContainer)
+                                            .withAlpha(204),
                                         borderRadius: BorderRadius.circular(32),
                                         child:
                                             controller.room.membership ==
