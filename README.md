@@ -9,6 +9,13 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
 [FluffyChat](https://fluffychat.im) is an open source, nonprofit and cute [[matrix](https://matrix.org)] client written in [Flutter](https://flutter.dev). The goal of the app is to create an easy to use instant messenger which is open source and accessible for everyone.
 
+### Android download
+
+- [Download the latest Android APK](https://github.com/lvery/fluffychat/releases/latest/download/FluffyChat-Android.apk)
+- [Download the Android App Bundle (AAB)](https://github.com/lvery/fluffychat/releases/latest/download/FluffyChat-Android.aab)
+
+The download links are updated automatically after a successful signed Android release build.
+
 ### Links:
 
 - 🌐 [[Weblate] Translate FluffyChat into your language](https://hosted.weblate.org/projects/fluffychat/)
