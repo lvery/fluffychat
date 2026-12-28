@@ -338,21 +338,23 @@ class ChatView extends StatelessWidget {
                     child: Stack(
                       children: <Widget>[
                         if (accountConfig.wallpaperUrl != null)
-                          Opacity(
-                            opacity: accountConfig.wallpaperOpacity ?? 0.5,
-                            child: ImageFiltered(
-                              imageFilter: ui.ImageFilter.blur(
-                                sigmaX: accountConfig.wallpaperBlur ?? 0.0,
-                                sigmaY: accountConfig.wallpaperBlur ?? 0.0,
-                              ),
-                              child: MxcImage(
-                                cacheKey: accountConfig.wallpaperUrl.toString(),
-                                uri: accountConfig.wallpaperUrl,
-                                fit: BoxFit.cover,
-                                height: MediaQuery.sizeOf(context).height,
-                                width: MediaQuery.sizeOf(context).width,
-                                isThumbnail: false,
-                                placeholder: (_) => Container(),
+                          Positioned.fill(
+                            child: ClipRect(
+                              child: Opacity(
+                                opacity: accountConfig.wallpaperOpacity ?? 0.5,
+                                child: ImageFiltered(
+                                  imageFilter: ui.ImageFilter.blur(
+                                    sigmaX: accountConfig.wallpaperBlur ?? 0.0,
+                                    sigmaY: accountConfig.wallpaperBlur ?? 0.0,
+                                  ),
+                                  child: MxcImage(
+                                    cacheKey: accountConfig.wallpaperUrl.toString(),
+                                    uri: accountConfig.wallpaperUrl,
+                                    fit: BoxFit.cover,
+                                    isThumbnail: false,
+                                    placeholder: (_) => const SizedBox.expand(),
+                                  ),
+                                ),
                               ),
                             ),
                           ),
