@@ -7,104 +7,110 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
 <img src="https://raw.githubusercontent.com/krille-chan/fluffychat/refs/heads/main/assets/logo/img/banner.png">
 
-[FluffyChat](https://fluffychat.im) is an open source, nonprofit and cute [[matrix](https://matrix.org)] client written in [Flutter](https://flutter.dev). The goal of the app is to create an easy to use instant messenger which is open source and accessible for everyone.
+[FluffyChat](https://fluffychat.im) 是一款开源、非营利的即时通讯应用，界面简洁可爱，基于 [Matrix](https://matrix.org) 协议，并使用 [Flutter](https://flutter.dev) 开发。我们的目标是为所有人提供一款易于使用且人人都能访问的即时通讯工具。
 
-### Android download
+### Android 下载
 
-- [Download the latest Android APK](https://github.com/lvery/fluffychat/releases/latest/download/FluffyChat-Android.apk)
-- [Download the Android App Bundle (AAB)](https://github.com/lvery/fluffychat/releases/latest/download/FluffyChat-Android.aab)
+- [下载最新版 Android APK](https://github.com/lvery/fluffychat/releases/latest/download/FluffyChat-Android.apk)
+- [下载 Android App Bundle（AAB）](https://github.com/lvery/fluffychat/releases/latest/download/FluffyChat-Android.aab)
 
-The download links are updated automatically after a successful signed Android release build.
+成功完成 Android 签名构建后，下载链接会自动更新为最新版本。
 
-### Links:
+### 相关链接
 
-- 🌐 [[Weblate] Translate FluffyChat into your language](https://hosted.weblate.org/projects/fluffychat/)
-- 🌍 [[m] Join the community](https://matrix.to/#/#fluffy-space:matrix.org)
-- 📰 [[Mastodon] Get updates on social media](https://troet.cafe/@krille)
-- 💝 [[Liberapay] Support FluffyChat development](https://de.liberapay.com/KrilleChritzelius)
+- 🌐 [Weblate：帮助 FluffyChat 翻译成你的语言](https://hosted.weblate.org/projects/fluffychat/)
+- 🌍 [加入社区](https://matrix.to/#/#fluffy-space:matrix.org)
+- 📰 [在 Mastodon 获取动态](https://troet.cafe/@krille)
+- 💝 [支持 FluffyChat 开发](https://de.liberapay.com/KrilleChritzelius)
 
-<a href='https://ko-fi.com/krille' target='_blank'><img height='36' style='border:0px;height:36px;' src='https://storage.ko-fi.com/cdn/kofi5.png?v=3' border='0' alt='Buy Me a Coffee at ko-fi.com' /></a>
+<a href='https://ko-fi.com/krille' target='_blank'><img height='36' style='border:0px;height:36px;' src='https://storage.ko-fi.com/cdn/kofi5.png?v=3' border='0' alt='在 Ko-fi 上支持 FluffyChat' /></a>
 
-### Screenshots:
+### 应用截图
 
 <img src="https://github.com/krille-chan/fluffychat-website/blob/main/public/img/screenshot_mobile.png?raw=true" height="300">
 <img src="https://github.com/krille-chan/fluffychat-website/blob/main/public/img/screenshot_desktop.png?raw=true" height="300">
 
-# Features
+# 功能特色
 
-- 📩 Send all kinds of messages, images and files
-- 🤙 Video calls with Matrix RTC
-- 🎙️ Voice messages
-- 📍 Location sharing
-- 🔔 Push notifications
-- 💬 Unlimited private and public group chats
-- 📣 Public channels with thousands of participants
-- 🛠️ Feature rich group moderation including all matrix features
-- 🔍 Discover and join public groups
-- 🎨 Material You design
-- 😄 Custom emotes and stickers
-- 🌌 Spaces
-- 🔐 End to end encryption
-- 🔒 Encrypted chat backup
-- 😀 Emoji verification & cross signing
-... and much more.
+- 📩 发送各种类型的消息、图片和文件
+- 🤙 使用 Matrix RTC 进行视频通话
+- 🎙️ 发送语音消息
+- 📍 共享位置信息
+- 🔔 推送通知
+- 💬 不限数量的私聊和群组聊天
+- 📣 可容纳大量成员的公开频道
+- 🛠️ 丰富的群组管理功能，支持 Matrix 的各项功能
+- 🔍 发现并加入公开群组
+- 🎨 Material You 设计风格
+- 😄 自定义表情符号和贴纸
+- 🌌 Spaces（空间）
+- 🔐 端到端加密
+- 🔒 加密聊天记录备份
+- 😀 表情验证和跨签名
+……还有更多功能！
 
+# 安装
 
-# Installation
-
-Please visit the website for installation instructions:
+请访问官方网站查看安装说明：
 
 - https://fluffychat.im
 
-# Configuration and Mobile Device Management (MDM)
+# 配置与移动设备管理（MDM）
 
-FluffyChat supports configuration via MDM on Android&iOS (since v2.10.0) and via a config.json file on web. You can see the populated configuration for MDM on Android in this file under `/android/app/src/main/res/xml/app_restrictions.xml`.
-An example configuration can be found in the `config.sample.json` file.
+FluffyChat 支持通过 MDM 对 Android 和 iOS 进行配置（自 v2.10.0 起），Web 版本则支持通过 `config.json` 文件进行配置。
 
-# How to build
+Android 版可配置的完整项目列表位于：
 
-1. To build FluffyChat you need [Flutter](https://flutter.dev) and [Rust](https://www.rust-lang.org/tools/install)
+`/android/app/src/main/res/xml/app_restrictions.xml`
 
-2. Clone the repo:
-```
-git clone https://github.com/krille-chan/fluffychat.git
+配置示例请参阅仓库中的 `config.sample.json` 文件。
+
+# 如何构建
+
+1. 构建 FluffyChat 需要安装 [Flutter](https://flutter.dev) 和 [Rust](https://www.rust-lang.org/tools/install)。
+
+2. 克隆仓库：
+
+```bash
+git clone https://github.com/lvery/fluffychat.git
 cd fluffychat
 ```
-3. Debug on your platform with: `flutter run`
 
-### Web
+3. 在对应平台运行调试：
 
-* Execute once before run or build:
 ```bash
-./scripts/prepare-web.sh # To install Vodozemac
+flutter run
 ```
 
-* Optionally configure by serving a `config.json` at the same path as fluffychat.
-  An example can be found at `config.sample.json`. All values there are optional.
-  **Please only the values, you really need**. If you e.g. only want
-  to change the default homeserver, then only modify the `defaultHomeserver` key.
+### Web 版本
 
-## How to run integration tests
+运行或构建 Web 版本前，请先执行一次以下命令：
 
-You need to have docker installed locally! Run the preparation script before every test run:
+```bash
+./scripts/prepare-web.sh # 安装 Vodozemac
+```
 
-```sh
+你也可以选择在与 FluffyChat 相同的路径下提供 `config.json` 文件进行配置。示例请参阅 `config.sample.json`。其中所有配置项均为可选项。
+
+**请只修改确实需要更改的配置项。** 例如，如果只想更改默认 homeserver，只需修改 `defaultHomeserver`。
+
+## 如何运行集成测试
+
+需要先在本机安装 Docker。每次测试前都需要运行准备脚本：
+
+```bash
 ./scripts/prepare_integration_test.sh
 ```
 
-Then run all tests with:
+然后运行全部测试：
 
-```sh
+```bash
 flutter test integration_test/mobile_test.dart
 ```
 
+# 特别感谢
 
-# Special thanks
-
-* <a href="https://github.com/fabiyamada">Fabiyamada</a> is a graphics designer and has made the fluffychat logo and the banner. Big thanks for her great designs.
-
-* Also thanks to all translators and testers! With your help, fluffychat is now available in more than 12 languages.
-
-* The Matrix Foundation for making and maintaining the [emoji translations](https://github.com/matrix-org/matrix-spec/blob/main/data-definitions/sas-emoji.json) used for emoji verification, licensed Apache 2.0
-
-* Special thanks to MTRNord, Sorunome and Advocatux.
+- 感谢 [Fabiyamada](https://github.com/fabiyamada) 设计 FluffyChat 的 Logo 和横幅。
+- 感谢所有翻译者和测试人员！因为你们的帮助，FluffyChat 已支持十多种语言。
+- 感谢 Matrix Foundation 创建并维护用于表情验证的 [表情翻译数据](https://github.com/matrix-org/matrix-spec/blob/main/data-definitions/sas-emoji.json)，该数据采用 Apache 2.0 许可证。
+- 特别感谢 MTRNord、Sorunome 和 Advocatux。
