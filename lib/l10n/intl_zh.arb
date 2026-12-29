@@ -1610,6 +1610,8 @@
         "placeholders": {}
     },
     "locationDisabledNotice": "位置服务已禁用。请启用此服务以分享你的位置.",
+    "locationLastKnownNotice": "当前显示的是最近保存的位置，可能与你现在的位置不同。",
+    "locationTimeoutNotice": "暂时无法获取位置。请尝试移至窗边或室外后重试。",
     "@locationDisabledNotice": {
         "type": "String",
         "placeholders": {}
