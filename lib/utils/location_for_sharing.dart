@@ -1,1 +1,114 @@
-Ly8gU1BEWC1GaWxlQ29weXJpZ2h0VGV4dDogMjAxOS1QcmVzZW50IENocmlzdGlhbiBLdcOfb3dza2kKLy8gU1BEWC1GaWxlQ29weXJpZ2h0VGV4dDogMjAxOS1QcmVzZW50IENvbnRyaWJ1dG9ycyB0byBGbHVmZnlDaGF0Ci8vCi8vIFNQRFgtTGljZW5zZS1JZGVudGlmaWVyOiBBR1BMLTMuMC1vci1sYXRlcgoKaW1wb3J0ICdkYXJ0OmFzeW5jJzsKCmltcG9ydCAncGFja2FnZTpmbHV0dGVyL2ZvdW5kYXRpb24uZGFydCc7CmltcG9ydCAncGFja2FnZTpnZW9sb2NhdG9yL2dlb2xvY2F0b3IuZGFydCc7CgpjbGFzcyBMb2NhdGlvbkZvclNoYXJpbmcgewogIGZpbmFsIFBvc2l0aW9uIHBvc2l0aW9uOwogIGZpbmFsIGJvb2wgaXNMYXN0S25vd247CgogIGNvbnN0IExvY2F0aW9uRm9yU2hhcmluZyh0aGlzLnBvc2l0aW9uLCB7dGhpcy5pc0xhc3RLbm93biA9IGZhbHNlfSk7Cn0KCi8vLyBUcmllcyBhIGRpZmZlcmVudCBBbmRyb2lkIHByb3ZpZGVyIGlmIEdvb2dsZSBsb2NhdGlvbiBzZXJ2aWNlcyBjYW5ub3QgZml4LgpGdXR1cmU8TG9jYXRpb25Gb3JTaGFyaW5nPiBnZXRMb2NhdGlvbkZvclNoYXJpbmcoKSBhc3luYyB7CiAgaWYgKCFhd2FpdCBHZW9sb2NhdG9yLmlzTG9jYXRpb25TZXJ2aWNlRW5hYmxlZCgpLnRpbWVvdXQoCiAgICBjb25zdCBEdXJhdGlvbihzZWNvbmRzOiA1KSwKICApKSB7CiAgICB0aHJvdyBjb25zdCBMb2NhdGlvblNlcnZpY2VEaXNhYmxlZEV4Y2VwdGlvbigpOwogIH0KICB2YXIgcGVybWlzc2lvbiA9IGF3YWl0IEdlb2xvY2F0b3IuY2hlY2tQZXJtaXNzaW9uKCkudGltZW91dCgKICAgIGNvbnN0IER1cmF0aW9uKHNlY29uZHM6IDUpLAogICk7CiAgaWYgKHBlcm1pc3Npb24gPT0gTG9jYXRpb25QZXJtaXNzaW9uLmRlbmllZCkgewogICAgcGVybWlzc2lvbiA9IGF3YWl0IEdlb2xvY2F0b3IucmVxdWVzdFBlcm1pc3Npb24oKS50aW1lb3V0KAogICAgICBjb25zdCBEdXJhdGlvbihzZWNvbmRzOiA0NSksCiAgICApOwogIH0KICBpZiAocGVybWlzc2lvbiA9PSBMb2NhdGlvblBlcm1pc3Npb24uZGVuaWVkIHx8CiAgICAgIHBlcm1pc3Npb24gPT0gTG9jYXRpb25QZXJtaXNzaW9uLmRlbmllZEZvcmV2ZXIgfHwKICAgICAgKCFrSXNXZWIgJiYgcGVybWlzc2lvbiA9PSBMb2NhdGlvblBlcm1pc3Npb24udW5hYmxlVG9EZXRlcm1pbmUpKSB7CiAgICB0aHJvdyBQZXJtaXNzaW9uRGVuaWVkRXhjZXB0aW9uKCdMb2NhdGlvbiBwZXJtaXNzaW9uIGRlbmllZC4nKTsKICB9CgogIGZpbmFsIGlzQW5kcm9pZCA9ICFrSXNXZWIgJiYgZGVmYXVsdFRhcmdldFBsYXRmb3JtID09IFRhcmdldFBsYXRmb3JtLmFuZHJvaWQ7CiAgZmluYWwgYXR0ZW1wdHMgPSA8TG9jYXRpb25TZXR0aW5ncz5bCiAgICBjb25zdCBMb2NhdGlvblNldHRpbmdzKAogICAgICBhY2N1cmFjeTogTG9jYXRpb25BY2N1cmFjeS5oaWdoLAogICAgICB0aW1lTGltaXQ6IER1cmF0aW9uKHNlY29uZHM6IDEwKSwKICAgICksCiAgICBpZiAoaXNBbmRyb2lkKQogICAgICBBbmRyb2lkU2V0dGluZ3MoCiAgICAgICAgZm9yY2VMb2NhdGlvbk1hbmFnZXI6IHRydWUsCiAgICAgICAgYWNjdXJhY3k6IExvY2F0aW9uQWNjdXJhY3kubWVkaXVtLAogICAgICAgIHRpbWVMaW1pdDogY29uc3QgRHVyYXRpb24oc2Vjb25kczogMjApLAogICAgICApCiAgICBlbHNlCiAgICAgIGNvbnN0IExvY2F0aW9uU2V0dGluZ3MoCiAgICAgICAgYWNjdXJhY3k6IExvY2F0aW9uQWNjdXJhY3kubWVkaXVtLAogICAgICAgIHRpbWVMaW1pdDogRHVyYXRpb24oc2Vjb25kczogMjApLAogICAgICApLAogIF07CgogIE9iamVjdD8gbGFzdEVycm9yOwogIFN0YWNrVHJhY2U/IGxhc3RTdGFja1RyYWNlOwogIGZvciAoZmluYWwgc2V0dGluZ3MgaW4gYXR0ZW1wdHMpIHsKICAgIHRyeSB7CiAgICAgIGZpbmFsIHBvc2l0aW9uID0gYXdhaXQgR2VvbG9jYXRvci5nZXRDdXJyZW50UG9zaXRpb24oCiAgICAgICAgbG9jYXRpb25TZXR0aW5nczogc2V0dGluZ3MsCiAgICAgICkudGltZW91dChzZXR0aW5ncy50aW1lTGltaXQhKTsKICAgICAgaWYgKCFfaXNWYWxpZFBvc2l0aW9uKHBvc2l0aW9uKSkgewogICAgICAgIHRocm93IFN0YXRlRXJyb3IoJ1RoZSBsb2NhdGlvbiBwcm92aWRlciByZXR1cm5lZCBpbnZhbGlkIGNvb3JkaW5hdGVzLicpOwogICAgICB9CiAgICAgIHJldHVybiBMb2NhdGlvbkZvclNoYXJpbmcocG9zaXRpb24pOwogICAgfSBvbiBQZXJtaXNzaW9uRGVuaWVkRXhjZXB0aW9uIHsKICAgICAgcmV0aHJvdzsKICAgIH0gY2F0Y2ggKGVycm9yLCBzdGFja1RyYWNlKSB7CiAgICAgIC8vIEEgYnJva2VuIGZ1c2VkIHByb3ZpZGVyIGNhbiByZXBvcnQgZGlzYWJsZWQgd2hpbGUgdGhlIHN5c3RlbSBpcyBvbi4KICAgICAgaWYgKGVycm9yIGlzIExvY2F0aW9uU2VydmljZURpc2FibGVkRXhjZXB0aW9uICYmCiAgICAgICAgICAhYXdhaXQgR2VvbG9jYXRvci5pc0xvY2F0aW9uU2VydmljZUVuYWJsZWQoKS50aW1lb3V0KAogICAgICAgICAgICBjb25zdCBEdXJhdGlvbihzZWNvbmRzOiA1KSwKICAgICAgICAgICkpIHsKICAgICAgICByZXRocm93OwogICAgICB9CiAgICAgIGxhc3RFcnJvciA9IGVycm9yOwogICAgICBsYXN0U3RhY2tUcmFjZSA9IHN0YWNrVHJhY2U7CiAgICB9CiAgfQoKICAvLyBBIGNhY2hlZCBmaXggaXMgb25seSB1c2VmdWwgaWYgaXQgaXMgcmVjZW50LiBOZXZlciBwcmVzZW50IGl0IGFzIGEgbGl2ZSBmaXguCiAgaWYgKCFrSXNXZWIpIHsKICAgIHRyeSB7CiAgICAgIGZpbmFsIHBvc2l0aW9uID0gYXdhaXQgR2VvbG9jYXRvci5nZXRMYXN0S25vd25Qb3NpdGlvbigKICAgICAgICBmb3JjZUFuZHJvaWRMb2NhdGlvbk1hbmFnZXI6IGlzQW5kcm9pZCwKICAgICAgKS50aW1lb3V0KGNvbnN0IER1cmF0aW9uKHNlY29uZHM6IDMpKTsKICAgICAgaWYgKHBvc2l0aW9uICE9IG51bGwgJiYgX2lzVmFsaWRQb3NpdGlvbihwb3NpdGlvbikpIHsKICAgICAgICBmaW5hbCBhZ2UgPSBEYXRlVGltZS5ub3coKS5kaWZmZXJlbmNlKHBvc2l0aW9uLnRpbWVzdGFtcCk7CiAgICAgICAgaWYgKCFhZ2UuaXNOZWdhdGl2ZSAmJiBhZ2UgPD0gY29uc3QgRHVyYXRpb24obWludXRlczogNSkpIHsKICAgICAgICAgIHJldHVybiBMb2NhdGlvbkZvclNoYXJpbmcocG9zaXRpb24sIGlzTGFzdEtub3duOiB0cnVlKTsKICAgICAgICB9CiAgICAgIH0KICAgIH0gb24gUGVybWlzc2lvbkRlbmllZEV4Y2VwdGlvbiB7CiAgICAgIHJldGhyb3c7CiAgICB9IG9uIExvY2F0aW9uU2VydmljZURpc2FibGVkRXhjZXB0aW9uIHsKICAgICAgcmV0aHJvdzsKICAgIH0gY2F0Y2ggKF8pIHsKICAgICAgLy8gUHJlc2VydmUgdGhlIG9yaWdpbmFsIGxvY2F0aW9uIGVycm9yIGlmIGEgY2FjaGUgaXMgbm90IGF2YWlsYWJsZS4KICAgIH0KICB9CgogIEVycm9yLnRocm93V2l0aFN0YWNrVHJhY2UobGFzdEVycm9yISwgbGFzdFN0YWNrVHJhY2UhKTsKfQoKYm9vbCBfaXNWYWxpZFBvc2l0aW9uKFBvc2l0aW9uIHBvc2l0aW9uKSA9PgogICAgcG9zaXRpb24ubGF0aXR1ZGUuaXNGaW5pdGUgJiYKICAgIHBvc2l0aW9uLmxhdGl0dWRlLmFicygpIDw9IDkwICYmCiAgICBwb3NpdGlvbi5sb25naXR1ZGUuaXNGaW5pdGUgJiYKICAgIHBvc2l0aW9uLmxvbmdpdHVkZS5hYnMoKSA8PSAxODAgJiYKICAgIHBvc2l0aW9uLmFjY3VyYWN5LmlzRmluaXRlICYmCiAgICBwb3NpdGlvbi5hY2N1cmFjeSA+PSAwOwo=
+// SPDX-FileCopyrightText: 2019-Present Christian Kußowski
+// SPDX-FileCopyrightText: 2019-Present Contributors to FluffyChat
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:geolocator/geolocator.dart';
+
+class LocationForSharing {
+  final Position position;
+  final bool isLastKnown;
+
+  const LocationForSharing(this.position, {this.isLastKnown = false});
+}
+
+/// Tries a different Android provider if Google location services cannot fix.
+Future<LocationForSharing> getLocationForSharing() async {
+  if (!await Geolocator.isLocationServiceEnabled().timeout(
+    const Duration(seconds: 5),
+  )) {
+    throw const LocationServiceDisabledException();
+  }
+  var permission = await Geolocator.checkPermission().timeout(
+    const Duration(seconds: 5),
+  );
+  if (permission == LocationPermission.denied) {
+    permission = await Geolocator.requestPermission().timeout(
+      const Duration(seconds: 45),
+    );
+  }
+  if (permission == LocationPermission.denied ||
+      permission == LocationPermission.deniedForever ||
+      (!kIsWeb && permission == LocationPermission.unableToDetermine)) {
+    throw PermissionDeniedException('Location permission denied.');
+  }
+
+  final isAndroid = !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
+  final attempts = <LocationSettings>[
+    const LocationSettings(
+      accuracy: LocationAccuracy.high,
+      timeLimit: Duration(seconds: 10),
+    ),
+    if (isAndroid)
+      AndroidSettings(
+        forceLocationManager: true,
+        accuracy: LocationAccuracy.medium,
+        timeLimit: const Duration(seconds: 20),
+      )
+    else
+      const LocationSettings(
+        accuracy: LocationAccuracy.medium,
+        timeLimit: Duration(seconds: 20),
+      ),
+  ];
+
+  Object? lastError;
+  StackTrace? lastStackTrace;
+  for (final settings in attempts) {
+    try {
+      final position = await Geolocator.getCurrentPosition(
+        locationSettings: settings,
+      ).timeout(settings.timeLimit!);
+      if (!_isValidPosition(position)) {
+        throw StateError('The location provider returned invalid coordinates.');
+      }
+      return LocationForSharing(position);
+    } on PermissionDeniedException {
+      rethrow;
+    } catch (error, stackTrace) {
+      // A broken fused provider can report disabled while the system is on.
+      if (error is LocationServiceDisabledException &&
+          !await Geolocator.isLocationServiceEnabled().timeout(
+            const Duration(seconds: 5),
+          )) {
+        rethrow;
+      }
+      lastError = error;
+      lastStackTrace = stackTrace;
+    }
+  }
+
+  // A cached fix is only useful if it is recent. Never present it as a live fix.
+  if (!kIsWeb) {
+    try {
+      final position = await Geolocator.getLastKnownPosition(
+        forceAndroidLocationManager: isAndroid,
+      ).timeout(const Duration(seconds: 3));
+      if (position != null && _isValidPosition(position)) {
+        final age = DateTime.now().difference(position.timestamp);
+        if (!age.isNegative && age <= const Duration(minutes: 5)) {
+          return LocationForSharing(position, isLastKnown: true);
+        }
+      }
+    } on PermissionDeniedException {
+      rethrow;
+    } on LocationServiceDisabledException {
+      rethrow;
+    } catch (_) {
+      // Preserve the original location error if a cache is not available.
+    }
+  }
+
+  Error.throwWithStackTrace(lastError!, lastStackTrace!);
+}
+
+bool _isValidPosition(Position position) =>
+    position.latitude.isFinite &&
+    position.latitude.abs() <= 90 &&
+    position.longitude.isFinite &&
+    position.longitude.abs() <= 180 &&
+    position.accuracy.isFinite &&
+    position.accuracy >= 0;
