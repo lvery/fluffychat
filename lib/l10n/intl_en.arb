@@ -1083,6 +1083,8 @@
         "placeholders": {}
     },
     "locationDisabledNotice": "Location services are disabled. Please enable them to be able to share your location.",
+    "locationLastKnownNotice": "Showing a recently saved location. It may differ from your current location.",
+    "locationTimeoutNotice": "Could not obtain a location. Try moving near a window or outdoors, then try again.",
     "@locationDisabledNotice": {
         "type": "String",
         "placeholders": {}
