@@ -106,8 +106,29 @@ void main() {
   });
 
   test(
-    'A disabled system service stops before location or cache access',
+    'Android confirms a disabled service with the system provider',
     () async {
+      platform.serviceEnabled = false;
+      platform.positionResults.add(
+        () => throw const LocationServiceDisabledException(),
+      );
+      await expectLater(
+        getLocationForSharing(),
+        throwsA(isA<LocationServiceDisabledException>()),
+      );
+      expect(platform.settings, hasLength(1));
+      expect(
+        (platform.settings.single as AndroidSettings).forceLocationManager,
+        isTrue,
+      );
+      expect(platform.lastKnownRequests, 0);
+    },
+  );
+
+  test(
+    'A disabled non-Android service stops before location or cache access',
+    () async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
       platform.serviceEnabled = false;
       await expectLater(
         getLocationForSharing(),
@@ -117,6 +138,28 @@ void main() {
       expect(platform.lastKnownRequests, 0);
     },
   );
+
+  for (final error in <Object?>[
+    null,
+    const LocationServiceDisabledException(),
+    PlatformException(code: 'LOCATION_SERVICES_UNAVAILABLE'),
+  ]) {
+    test(
+      'Android bypasses a false or failed Google service check: $error',
+      () async {
+        platform.serviceEnabled = false;
+        platform.serviceError = error;
+        final position = testPosition();
+        platform.positionResults.add(() => position);
+        expect((await getLocationForSharing()).position, same(position));
+        expect(platform.settings, hasLength(1));
+        expect(
+          (platform.settings.single as AndroidSettings).forceLocationManager,
+          isTrue,
+        );
+      },
+    );
+  }
 
   test('Permission can be requested and then a position obtained', () async {
     platform.permission = LocationPermission.denied;
@@ -189,15 +232,20 @@ void main() {
     await expectation;
   });
 
-  testWidgets('A never completing service check times out', (tester) async {
+  testWidgets('Android recovers from a hanging Google service check', (
+    tester,
+  ) async {
     platform.serviceFuture = Completer<bool>().future;
-    final expectation = expectLater(
-      getLocationForSharing(),
-      throwsA(isA<TimeoutException>()),
-    );
+    final position = testPosition();
+    platform.positionResults.add(() => position);
+    final result = getLocationForSharing();
     await tester.pump(const Duration(seconds: 5));
-    await expectation;
-    expect(platform.settings, isEmpty);
+    expect((await result).position, same(position));
+    expect(platform.settings, hasLength(1));
+    expect(
+      (platform.settings.single as AndroidSettings).forceLocationManager,
+      isTrue,
+    );
   });
 
   testWidgets('A never completing permission check times out', (tester) async {

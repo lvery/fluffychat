@@ -9,6 +9,7 @@ import 'package:geolocator/geolocator.dart';
 
 class TestGeolocator extends GeolocatorPlatform {
   bool serviceEnabled = true;
+  Object? serviceError;
   Future<bool>? serviceFuture;
   LocationPermission permission = LocationPermission.whileInUse;
   Future<LocationPermission>? permissionFuture;
@@ -26,8 +27,10 @@ class TestGeolocator extends GeolocatorPlatform {
   int locationSettingsRequests = 0;
 
   @override
-  Future<bool> isLocationServiceEnabled() async =>
-      await (serviceFuture ?? Future.value(serviceEnabled));
+  Future<bool> isLocationServiceEnabled() async {
+    if (serviceError != null) throw serviceError!;
+    return await (serviceFuture ?? Future.value(serviceEnabled));
+  }
 
   @override
   Future<LocationPermission> checkPermission() async =>

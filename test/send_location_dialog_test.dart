@@ -201,6 +201,9 @@ void main() {
     expect(find.text('Try again'), findsOneWidget);
     expect(find.textContaining('Could not obtain a location.'), findsOneWidget);
     platform.serviceEnabled = false;
+    platform.positionResults.add(
+      () => throw const LocationServiceDisabledException(),
+    );
     await tester.tap(find.text('Try again'));
     await tester.pumpAndSettle();
     expect(state.disabled, isTrue);
@@ -209,6 +212,9 @@ void main() {
 
   testWidgets('Service settings resume location acquisition', (tester) async {
     platform.serviceEnabled = false;
+    platform.positionResults.add(
+      () => throw const LocationServiceDisabledException(),
+    );
     await openDialog(tester);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Settings'));

@@ -17,10 +17,21 @@ class LocationForSharing {
 
 /// Tries a different Android provider if Google location services cannot fix.
 Future<LocationForSharing> getLocationForSharing() async {
-  if (!await Geolocator.isLocationServiceEnabled().timeout(
-    const Duration(seconds: 5),
-  )) {
-    throw const LocationServiceDisabledException();
+  final isAndroid = !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
+  var useSystemProvider = false;
+  try {
+    final enabled = await Geolocator.isLocationServiceEnabled().timeout(
+      const Duration(seconds: 5),
+    );
+    if (!enabled) {
+      if (!isAndroid) throw const LocationServiceDisabledException();
+      useSystemProvider = true;
+    }
+  } catch (_) {
+    if (!isAndroid) rethrow;
+    // The Android service check also uses Google Play services. Confirm failures
+    // with LocationManager, which checks the actual system service itself.
+    useSystemProvider = true;
   }
   var permission = await Geolocator.checkPermission().timeout(
     const Duration(seconds: 5),
@@ -36,12 +47,12 @@ Future<LocationForSharing> getLocationForSharing() async {
     throw PermissionDeniedException('Location permission denied.');
   }
 
-  final isAndroid = !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
   final attempts = <LocationSettings>[
-    const LocationSettings(
-      accuracy: LocationAccuracy.high,
-      timeLimit: Duration(seconds: 10),
-    ),
+    if (!useSystemProvider)
+      const LocationSettings(
+        accuracy: LocationAccuracy.high,
+        timeLimit: Duration(seconds: 10),
+      ),
     if (isAndroid)
       AndroidSettings(
         forceLocationManager: true,
@@ -69,11 +80,10 @@ Future<LocationForSharing> getLocationForSharing() async {
     } on PermissionDeniedException {
       rethrow;
     } catch (error, stackTrace) {
-      // A broken fused provider can report disabled while the system is on.
+      // Only the system provider can confirm that Android location is disabled.
       if (error is LocationServiceDisabledException &&
-          !await Geolocator.isLocationServiceEnabled().timeout(
-            const Duration(seconds: 5),
-          )) {
+          (!isAndroid ||
+              (settings is AndroidSettings && settings.forceLocationManager))) {
         rethrow;
       }
       lastError = error;

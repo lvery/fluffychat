@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - main
+      - codex/fix-android-location-hang
 
 permissions:
   contents: write
@@ -46,6 +47,12 @@ jobs:
 
       - name: Get Flutter dependencies
         run: flutter pub get
+
+      - name: Verify location recovery and sending
+        run: |
+          dart format --output=none --set-exit-if-changed lib/utils/location_for_sharing.dart lib/pages/chat/send_location_dialog.dart lib/pages/chat/chat_view.dart test/location_for_sharing_test.dart test/send_location_dialog_test.dart test/utils/test_geolocator.dart
+          flutter analyze lib/utils/location_for_sharing.dart lib/pages/chat/send_location_dialog.dart lib/pages/chat/chat_view.dart test/location_for_sharing_test.dart test/send_location_dialog_test.dart test/utils/test_geolocator.dart
+          flutter test test/location_for_sharing_test.dart test/send_location_dialog_test.dart
 
       - name: Add Firebase Messaging sources
         run: ./scripts/add-firebase-messaging.sh
@@ -124,7 +131,7 @@ jobs:
           cp build/app/outputs/bundle/release/app-release.aab release-assets/FluffyChat-Android.aab
 
       - name: Publish GitHub Release
-        if: steps.signing_check.outputs.enabled == 'true'
+        if: steps.signing_check.outputs.enabled == 'true' && github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: build-${{ github.run_number }}
@@ -139,6 +146,7 @@ jobs:
         run: rm -f android/app/release-keystore.jks android/key.properties
 
   build_web:
+    if: github.ref == 'refs/heads/main'
     name: Build Web
     runs-on: ubuntu-26.04
     timeout-minutes: 60
