@@ -21,7 +21,6 @@ void main() {
     originalPlatform = GeolocatorPlatform.instance;
     platform = TestGeolocator();
     GeolocatorPlatform.instance = platform;
-    debugDefaultTargetPlatformOverride = TargetPlatform.android;
   });
 
   tearDown(() {
@@ -59,7 +58,7 @@ void main() {
     debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
     platform.positionResults.addAll([
       () => throw TimeoutException('No fix.'),
-      () => testPosition(),
+      testPosition,
     ]);
     await getLocationForSharing();
     expect(platform.settings.last, isNot(isA<AndroidSettings>()));
@@ -94,7 +93,7 @@ void main() {
     testPosition(accuracy: -1),
   ]) {
     test('An invalid fix is never offered for sharing: $position', () async {
-      platform.positionResults.addAll([() => position, () => testPosition()]);
+      platform.positionResults.addAll([() => position, testPosition]);
       platform.lastKnown = position;
       expect((await getLocationForSharing()).isLastKnown, isFalse);
       expect(platform.settings, hasLength(2));
@@ -121,7 +120,7 @@ void main() {
 
   test('Permission can be requested and then a position obtained', () async {
     platform.permission = LocationPermission.denied;
-    platform.positionResults.add(() => testPosition());
+    platform.positionResults.add(testPosition);
     await getLocationForSharing();
     expect(platform.permissionRequests, 1);
   });
