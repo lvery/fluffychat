@@ -19,6 +19,7 @@ import 'utils/test_geolocator.dart';
 class _Room extends Fake implements Room {
   int calls = 0;
   bool fail = false;
+  bool returnNull = false;
   String? body;
   String? uri;
   DateTime? timestamp;
@@ -37,6 +38,7 @@ class _Room extends Fake implements Room {
     uri = geoUri;
     timestamp = ts;
     if (fail) throw Exception('Test send failure');
+    if (returnNull) return null;
     return await (pendingSend?.future ??
         Future.value(EventId('location-event')));
   }
@@ -277,6 +279,32 @@ void main() {
       expect(find.byType(SendLocationDialog), findsNothing);
     },
   );
+
+  testWidgets('A null event ID is a failed send and keeps the dialog open', (
+    tester,
+  ) async {
+    final position = testPosition();
+    platform.positionResults.add(() => position);
+    room.returnNull = true;
+    await openDialog(tester);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Send'));
+    await tester.pumpAndSettle();
+    expect(find.text('Oops, something went wrong…'), findsOneWidget);
+    await tester.tap(find.text('Close'));
+    await tester.pumpAndSettle();
+    final state = tester.state<SendLocationDialogState>(
+      find.byType(SendLocationDialog),
+    );
+    expect(state.position, same(position));
+    expect(state.isSending, isFalse);
+    expect(room.calls, 1);
+    room.returnNull = false;
+    await tester.tap(find.text('Send'));
+    await tester.pumpAndSettle();
+    expect(room.calls, 2);
+    expect(find.byType(SendLocationDialog), findsNothing);
+  });
 
   testWidgets('Repeated send actions only send once', (tester) async {
     platform.positionResults.add(testPosition);

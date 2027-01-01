@@ -108,6 +108,9 @@ extension LocalizedExceptionExtension on Object {
     if (exceptionContext == ExceptionContext.joinRoom) {
       return L10n.of(context).unableToJoinChat;
     }
+    if (exceptionContext == ExceptionContext.sendLocation) {
+      return L10n.of(context).oopsSomethingWentWrong;
+    }
 
     return L10n.of(context).unexpectedErrorOccurded(toString());
   }
@@ -118,4 +121,5 @@ enum ExceptionContext {
   checkHomeserver,
   checkServerSupportInfo,
   joinRoom,
+  sendLocation,
 }

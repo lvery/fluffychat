@@ -50,8 +50,8 @@ jobs:
 
       - name: Verify location recovery and sending
         run: |
-          dart format --output=none --set-exit-if-changed lib/utils/location_for_sharing.dart lib/pages/chat/send_location_dialog.dart lib/pages/chat/chat_view.dart test/location_for_sharing_test.dart test/send_location_dialog_test.dart test/utils/test_geolocator.dart
-          flutter analyze lib/utils/location_for_sharing.dart lib/pages/chat/send_location_dialog.dart lib/pages/chat/chat_view.dart test/location_for_sharing_test.dart test/send_location_dialog_test.dart test/utils/test_geolocator.dart
+          dart format --output=none --set-exit-if-changed lib/utils/location_for_sharing.dart lib/utils/localized_exception_extension.dart lib/pages/chat/send_location_dialog.dart lib/pages/chat/chat_view.dart test/location_for_sharing_test.dart test/send_location_dialog_test.dart test/utils/test_geolocator.dart
+          flutter analyze lib/utils/location_for_sharing.dart lib/utils/localized_exception_extension.dart lib/pages/chat/send_location_dialog.dart lib/pages/chat/chat_view.dart test/location_for_sharing_test.dart test/send_location_dialog_test.dart test/utils/test_geolocator.dart
           flutter test test/location_for_sharing_test.dart test/send_location_dialog_test.dart
 
       - name: Add Firebase Messaging sources

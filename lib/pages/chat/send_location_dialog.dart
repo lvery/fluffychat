@@ -8,6 +8,7 @@ import 'dart:async';
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pages/chat/events/map_bubble.dart';
+import 'package:fluffychat/utils/localized_exception_extension.dart';
 import 'package:fluffychat/utils/location_for_sharing.dart';
 import 'package:fluffychat/widgets/adaptive_dialogs/adaptive_dialog_action.dart';
 import 'package:fluffychat/widgets/future_loading_dialog.dart';
@@ -114,8 +115,18 @@ class SendLocationDialogState extends State<SendLocationDialog>
         'geo:${currentPosition.latitude},${currentPosition.longitude};u=${currentPosition.accuracy}';
     final result = await showFutureLoadingDialog(
       context: context,
-      future: () =>
-          widget.room.sendLocation(body, uri, ts: currentPosition.timestamp),
+      exceptionContext: ExceptionContext.sendLocation,
+      future: () async {
+        final eventId = await widget.room.sendLocation(
+          body,
+          uri,
+          ts: currentPosition.timestamp,
+        );
+        if (eventId == null) {
+          throw StateError('The location message was not sent.');
+        }
+        return eventId;
+      },
     );
     if (!mounted) return;
     if (result.isError) {
