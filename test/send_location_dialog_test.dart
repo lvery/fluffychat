@@ -9,7 +9,6 @@ import 'dart:io';
 
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pages/chat/send_location_dialog.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:material_ui/material_ui.dart';
@@ -148,14 +147,12 @@ void main() {
     HttpOverrides.global = _TileOverrides();
     platform = TestGeolocator();
     GeolocatorPlatform.instance = platform;
-    debugDefaultTargetPlatformOverride = TargetPlatform.android;
     room = _Room();
   });
 
   tearDown(() {
     GeolocatorPlatform.instance = originalPlatform;
     HttpOverrides.global = originalHttpOverrides;
-    debugDefaultTargetPlatformOverride = null;
   });
 
   Future<void> openDialog(WidgetTester tester) async {
@@ -276,7 +273,7 @@ void main() {
   );
 
   testWidgets('Repeated send actions only send once', (tester) async {
-    platform.positionResults.add(() => testPosition());
+    platform.positionResults.add(testPosition);
     room.pendingSend = Completer<EventId?>();
     await openDialog(tester);
     await tester.pumpAndSettle();
